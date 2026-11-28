@@ -14,7 +14,41 @@ j = {"asset":{"version":"2.0","generator":"RODMARLE"},"scene":0,"scenes":[{"node
      "accessors":[],"bufferViews":[],"buffers":[{"byteLength":0}],"images":[],"textures":[],"samplers":[]}
 binb = bytearray()
 exec(open('lib.py').read())
-mP = mat("Perfil plastico reciclado", [0.032,0.026,0.021,1], 1.0)
+# textura do plastico reciclado: grao rugoso (normal map) + pintas de cor, repetida a cada TILE metros
+TEX=cfg.get('texture',True); TILE=0.25
+j['samplers'].append({"magFilter":9729,"minFilter":9987,"wrapS":33071,"wrapT":33071})   # 0: etiquetas
+def plastic_textures(sz=256, seed=7):
+    from PIL import Image
+    rng=np.random.default_rng(seed); F=np.fft.fftfreq(sz)
+    fx,fy=np.meshgrid(F,F); r=np.sqrt(fx**2+fy**2)
+    def noise(sig):   # ruido periodico (repete sem costura) filtrado em frequencia
+        w=np.exp(-(r*sz/sig)**2); x=np.real(np.fft.ifft2(np.fft.fft2(rng.standard_normal((sz,sz)))*w))
+        return (x-x.mean())/x.std()
+    h=0.55*noise(60)+0.35*noise(20)+0.25*noise(6)          # relevo: grao fino + ondulacao
+    gy,gx=np.gradient(h); k=0.9
+    n=np.dstack([-gx*k,-gy*k,np.ones_like(h)]); n/=np.linalg.norm(n,axis=2,keepdims=True)
+    nm=Image.fromarray(((n*0.5+0.5)*255).astype(np.uint8))
+    c=0.86+0.035*noise(25)+0.03*noise(4)                     # manchas suaves
+    fl=noise(3); c=np.where(fl>2.6,1.0,np.where(fl<-2.6,0.70,c))   # pintas claras/escuras do reciclado
+    cm=Image.fromarray((np.clip(c,0,1)*255).astype(np.uint8)).convert('RGB')
+    j['samplers'].append({"magFilter":9729,"minFilter":9987,"wrapS":10497,"wrapT":10497}); smp=len(j['samplers'])-1
+    out=[]
+    for im in (nm,cm):
+        bio=io.BytesIO(); im.save(bio,'JPEG',quality=88)
+        j['images'].append({"bufferView":addbuf(bio.getvalue()),"mimeType":"image/jpeg"})
+        j['textures'].append({"sampler":smp,"source":len(j['images'])-1}); out.append(len(j['textures'])-1)
+    return out
+if TEX:
+    tN,tC=plastic_textures()
+    mP = mat("Perfil plastico reciclado", [0.032/0.78,0.026/0.78,0.021/0.78,1], 1.0, tex=tC)
+    j['materials'][mP]['normalTexture']={"index":tN,"scale":0.35}
+else:
+    mP = mat("Perfil plastico reciclado", [0.032,0.026,0.021,1], 1.0)
+def box_uv(P,N):   # projecao em caixa: cada face usa os dois eixos do seu plano
+    P=np.asarray(P); a=np.abs(np.asarray(N)); d=a.argmax(1)
+    u=np.where(d==0,P[:,2],P[:,0]); v=np.where(d==1,P[:,2],P[:,1])
+    return np.stack([u,v],1)/TILE
+TONES=[]
 mS = mat("Aco inox", [0.62,0.63,0.64,1], 0.4); j['materials'][-1]['pbrMetallicRoughness']['metallicFactor']=0.85
 groups={'p':([],[],[]),'s':([],[],[])}
 EDGES=[]
@@ -46,6 +80,7 @@ for o in d:
     g=groups['s' if ('Aço' in o['mat'] or 'inox' in o['mat'].lower() or 'AÇO' in o['occ'] or 'BARRA' in o['occ'] or 'CANTONEIRA' in o['occ']) else 'p']
     k=len(g[0]); g[0].extend(w.tolist()); g[1].extend(tfn(n).tolist()); ii=o['i'] if not FLIP else [o['i'][a+d] for a in range(0,len(o['i']),3) for d in (0,2,1)]
     g[2].extend([x+k for x in ii])
+    if g is groups['p']: TONES.extend([0.86+0.14*np.random.default_rng(len(TONES)+k).random()]*len(w))
     EDGES.extend(feature_edges(w, o['i']))
 for b in cfg.get('extra',[]):   # pecas novas em mm [x0,x1,y0,y1,z0,z1] no referencial final
     p,nn,_,ii=box(*[a/1000 for a in b]); g=groups['p']; k=len(g[0]); g[0].extend(p); g[1].extend(nn); g[2].extend([x+k for x in ii])
@@ -53,7 +88,14 @@ prims=[]
 for k,m in (('p',mP),('s',mS)):
     P,N,I=groups[k]
     if not P: continue
-    mi=mesh("Produto "+k,(P,N,None,I),m); prims.append(mi)
+    if k=='p' and TEX:
+        P=P[:len(TONES)]+P[len(TONES):]
+        mi=mesh("Produto "+k,(P,N,box_uv(P,N).tolist(),I),m)
+        tn=np.array(TONES+[1.0]*(len(P)-len(TONES)),np.float32)
+        j['meshes'][mi]['primitives'][0]['attributes']['COLOR_0']=addacc(np.stack([tn,tn,tn],1).astype(np.float32),"VEC3")
+    else:
+        mi=mesh("Produto "+k,(P,N,None,I),m)
+    prims.append(mi)
 A=np.array(groups['p'][0]); print('bbox', A.min(0).round(4), A.max(0).round(4))
 TH=0.008; X0,X1=A[:,0].min(),A[:,0].max(); Z=cfg['D']/2000; H=cfg['H']/1000; X=max(-X0,X1)
 mC = mat("Cota linha", [0.043,0.188,0.224,1]); mF = mat("Fixacao", [0.40,0.40,0.38,1])
