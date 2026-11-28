@@ -48,10 +48,11 @@ def box_uv(P,N):   # projecao em caixa: cada face usa os dois eixos do seu plano
     P=np.asarray(P); a=np.abs(np.asarray(N)); d=a.argmax(1)
     u=np.where(d==0,P[:,2],P[:,0]); v=np.where(d==1,P[:,2],P[:,1])
     return np.stack([u,v],1)/TILE
-TONES=[]
+TONES={'p':[],'q':[]}
 mS = mat("Aco inox", [0.62,0.63,0.64,1], 0.4); j['materials'][-1]['pbrMetallicRoughness']['metallicFactor']=0.85
-groups={'p':([],[],[]),'s':([],[],[])}
-EDGES=[]
+groups={'p':([],[],[]),'s':([],[],[]),'q':([],[],[])}
+EDGES=[]; EDGESQ=[]
+PIL=cfg.get('pillars',False)   # pilares verticais em grupo proprio (pergulas: chumbam-se primeiro, o resto monta-se depois)
 def feature_edges(w, idx, ang=30):
     # arestas vivas de um corpo: fronteira ou angulo entre faces > ang graus
     key={}; P=[]
@@ -77,26 +78,28 @@ for o in d:
     w=tf(v)
     if w[:,1].max() <= 0.0005: continue                 # totalmente enterrado
     w[:,1]=np.maximum(w[:,1],0.0)                       # corta o que fica abaixo do chao (pecas retas)
-    g=groups['s' if ('Aço' in o['mat'] or 'inox' in o['mat'].lower() or 'AÇO' in o['occ'] or 'BARRA' in o['occ'] or 'CANTONEIRA' in o['occ']) else 'p']
+    gk='s' if ('Aço' in o['mat'] or 'inox' in o['mat'].lower() or 'AÇO' in o['occ'] or 'BARRA' in o['occ'] or 'CANTONEIRA' in o['occ']) else 'p'
+    if PIL and gk=='p' and (w[:,1].max()-w[:,1].min())>1.5 and min(np.ptp(w[:,0]),np.ptp(w[:,2]))<0.2 and w[:,1].min()<0.05: gk='q'
+    g=groups[gk]
     k=len(g[0]); g[0].extend(w.tolist()); g[1].extend(tfn(n).tolist()); ii=o['i'] if not FLIP else [o['i'][a+d] for a in range(0,len(o['i']),3) for d in (0,2,1)]
     g[2].extend([x+k for x in ii])
-    if g is groups['p']: TONES.extend([0.86+0.14*np.random.default_rng(len(TONES)+k).random()]*len(w))
-    EDGES.extend(feature_edges(w, o['i']))
+    if gk in TONES: TONES[gk].extend([0.86+0.14*np.random.default_rng(len(TONES[gk])+k+(7 if gk=='q' else 0)).random()]*len(w))
+    (EDGESQ if gk=='q' else EDGES).extend(feature_edges(w, o['i']))
 for b in cfg.get('extra',[]):   # pecas novas em mm [x0,x1,y0,y1,z0,z1] no referencial final
     p,nn,_,ii=box(*[a/1000 for a in b]); g=groups['p']; k=len(g[0]); g[0].extend(p); g[1].extend(nn); g[2].extend([x+k for x in ii])
-prims=[]
-for k,m in (('p',mP),('s',mS)):
+prims=[]; primQ=None
+for k,m in (('p',mP),('s',mS),('q',mP)):
     P,N,I=groups[k]
     if not P: continue
-    if k=='p' and TEX:
-        P=P[:len(TONES)]+P[len(TONES):]
+    if k in TONES and TEX:
         mi=mesh("Produto "+k,(P,N,box_uv(P,N).tolist(),I),m)
-        tn=np.array(TONES+[1.0]*(len(P)-len(TONES)),np.float32)
+        tn=np.array(TONES[k]+[1.0]*(len(P)-len(TONES[k])),np.float32)
         j['meshes'][mi]['primitives'][0]['attributes']['COLOR_0']=addacc(np.stack([tn,tn,tn],1).astype(np.float32),"VEC3")
     else:
         mi=mesh("Produto "+k,(P,N,None,I),m)
-    prims.append(mi)
-A=np.array(groups['p'][0]); print('bbox', A.min(0).round(4), A.max(0).round(4))
+    if k=='q': primQ=mi
+    else: prims.append(mi)
+A=np.array(groups['p'][0]+groups['q'][0]); print('bbox', A.min(0).round(4), A.max(0).round(4))
 TH=0.008; X0,X1=A[:,0].min(),A[:,0].max(); Z=cfg['D']/2000; H=cfg['H']/1000; X=max(-X0,X1)
 mC = mat("Cota linha", [0.043,0.188,0.224,1]); mF = mat("Fixacao", [0.40,0.40,0.38,1])
 E2=0.008
@@ -132,12 +135,17 @@ ld=label("CD","%d mm"%cfg['D'],xs-0.2*s,0.004,0,0.10*s,upv,(-1,0,0))
 lh=label("CH","%d mm"%cfg['H'],xs,H/2,Z+0.01,0.10*s,(0,0,1),(0,1,0))
 Nd=lambda dd:(j['nodes'].append(dd),len(j['nodes'])-1)[1]
 bch=[Nd({"name":"Geo%d"%i,"mesh":m}) for i,m in enumerate(prims)]
+mL=mat("Aresta", [0,0,0,1], 1.0)
+def lines(E,name):
+    LP=np.array([p for e in E for p in e],np.float32)
+    j['meshes'].append({"name":"Arestas "+name,"primitives":[{"attributes":{"POSITION":addacc(LP,"VEC3",mm=True)},"mode":1,"material":mL}]})
+    return Nd({"name":name,"mesh":len(j['meshes'])-1})
 if EDGES and cfg.get('edges',True):
-    LP=np.array([p for e in EDGES for p in e],np.float32)
-    mL=mat("Aresta", [0,0,0,1], 1.0)
-    j['meshes'].append({"name":"Arestas","primitives":[{"attributes":{"POSITION":addacc(LP,"VEC3",mm=True)},"mode":1,"material":mL}]})
-    bch.append(Nd({"name":"Linhas","mesh":len(j['meshes'])-1}))
-    print('arestas',len(EDGES))
+    bch.append(lines(EDGES,"Linhas")); print('arestas',len(EDGES))
+if primQ is not None:
+    pc=[Nd({"name":"GeoQ","mesh":primQ})]
+    if EDGESQ and cfg.get('edges',True): pc.append(lines(EDGESQ,"LinhasQ"))
+    bch.append(Nd({"name":"Pilares","children":pc})); print('pilares',len(groups['q'][0]))
 g_b=Nd({"name":"Banco","children":bch})
 hl=[[a/1000 for a in h] for h in cfg.get('holes',[])]
 mHole=mat("Furo bucha", [0.05,0.05,0.05,1], 1.0)

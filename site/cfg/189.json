@@ -24,60 +24,6 @@
    0.0325
   ]
  ],
- "holes": [
-  [
-   1.08,
-   -0.1125
-  ],
-  [
-   1.08,
-   -0.2225
-  ],
-  [
-   1.16,
-   -0.1125
-  ],
-  [
-   1.16,
-   -0.2225
-  ],
-  [
-   -0.04,
-   -0.1125
-  ],
-  [
-   -0.04,
-   -0.2225
-  ],
-  [
-   0.04,
-   -0.1125
-  ],
-  [
-   0.04,
-   -0.2225
-  ],
-  [
-   -1.16,
-   -0.1125
-  ],
-  [
-   -1.16,
-   -0.2225
-  ],
-  [
-   -1.08,
-   -0.1125
-  ],
-  [
-   -1.08,
-   -0.2225
-  ]
- ],
- "zoom": [
-  "1.12m 0.03m -0.1675m",
-  "35deg 55deg 2.6m"
- ],
  "hs": [
   {
    "p": "0.6 0.46 0",
@@ -100,16 +46,331 @@
    "d": "Fixações em aço inox AISI 304, que não enferrujam."
   }
  ],
- "steps": [
-  "Fazer 3 bases de betão de 40 x 40 cm com 30 cm de espessura",
-  "Furar o betão com a broca indicada e colocar 4 buchas segmentadas M8 por apoio",
-  "Pousar o banco com os furos das chapas nas buchas",
-  "Colocar anilha e porca e apertar"
+ "bolt": "M8",
+ "fix": [
+  {
+   "key": "n",
+   "label": "Sem fixação",
+   "anim": "n",
+   "native": false,
+   "dropAt": 1,
+   "geo": {
+    "cov": [],
+    "fixS": [],
+    "mov": [],
+    "movS": []
+   },
+   "steps": [
+    "Escolher um piso firme e nivelado: betão, pavê ou terra bem compactada",
+    "Pousar o produto no sítio",
+    "Confirmar que fica nivelado e não abana"
+   ],
+   "req": [
+    "Quando faz sentido",
+    "Em espaços privados ou vigiados, ou quando quer poder mudar o produto de sítio.",
+    "Sem fixação o produto pode ser arrastado ou levado. Em espaços públicos recomendamos fixar ao chão.",
+    "Não precisa de obra nem de ferramentas."
+   ]
+  },
+  {
+   "key": "c",
+   "label": "Chumbada",
+   "anim": "c",
+   "native": false,
+   "dropAt": 1,
+   "geo": {
+    "cov": [
+     [
+      0.9200000000000002,
+      1.32,
+      -0.4,
+      -0.002,
+      -0.3675,
+      0.03250000000000003
+     ],
+     [
+      -0.2,
+      0.2,
+      -0.4,
+      -0.002,
+      -0.3675,
+      0.03250000000000003
+     ],
+     [
+      -1.32,
+      -0.9200000000000002,
+      -0.4,
+      -0.002,
+      -0.3675,
+      0.03250000000000003
+     ]
+    ],
+    "fixS": [],
+    "mov": [],
+    "movS": [
+     [
+      1.074,
+      1.086,
+      -0.32,
+      0.03,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      1.074,
+      1.086,
+      -0.32,
+      0.03,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      1.154,
+      1.166,
+      -0.32,
+      0.03,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      1.154,
+      1.166,
+      -0.32,
+      0.03,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      -0.046,
+      -0.034,
+      -0.32,
+      0.03,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      -0.046,
+      -0.034,
+      -0.32,
+      0.03,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      0.034,
+      0.046,
+      -0.32,
+      0.03,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      0.034,
+      0.046,
+      -0.32,
+      0.03,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      -1.166,
+      -1.154,
+      -0.32,
+      0.03,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      -1.166,
+      -1.154,
+      -0.32,
+      0.03,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      -1.086,
+      -1.074,
+      -0.32,
+      0.03,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      -1.086,
+      -1.074,
+      -0.32,
+      0.03,
+      -0.2285,
+      -0.2165
+     ]
+    ]
+   },
+   "steps": [
+    "Abrir uma cova com 40 cm de fundo debaixo de cada pé",
+    "Pousar o produto e meter um varão roscado M8 em cada furo, a descer para a cova",
+    "Encher as covas com betão até ao nível do chão",
+    "Depois do betão ganhar presa, colocar anilha e porca e apertar"
+   ],
+   "req": [
+    "O que é preciso",
+    "3 covas com 40 cm de fundo, uma debaixo de cada pé (40 x 40 cm na primeira).",
+    "12 varões roscados M8 em inox, com 35 cm, um em cada furo, com anilha e porca.",
+    "Betão para encher as covas."
+   ]
+  },
+  {
+   "key": "b",
+   "label": "Bucha + base de betão",
+   "anim": "b",
+   "native": true,
+   "steps": [
+    "Fazer 3 bases de betão de 40 x 40 cm com 30 cm de espessura",
+    "Furar o betão com a broca indicada e colocar 4 buchas segmentadas M8 por apoio",
+    "Pousar o banco com os furos das chapas nas buchas",
+    "Colocar anilha e porca e apertar"
+   ],
+   "req": [
+    "O que é preciso",
+    "3 bases de betão de 40 x 40 cm com 30 cm de espessura, uma debaixo de cada apoio.",
+    "12 buchas segmentadas M8: 4 em cada chapa (furos de 10 mm em chapa de 8 mm).",
+    "Apertar a porca ao binário indicado pelo fabricante da bucha."
+   ],
+   "zoom": [
+    "1.12m 0.03m -0.1675m",
+    "35deg 55deg 2.6m"
+   ],
+   "dropAt": 2,
+   "fixAt": 1,
+   "geo": {
+    "cov": [
+     [
+      0.92,
+      1.32,
+      -0.3,
+      -0.002,
+      -0.3675,
+      0.0325
+     ],
+     [
+      -0.2,
+      0.2,
+      -0.3,
+      -0.002,
+      -0.3675,
+      0.0325
+     ],
+     [
+      -1.32,
+      -0.92,
+      -0.3,
+      -0.002,
+      -0.3675,
+      0.0325
+     ]
+    ],
+    "fixS": [
+     [
+      1.074,
+      1.086,
+      -0.09,
+      0.012,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      1.074,
+      1.086,
+      -0.09,
+      0.012,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      1.154,
+      1.166,
+      -0.09,
+      0.012,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      1.154,
+      1.166,
+      -0.09,
+      0.012,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      -0.046,
+      -0.034,
+      -0.09,
+      0.012,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      -0.046,
+      -0.034,
+      -0.09,
+      0.012,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      0.034,
+      0.046,
+      -0.09,
+      0.012,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      0.034,
+      0.046,
+      -0.09,
+      0.012,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      -1.166,
+      -1.154,
+      -0.09,
+      0.012,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      -1.166,
+      -1.154,
+      -0.09,
+      0.012,
+      -0.2285,
+      -0.2165
+     ],
+     [
+      -1.086,
+      -1.074,
+      -0.09,
+      0.012,
+      -0.11850000000000001,
+      -0.1065
+     ],
+     [
+      -1.086,
+      -1.074,
+      -0.09,
+      0.012,
+      -0.2285,
+      -0.2165
+     ]
+    ],
+    "mov": [],
+    "movS": []
+   }
+  }
  ],
- "req": [
-  "O que é preciso",
-  "3 bases de betão de 40 x 40 cm com 30 cm de espessura, uma debaixo de cada apoio.",
-  "12 buchas segmentadas M8: 4 em cada chapa (furos de 10 mm em chapa de 8 mm).",
-  "Apertar a porca ao binário indicado pelo fabricante da bucha."
- ]
+ "fixDefault": "b"
 }

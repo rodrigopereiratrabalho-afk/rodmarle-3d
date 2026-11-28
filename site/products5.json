@@ -305,7 +305,8 @@
    "6 covas de 30 x 30 cm com 40 cm de fundo, uma em cada perfil de chumbar.",
    "Betão para encher as covas.",
    "Os perfis de chumbar (100 x 50 x 400 mm) ficam enterrados 40 cm."
-  ]
+  ],
+  "legout": 0.77
  },
  {
   "id": 17,
@@ -364,14 +365,18 @@
   "steps": [
    "Marcar e abrir as covas: 30 x 30 cm e 40 cm de fundo",
    "Colocar os pilares nas covas, nivelados e a prumo",
-   "Encher as covas com betão",
-   "Deixar o betão ganhar presa antes de montar a cobertura"
+   "Encher as covas com betão e deixar ganhar presa",
+   "Montar o resto da estrutura peça a peça: vigas e cobertura"
   ],
   "req": [
    "O que é preciso",
+   "A pérgula vai desmontada e monta-se no local, peça a peça: primeiro chumbam-se os pilares e depois monta-se o resto da estrutura.",
    "4 covas de 30 x 30 cm com 40 cm de fundo, uma em cada pilar.",
-   "Betão para encher as covas.",
-   "Os pilares (100 x 100 mm) ficam enterrados 40 cm."
+   "Betão para encher as covas. Os pilares (100 x 100 mm) ficam enterrados 40 cm."
+  ],
+  "no_fix": [
+   "n",
+   "b"
   ]
  },
  {
@@ -488,6 +493,7 @@
    "3 bases de betão de 40 x 40 cm com 30 cm de espessura, uma debaixo de cada apoio.",
    "12 buchas segmentadas M8: 4 em cada chapa (furos de 10 mm em chapa de 8 mm).",
    "Apertar a porca ao binário indicado pelo fabricante da bucha."
-  ]
+  ],
+  "bolt": "M8"
  }
 ]

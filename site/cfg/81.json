@@ -42,68 +42,6 @@
    -0.54
   ]
  ],
- "holes": [
-  [
-   -0.675,
-   0.325
-  ],
-  [
-   -0.675,
-   0
-  ],
-  [
-   -0.675,
-   -0.325
-  ],
-  [
-   0.675,
-   0.325
-  ],
-  [
-   0.675,
-   0
-  ],
-  [
-   0.675,
-   -0.325
-  ],
-  [
-   -0.675,
-   0.656
-  ],
-  [
-   -0.675,
-   0.876
-  ],
-  [
-   0.675,
-   0.656
-  ],
-  [
-   0.675,
-   0.876
-  ],
-  [
-   -0.675,
-   -0.656
-  ],
-  [
-   -0.675,
-   -0.876
-  ],
-  [
-   0.675,
-   -0.656
-  ],
-  [
-   0.675,
-   -0.876
-  ]
- ],
- "zoom": [
-  "-0.675m 0.03m 0.325m",
-  "-55deg 58deg 3.6m"
- ],
  "hs": [
   {
    "p": "0 0.8 0",
@@ -132,16 +70,410 @@
    "d": "Fixações em aço inox AISI 304, que não enferrujam."
   }
  ],
- "steps": [
-  "Fazer as bases de betão com 30 cm de espessura",
-  "Furar o betão com a broca indicada e colocar as buchas segmentadas M10 x 90",
-  "Pousar o conjunto com os furos das cantoneiras nas buchas",
-  "Colocar anilha e porca e apertar"
+ "fix": [
+  {
+   "key": "n",
+   "label": "Sem fixação",
+   "anim": "n",
+   "native": false,
+   "dropAt": 1,
+   "geo": {
+    "cov": [],
+    "fixS": [],
+    "mov": [],
+    "movS": []
+   },
+   "steps": [
+    "Escolher um piso firme e nivelado: betão, pavê ou terra bem compactada",
+    "Pousar o produto no sítio",
+    "Confirmar que fica nivelado e não abana"
+   ],
+   "req": [
+    "Quando faz sentido",
+    "Em espaços privados ou vigiados, ou quando quer poder mudar o produto de sítio.",
+    "Sem fixação o produto pode ser arrastado ou levado. Em espaços públicos recomendamos fixar ao chão.",
+    "Não precisa de obra nem de ferramentas."
+   ]
+  },
+  {
+   "key": "c",
+   "label": "Chumbada",
+   "anim": "c",
+   "native": false,
+   "dropAt": 1,
+   "geo": {
+    "cov": [
+     [
+      -0.87,
+      -0.57,
+      -0.4,
+      -0.002,
+      -0.45,
+      0.45
+     ],
+     [
+      0.57,
+      0.87,
+      -0.4,
+      -0.002,
+      -0.45,
+      0.45
+     ],
+     [
+      -0.87,
+      -0.57,
+      -0.4,
+      -0.002,
+      0.54,
+      0.99
+     ],
+     [
+      0.57,
+      0.87,
+      -0.4,
+      -0.002,
+      0.54,
+      0.99
+     ],
+     [
+      -0.87,
+      -0.57,
+      -0.4,
+      -0.002,
+      -0.99,
+      -0.54
+     ],
+     [
+      0.57,
+      0.87,
+      -0.4,
+      -0.002,
+      -0.99,
+      -0.54
+     ]
+    ],
+    "fixS": [],
+    "mov": [],
+    "movS": [
+     [
+      -0.681,
+      -0.669,
+      -0.32,
+      0.03,
+      0.319,
+      0.331
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.32,
+      0.03,
+      -0.006,
+      0.006
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.32,
+      0.03,
+      -0.331,
+      -0.319
+     ],
+     [
+      0.669,
+      0.681,
+      -0.32,
+      0.03,
+      0.319,
+      0.331
+     ],
+     [
+      0.669,
+      0.681,
+      -0.32,
+      0.03,
+      -0.006,
+      0.006
+     ],
+     [
+      0.669,
+      0.681,
+      -0.32,
+      0.03,
+      -0.331,
+      -0.319
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.32,
+      0.03,
+      0.65,
+      0.662
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.32,
+      0.03,
+      0.87,
+      0.882
+     ],
+     [
+      0.669,
+      0.681,
+      -0.32,
+      0.03,
+      0.65,
+      0.662
+     ],
+     [
+      0.669,
+      0.681,
+      -0.32,
+      0.03,
+      0.87,
+      0.882
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.32,
+      0.03,
+      -0.662,
+      -0.65
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.32,
+      0.03,
+      -0.882,
+      -0.87
+     ],
+     [
+      0.669,
+      0.681,
+      -0.32,
+      0.03,
+      -0.662,
+      -0.65
+     ],
+     [
+      0.669,
+      0.681,
+      -0.32,
+      0.03,
+      -0.882,
+      -0.87
+     ]
+    ]
+   },
+   "steps": [
+    "Abrir uma cova com 40 cm de fundo debaixo de cada pé",
+    "Pousar o produto e meter um varão roscado M10 em cada furo, a descer para a cova",
+    "Encher as covas com betão até ao nível do chão",
+    "Depois do betão ganhar presa, colocar anilha e porca e apertar"
+   ],
+   "req": [
+    "O que é preciso",
+    "6 covas com 40 cm de fundo, uma debaixo de cada pé (30 x 90 cm na primeira).",
+    "14 varões roscados M10 em inox, com 35 cm, um em cada furo, com anilha e porca.",
+    "Betão para encher as covas."
+   ]
+  },
+  {
+   "key": "b",
+   "label": "Bucha + base de betão",
+   "anim": "b",
+   "native": true,
+   "steps": [
+    "Fazer as bases de betão com 30 cm de espessura",
+    "Furar o betão com a broca indicada e colocar as buchas segmentadas M10 x 90",
+    "Pousar o conjunto com os furos das cantoneiras nas buchas",
+    "Colocar anilha e porca e apertar"
+   ],
+   "req": [
+    "O que é preciso",
+    "Uma base de betão com 30 cm de espessura debaixo de cada pé: 30 x 90 cm na mesa e 30 x 45 cm em cada banco.",
+    "14 buchas segmentadas M10 x 90: 3 em cada pé da mesa e 2 em cada pé dos bancos.",
+    "Apertar a porca ao binário indicado pelo fabricante da bucha."
+   ],
+   "zoom": [
+    "-0.675m 0.03m 0.325m",
+    "-55deg 58deg 3.6m"
+   ],
+   "dropAt": 2,
+   "fixAt": 1,
+   "geo": {
+    "cov": [
+     [
+      -0.87,
+      -0.57,
+      -0.3,
+      -0.002,
+      -0.45,
+      0.45
+     ],
+     [
+      0.57,
+      0.87,
+      -0.3,
+      -0.002,
+      -0.45,
+      0.45
+     ],
+     [
+      -0.87,
+      -0.57,
+      -0.3,
+      -0.002,
+      0.54,
+      0.99
+     ],
+     [
+      0.57,
+      0.87,
+      -0.3,
+      -0.002,
+      0.54,
+      0.99
+     ],
+     [
+      -0.87,
+      -0.57,
+      -0.3,
+      -0.002,
+      -0.99,
+      -0.54
+     ],
+     [
+      0.57,
+      0.87,
+      -0.3,
+      -0.002,
+      -0.99,
+      -0.54
+     ]
+    ],
+    "fixS": [
+     [
+      -0.681,
+      -0.669,
+      -0.09,
+      0.012,
+      0.319,
+      0.331
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.09,
+      0.012,
+      -0.006,
+      0.006
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.09,
+      0.012,
+      -0.331,
+      -0.319
+     ],
+     [
+      0.669,
+      0.681,
+      -0.09,
+      0.012,
+      0.319,
+      0.331
+     ],
+     [
+      0.669,
+      0.681,
+      -0.09,
+      0.012,
+      -0.006,
+      0.006
+     ],
+     [
+      0.669,
+      0.681,
+      -0.09,
+      0.012,
+      -0.331,
+      -0.319
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.09,
+      0.012,
+      0.65,
+      0.662
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.09,
+      0.012,
+      0.87,
+      0.882
+     ],
+     [
+      0.669,
+      0.681,
+      -0.09,
+      0.012,
+      0.65,
+      0.662
+     ],
+     [
+      0.669,
+      0.681,
+      -0.09,
+      0.012,
+      0.87,
+      0.882
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.09,
+      0.012,
+      -0.662,
+      -0.65
+     ],
+     [
+      -0.681,
+      -0.669,
+      -0.09,
+      0.012,
+      -0.882,
+      -0.87
+     ],
+     [
+      0.669,
+      0.681,
+      -0.09,
+      0.012,
+      -0.662,
+      -0.65
+     ],
+     [
+      0.669,
+      0.681,
+      -0.09,
+      0.012,
+      -0.882,
+      -0.87
+     ]
+    ],
+    "mov": [],
+    "movS": []
+   }
+  }
  ],
- "req": [
-  "O que é preciso",
-  "Uma base de betão com 30 cm de espessura debaixo de cada pé: 30 x 90 cm na mesa e 30 x 45 cm em cada banco.",
-  "14 buchas segmentadas M10 x 90: 3 em cada pé da mesa e 2 em cada pé dos bancos.",
-  "Apertar a porca ao binário indicado pelo fabricante da bucha."
- ]
+ "fixDefault": "b"
 }

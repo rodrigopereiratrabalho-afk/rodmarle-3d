@@ -1,5 +1,5 @@
 /* RODMARLE - visualizador 3D e RA na ficha de produto (modelo do Banco 8A). Config por produto em site/cfg/<id>.json */
-(function(){var MARKUP="<div class=\"rm3d-stage\">\n    <span class=\"rm3d-badge\">3D</span>\n    <button type=\"button\" class=\"rm3d-reset\" title=\"Repor vista\" aria-label=\"Repor vista\">↺</button>\n    <model-viewer class=\"rm3d-main\" camera-controls=\"\" touch-action=\"pan-y\" auto-rotate=\"\" auto-rotate-delay=\"3000\" rotation-per-second=\"15deg\" interaction-prompt=\"none\" shadow-intensity=\"1\" shadow-softness=\"0.8\" exposure=\"1.1\" environment-image=\"legacy\" tone-mapping=\"aces\" min-camera-orbit=\"auto 10deg auto\" max-camera-orbit=\"auto 95deg auto\" field-of-view=\"20deg\">\n      <div class=\"rm3d-tools\"><button type=\"button\" class=\"on\" data-g=\"b\">Produto</button><button type=\"button\" data-g=\"d\">Dimensões</button><button type=\"button\" data-g=\"m\">Fixação</button></div>\n    </model-viewer>\n    <model-viewer class=\"rm3d-arv\" loading=\"eager\" ar=\"\" ar-scale=\"fixed\" ar-placement=\"floor\" ar-modes=\"scene-viewer quick-look webxr\"><span slot=\"ar-button\" style=\"display:none\"></span></model-viewer>\n    <button type=\"button\" class=\"rm3d-ar\" style=\"display:none\">Ver no seu espaço (tamanho real)</button>\n    <div class=\"rm3d-warn\" hidden=\"\"><div class=\"rm3d-warn-box\"><b>Atenção às medidas</b><p>Pode haver um erro de 1 a 2 cm em todas as medidas. Confirme sempre com fita métrica.</p><p class=\"s\">Aponte o telemóvel para o chão, com boa luz, e mexa-o devagar.</p><button type=\"button\" class=\"rm3d-warn-ok\">OK</button></div></div>\n    <div class=\"rm3d-hint\">Arraste para rodar · toque nos números</div>\n  </div>\n  <div class=\"rm3d-notes\"></div>\n  <details class=\"rfp-extra-info rm3d-mont\"><summary>Como se fixa<span class=\"rfp-extra-info-toggle\" aria-hidden=\"true\">+</span></summary><div class=\"rfp-extra-info-content\">\n    <model-viewer class=\"rm3d-mv2\" camera-controls=\"\" touch-action=\"pan-y\" interaction-prompt=\"none\" shadow-intensity=\"1\" exposure=\"1.1\" environment-image=\"legacy\" tone-mapping=\"aces\" field-of-view=\"22deg\" min-camera-orbit=\"auto 10deg 0.4m\" max-camera-orbit=\"auto 95deg auto\"></model-viewer>\n    <ol class=\"rm3d-steps\"></ol>\n    <button type=\"button\" class=\"rm3d-replay\">↺ Ver de novo</button>\n    <div class=\"rm3d-req\"></div>\n    <p class=\"rm3d-mont-note\">Toque num passo para o ver.</p>\n  </div></details>";
+(function(){var MARKUP="<div class=\"rm3d-stage\">\n    <span class=\"rm3d-badge\">3D</span>\n    <button type=\"button\" class=\"rm3d-reset\" title=\"Repor vista\" aria-label=\"Repor vista\">↺</button>\n    <model-viewer class=\"rm3d-main\" camera-controls=\"\" touch-action=\"pan-y\" auto-rotate=\"\" auto-rotate-delay=\"3000\" rotation-per-second=\"15deg\" interaction-prompt=\"none\" shadow-intensity=\"1\" shadow-softness=\"0.8\" exposure=\"1.1\" environment-image=\"legacy\" tone-mapping=\"aces\" min-camera-orbit=\"auto 10deg auto\" max-camera-orbit=\"auto 95deg auto\" field-of-view=\"20deg\">\n      <div class=\"rm3d-tools\"><button type=\"button\" class=\"on\" data-g=\"b\">Produto</button><button type=\"button\" data-g=\"d\">Dimensões</button><button type=\"button\" data-g=\"m\">Fixação</button></div>\n    </model-viewer>\n    <model-viewer class=\"rm3d-arv\" loading=\"eager\" ar=\"\" ar-scale=\"fixed\" ar-placement=\"floor\" ar-modes=\"scene-viewer quick-look webxr\"><span slot=\"ar-button\" style=\"display:none\"></span></model-viewer>\n    <button type=\"button\" class=\"rm3d-ar\" style=\"display:none\">Ver no seu espaço (tamanho real)</button>\n    <div class=\"rm3d-warn\" hidden=\"\"><div class=\"rm3d-warn-box\"><b>Atenção às medidas</b><p>Pode haver um erro de 1 a 2 cm em todas as medidas. Confirme sempre com fita métrica.</p><p class=\"s\">Aponte o telemóvel para o chão, com boa luz, e mexa-o devagar.</p><button type=\"button\" class=\"rm3d-warn-ok\">OK</button></div></div>\n    <div class=\"rm3d-hint\">Arraste para rodar · toque nos números</div>\n  </div>\n  <div class=\"rm3d-notes\"></div>\n  <details class=\"rfp-extra-info rm3d-mont\"><summary>Como se fixa<span class=\"rfp-extra-info-toggle\" aria-hidden=\"true\">+</span></summary><div class=\"rfp-extra-info-content\">\n    <div class=\"rm3d-fixtabs\"></div>\n    <model-viewer class=\"rm3d-mv2\" camera-controls=\"\" touch-action=\"pan-y\" interaction-prompt=\"none\" shadow-intensity=\"1\" exposure=\"1.1\" environment-image=\"legacy\" tone-mapping=\"aces\" field-of-view=\"22deg\" min-camera-orbit=\"auto 10deg 0.4m\" max-camera-orbit=\"auto 95deg auto\"></model-viewer>\n    <ol class=\"rm3d-steps\"></ol>\n    <button type=\"button\" class=\"rm3d-replay\">↺ Ver de novo</button>\n    <div class=\"rm3d-req\"></div>\n    <p class=\"rm3d-mont-note\">Toque num passo para o ver.</p>\n  </div></details>";
 
       var holder=document.getElementById('rm3d'); if(!holder){return;}
       var me=document.currentScript, CR=me.src.replace(/site\/rm3d\.js.*$/,'');
@@ -23,10 +23,21 @@
         b.appendChild(el('span','d',k)); mv.appendChild(b);
         var r=el('div','r'); r.setAttribute('data-i',k); r.appendChild(el('span','n',k)); var w=el('div'); w.appendChild(el('b','',h.t)); w.appendChild(el('span','t',h.d)); r.appendChild(w); notes.appendChild(r);
       });
-      var T=[0.2,2,4,6], TEND=8.5;
-      C.steps.forEach(function(s,i){var li=el('li'); li.setAttribute('data-t',String(T[i])); li.appendChild(el('b','',String(i+1))); li.appendChild(document.createTextNode(s)); stepsBox.appendChild(li);});
-      reqBox.appendChild(el('b','',C.req[0])); C.req.slice(1).forEach(function(s){reqBox.appendChild(el('span','',s));});
-      var hs=stage.querySelectorAll('.hs'), rows=notes.querySelectorAll('.r'), steps=stepsBox.querySelectorAll('li');
+      var FX=C.fix, NAT=FX.filter(function(o){return o.key===C.fixDefault;})[0]||FX[0], OPT=NAT, T=[], TEND=8.5, steps=[];
+      var tabsBox=mont.querySelector('.rm3d-fixtabs');
+      FX.forEach(function(o){var b=el('button','',o.label); b.type='button'; b.setAttribute('data-k',o.key); tabsBox.appendChild(b);});
+      if(FX.length===1){tabsBox.style.display='none';}
+      function fillSteps(){
+        stepsBox.innerHTML=''; reqBox.innerHTML='';
+        T=[0.2,2,4,6].slice(0,OPT.steps.length); TEND=T[T.length-1]+2.5;
+        OPT.steps.forEach(function(s,i){var li=el('li'); li.setAttribute('data-t',String(T[i])); li.appendChild(el('b','',String(i+1))); li.appendChild(document.createTextNode(s)); stepsBox.appendChild(li);
+          li.addEventListener('click',function(){playFrom(T[i]);});});
+        reqBox.appendChild(el('b','',OPT.req[0])); OPT.req.slice(1).forEach(function(s){reqBox.appendChild(el('span','',s));});
+        steps=stepsBox.querySelectorAll('li');
+        tabsBox.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-k')===OPT.key);});
+      }
+      fillSteps();
+      var hs=stage.querySelectorAll('.hs'), rows=notes.querySelectorAll('.r');
       var tries=0;
       (function place(){
         var main=document.querySelector('.rfp-ref-main');
@@ -38,10 +49,10 @@
       })();
       function scn(v){var s=Object.getOwnPropertySymbols(v).find(function(x){return x.description==='scene';});return s ? v[s] : null;}
       function vis(sc,name,on){var o=sc ? sc.getObjectByName(name) : null; if(o){o.visible=!!on;}}
-      function buildBuried(sc){
-        if(sc.getObjectByName('Enterrado')){return;}
+      function buildBuried(sc,O){
+        var old=sc.getObjectByName('Enterrado'); if(old){old.parent.remove(old);}
         var ban=sc.getObjectByName('Banco'), mac=sc.getObjectByName('Macicos'); if(!ban){return;} if(!mac){return;}
-        var src=null; ban.traverse(function(o){if(!src){if(o.isMesh){src=o;}}}); if(!src){return;}
+        var src=null, stl=null; ban.traverse(function(o){if(o.isMesh){if(!src){src=o;} if(!stl){if(o.material&&/inox|aco/i.test(o.material.name||'')){stl=o.material;}}}}); if(!src){return;}
         var GeoC=src.geometry.constructor, AttC=src.geometry.attributes.position.constructor, MeshC=src.constructor;
         function boxes(list){
           var P=[],N=[],I=[];
@@ -55,21 +66,16 @@
           });
           var g=new GeoC(); g.setAttribute('position',new AttC(new Float32Array(P),3)); g.setAttribute('normal',new AttC(new Float32Array(N),3)); g.setIndex(I); g.computeBoundingBox(); g.computeBoundingSphere(); return g;
         }
-        var DEP=0.4, CV=0.15, R=0.006, prf=[], cov=[];
-        if(C.mode==='b'){
-          C.fp.forEach(function(f){cov.push([f[0],f[1],-0.3,-0.002,f[2],f[3]]);});
-          (C.holes||[]).forEach(function(h){prf.push([h[0]-R,h[0]+R,-0.09,0.012,h[1]-R,h[1]+R]);});
-        }else{
-          C.fp.forEach(function(f){var cx=(f[0]+f[1])/2, cz=(f[2]+f[3])/2;
-            prf.push([f[0],f[1],0.01-DEP,0,f[2],f[3]]); cov.push([cx-CV,cx+CV,-DEP,-0.002,cz-CV,cz+CV]);});
-        }
-        var mP=src.material.clone(), mB=src.material.clone();
-        if(mB.color){mB.color.setRGB(0.55,0.56,0.55);} mB.transparent=true; mB.opacity=0.6; mB.depthWrite=false; if(mB.map){mB.map=null;} mB.needsUpdate=true;
-        var grp=new (mac.constructor)(); grp.name='Enterrado';
-        var a=new MeshC(boxes(prf),mP); a.name='EnPerfil'; var c=new MeshC(boxes(cov),mB); c.name='EnBetao'; c.renderOrder=2;
-        grp.add(a); grp.add(c); grp.visible=false; mac.parent.add(grp);
+        var mP=src.material.clone(); if(mP.map){mP.map=null;} if(mP.normalMap){mP.normalMap=null;} mP.vertexColors=false; mP.needsUpdate=true;
+        var mB=src.material.clone();
+        if(mB.color){mB.color.setRGB(0.55,0.56,0.55);} mB.transparent=true; mB.opacity=0.6; mB.depthWrite=false; mB.map=null; mB.normalMap=null; mB.vertexColors=false; mB.needsUpdate=true;
+        var mS=stl; if(!mS){mS=mP.clone(); if(mS.color){mS.color.setRGB(0.62,0.63,0.64);} mS.metalness=0.85; mS.roughness=0.4; mS.needsUpdate=true;}
+        var grp=new (mac.constructor)(); grp.name='Enterrado'; var G=O.geo;
+        [['EnPerfil',G.mov,mP],['EnAco',G.movS,mS],['EnFix',G.fixS,mS],['EnBetao',G.cov,mB]].forEach(function(d){
+          if(!d[1].length){return;} var m=new MeshC(boxes(d[1]),d[2]); m.name=d[0]; if(d[0]==='EnBetao'){m.renderOrder=2;} grp.add(m);});
+        grp.visible=false; mac.parent.add(grp);
       }
-      function prep(v){var sc=scn(v); if(sc){try{buildBuried(sc);}catch(e){} vis(sc,'Enterrado',false); if(sc.updateBoundingBox){sc.updateBoundingBox();}} return sc;}
+      function prep(v,O){var sc=scn(v); if(sc){try{buildBuried(sc,O||NAT);}catch(e){} vis(sc,'Enterrado',false); if(sc.updateBoundingBox){sc.updateBoundingBox();}} return sc;}
       /* vista principal */
       setSrc(mv,C.file+'.glb');
       /* se a galeria do Odoo mexer no DOM a meio do carregamento, o model-viewer fica parado: volta a pedir */
@@ -96,7 +102,7 @@
       var tools=stage.querySelectorAll('.rm3d-tools button');
       function isOn(k){return stage.querySelector('.rm3d-tools button[data-g="'+k+'"]').classList.contains('on');}
       function applyTools(){var sc=scn(mv); if(!sc){return;} var b=isOn('b'), d=isOn('d'), m=isOn('m');
-        vis(sc,'Banco',b); vis(sc,'Cotas',d ? b : false); vis(sc,'Macicos',m); vis(sc,'CotasMacicos',d ? m : false); vis(sc,'Enterrado',m);
+        vis(sc,'Banco',b); vis(sc,'Cotas',d ? b : false); vis(sc,'Macicos',m); vis(sc,'CotasMacicos',d ? m : false); vis(sc,'Enterrado',m); ['EnPerfil','EnAco','EnFix','EnBetao'].forEach(function(n){vis(sc,n,true);});
         if(sc.updateShadow){sc.updateShadow();} sc.queueRender(); mv.classList.toggle('rm3d-nob',!b);}
       mv.addEventListener('load',function(){prep(mv);applyTools();});
       tools.forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();b.classList.toggle('on');applyTools();});});
@@ -110,41 +116,54 @@
       /* como se fixa: animacao por passos */
       var loaded2=false, ready2=false, t0=0, tStart=0, playing=false, camStep=-2;
       var lift=Math.max(0.6,parseFloat(C.target.split(' ')[1])*1.6);
-      var cams=[[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit]];
-      var ob=C.orbit.split(' '), dist=parseFloat(ob[2]);
-      if(C.mode==='b'){cams[1]=C.zoom;cams[3]=C.zoom;}else{cams[0]=['0m 0m 0m',ob[0]+' 50deg '+(dist*0.7).toFixed(2)+'m'];cams[2]=['0m -0.1m 0m',ob[0]+' 84deg '+(dist*0.85).toFixed(2)+'m'];}
+      var ob=C.orbit.split(' '), dist=parseFloat(ob[2]), cams=[];
+      function setCams(){
+        cams=[[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit]];
+        if(OPT.anim==='b'){if(OPT.zoom){cams[OPT.fixAt]=OPT.zoom; if(OPT.fixAt===1){cams[3]=OPT.zoom;}}}
+        if(OPT.anim==='c'){cams[0]=['0m 0m 0m',ob[0]+' 50deg '+(dist*0.7).toFixed(2)+'m'];cams[2]=['0m -0.1m 0m',ob[0]+' 84deg '+(dist*0.85).toFixed(2)+'m'];}
+      }
+      setCams();
       function ease(x){var y=x;if(y !== Math.max(0,y)){y=0;}if(y !== Math.min(1,y)){y=1;}return y*y*(3-2*y);}
       function render2(t){
         var sc=scn(mv2); if(!sc){return;}
         var k=0; steps.forEach(function(e,i){if(t+0.01 >= T[i]){k=i;}});
         steps.forEach(function(e,i){e.classList.toggle('on',i===k);});
-        var ban=sc.getObjectByName('Banco'), enP=sc.getObjectByName('EnPerfil'), enB=sc.getObjectByName('EnBetao'), off=0;
-        vis(sc,'Cotas',false); vis(sc,'Macicos',true); vis(sc,'Enterrado',true);
-        if(C.mode==='b'){
-          vis(sc,'CotasMacicos',k===0); if(enB){enB.visible=true;} if(enP){enP.visible=k !== 0;}
-          if(ban){ban.visible=k >= 2; off=lift*(1-ease((t-T[2])/1.5)); ban.position.y=off;}
+        var ban=sc.getObjectByName('Banco'), pil=sc.getObjectByName('Pilares'), g=function(n){return sc.getObjectByName(n);};
+        var enP=g('EnPerfil'), enA=g('EnAco'), enF=g('EnFix'), enB=g('EnBetao'), off=0, D=OPT.dropAt;
+        vis(sc,'Cotas',false); vis(sc,'Enterrado',true); vis(sc,'Macicos',OPT.native); vis(sc,'CotasMacicos',false);
+        off=lift*(1-ease((t-T[D])/1.5));
+        if(ban){ban.visible=k >= D; ban.position.y=off;}
+        [enP,enA].forEach(function(o){if(o){o.visible=k >= D; o.position.y=off;}});
+        if(OPT.anim==='b'){
+          if(OPT.native){vis(sc,'CotasMacicos',k===0);}
+          if(enB){enB.visible=true;} if(enF){enF.visible=k >= OPT.fixAt;}
         }else{
-          vis(sc,'CotasMacicos',k !== 3); if(enB){enB.visible=k >= 2;}
-          off=lift*(1-ease((t-T[1])/1.5));
-          if(ban){ban.visible=k >= 1; ban.position.y=off;} if(enP){enP.visible=k >= 1; enP.position.y=off;}
+          if(OPT.anim==='c'){
+            if(OPT.native){vis(sc,'CotasMacicos',k !== 3); if(enB){enB.visible=k >= 2;}}else{if(enB){enB.visible=true;}}
+          }
         }
+        /* pergulas: primeiro os pilares, o resto da estrutura monta-se no fim */
+        if(ban){if(pil){var last=T.length-1, up=lift*1.2*(1-ease((t-T[last])/1.5));
+          ban.children.forEach(function(c){if(c!==pil){c.visible=k >= last; c.position.y=up;}});}}
         if(k!==camStep){camStep=k; mv2.cameraTarget=cams[k][0]; mv2.cameraOrbit=cams[k][1];}
         if(sc.updateShadow){sc.updateShadow();} sc.queueRender();
       }
       function tick(){if(!playing){return;} var t=t0+(performance.now()-tStart)/1000; if(t >= TEND){t=TEND;playing=false;} render2(t); if(playing){requestAnimationFrame(tick);}}
       function playFrom(t){
-        if(!loaded2){loaded2=true; mv2.addEventListener('load',function(){prep(mv2);ready2=true;playFrom(t);},{once:true}); setSrc(mv2,C.file+'.glb'); return;}
+        if(!loaded2){loaded2=true; mv2.addEventListener('load',function(){prep(mv2,OPT);ready2=true;playFrom(t);},{once:true}); setSrc(mv2,C.file+'.glb'); return;}
         if(!ready2){return;}
         t0=t; tStart=performance.now(); camStep=-2; if(!playing){playing=true;requestAnimationFrame(tick);}
       }
       mont.addEventListener('toggle',function(){if(mont.open){playFrom(0);}});
       if(location.hash==='#como-se-fixa'){setTimeout(function(){mont.open=true;mont.scrollIntoView({block:'center'});},1500);}
-      steps.forEach(function(e,i){e.addEventListener('click',function(){playFrom(T[i]);});});
+      function choose(key){var o=FX.filter(function(x){return x.key===key;})[0]; if(!o){return;} OPT=o; fillSteps(); setCams();
+        if(ready2){var sc=scn(mv2); if(sc){try{buildBuried(sc,OPT);}catch(e){}}} playFrom(0);}
+      tabsBox.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();choose(b.getAttribute('data-k'));});});
       mont.querySelector('.rm3d-replay').addEventListener('click',function(){playFrom(0);});
       document.addEventListener('click',function(ev){
         var opt=ev.target.closest ? ev.target.closest('.rfp-dynamic-option') : null; if(!opt){return;}
         var grp=opt.closest('.rfp-dynamic-variant-group'); var lab=grp ? grp.querySelector('.rfp-config-label') : null;
-        if(lab){if(/fixa/i.test(lab.textContent)){if(!mont.open){mont.open=true;}else{playFrom(0);}mont.scrollIntoView({behavior:'smooth',block:'center'});}}
+        if(lab){if(/fixa/i.test(lab.textContent)){var tx=opt.textContent||''; var kk=/bucha/i.test(tx)?'b':(/chumb/i.test(tx)?'c':(/sem/i.test(tx)?'n':'')); if(kk){OPT=FX.filter(function(x){return x.key===kk;})[0]||OPT; fillSteps(); setCams(); if(ready2){var sc2=scn(mv2); if(sc2){try{buildBuried(sc2,OPT);}catch(e){}}}} if(!mont.open){mont.open=true;}else{playFrom(0);}mont.scrollIntoView({behavior:'smooth',block:'center'});}}
       });
       }
     })();

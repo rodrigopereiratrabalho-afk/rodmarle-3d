@@ -1,6 +1,85 @@
 # gera site/cfg/<id>.json a partir de products5.json
-import json,os
-os.makedirs('cfg',exist_ok=True)
+# Cada produto tem ate 3 formas de instalacao (Rodrigo 2026-11-28): sem fixacao, chumbada, bucha segmentada (sempre com base de betao).
+# A forma "nativa" (mode) e a do desenho do Fusion; as outras sao geradas aqui.
+# Listas de caixas [x0,x1,y0,y1,z0,z1] em metros: cov (betao, fixo), fixS (aco fixo no chao), mov (plastico que desce com o produto), movS (aco que desce com o produto)
+import json, os
+os.makedirs('cfg', exist_ok=True)
+R = 0.006
+
+def bucha_native(p):
+    cov = [[f[0], f[1], -0.3, -0.002, f[2], f[3]] for f in p['fp']]
+    fixS = [[h[0]-R, h[0]+R, -0.09, 0.012, h[1]-R, h[1]+R] for h in p.get('holes', [])]
+    return dict(key='b', label='Bucha + base de betão', anim='b', native=True, steps=p['steps'], req=p['req'],
+                zoom=p.get('zoom'), dropAt=2, fixAt=1, geo=dict(cov=cov, fixS=fixS, mov=[], movS=[]))
+
+def chumbada_native(p):
+    mov, cov = [], []
+    for f in p['fp']:
+        cx, cz = (f[0]+f[1])/2, (f[2]+f[3])/2
+        mov.append([f[0], f[1], 0.01-0.4, 0, f[2], f[3]]); cov.append([cx-0.15, cx+0.15, -0.4, -0.002, cz-0.15, cz+0.15])
+    return dict(key='c', label='Chumbada', anim='c', native=True, steps=p['steps'], req=p['req'], dropAt=1,
+                geo=dict(cov=cov, fixS=[], mov=mov, movS=[]))
+
+def chumbada_from_feet(p):
+    # produto com pes metalicos ja furados: covas debaixo de cada pe e varao roscado chumbado em cada furo
+    cov = []
+    for f in p['fp']:
+        cx, cz = (f[0]+f[1])/2, (f[2]+f[3])/2
+        hx, hz = max((f[1]-f[0])/2, 0.15), max((f[3]-f[2])/2, 0.15)
+        cov.append([cx-hx, cx+hx, -0.4, -0.002, cz-hz, cz+hz])
+    movS = [[h[0]-R, h[0]+R, -0.32, 0.03, h[1]-R, h[1]+R] for h in p['holes']]
+    n, nh, m = len(p['fp']), len(p['holes']), p.get('bolt', 'M10')
+    size = '%d x %d cm' % (round((cov[0][1]-cov[0][0])*100), round((cov[0][5]-cov[0][4])*100))
+    return dict(key='c', label='Chumbada', anim='c', native=False, dropAt=1, geo=dict(cov=cov, fixS=[], mov=[], movS=movS),
+                steps=['Abrir uma cova com 40 cm de fundo debaixo de cada pé',
+                       'Pousar o produto e meter um varão roscado %s em cada furo, a descer para a cova' % m,
+                       'Encher as covas com betão até ao nível do chão',
+                       'Depois do betão ganhar presa, colocar anilha e porca e apertar'],
+                req=['O que é preciso', '%d covas com 40 cm de fundo, uma debaixo de cada pé (%s na primeira).' % (n, size),
+                     '%d varões roscados %s em inox, com 35 cm, um em cada furo, com anilha e porca.' % (nh, m),
+                     'Betão para encher as covas.'])
+
+def bucha_from_legs(p):
+    # produto com pes em plastico: base de betao 40x40 em cada pe, cantoneira em L em inox aparafusada ao pe, bucha segmentada M10x90
+    cov, fixS, movS = [], [], []
+    for f in p['fp']:
+        cx, cz = (f[0]+f[1])/2, (f[2]+f[3])/2
+        sx = 1 if cx >= 0 else -1; hx = (f[1]-f[0])/2
+        x0 = sx*p['legout'] if p.get('legout') else cx+sx*hx   # face exterior do pe/apoio
+        def xs(a, b):
+            return sorted([x0+sx*a, x0+sx*b])
+        cov.append([cx-0.2, cx+0.2, -0.3, -0.002, cz-0.2, cz+0.2])
+        a = xs(0, 0.004); movS.append([a[0], a[1], 0, 0.1, cz-0.04, cz+0.04])        # aba vertical (aparafusada ao pe)
+        a = xs(0, 0.06); movS.append([a[0], a[1], 0, 0.004, cz-0.04, cz+0.04])        # aba no chao
+        bx = x0+sx*0.035; fixS.append([bx-R, bx+R, -0.09, 0.015, cz-R, cz+R])          # bucha
+    n = len(p['fp']); f0 = p['fp'][0]; cx, cz = (f0[0]+f0[1])/2, (f0[2]+f0[3])/2
+    zoom = ['%.3fm 0.05m %.3fm' % (cx, cz), '%ddeg 60deg 1.8m' % (-60 if cx < 0 else 60)]
+    return dict(key='b', label='Bucha + base de betão', anim='b', native=False, dropAt=1, fixAt=3, zoom=zoom,
+                geo=dict(cov=cov, fixS=fixS, mov=[], movS=movS),
+                steps=['Fazer uma base de betão de 40 x 40 cm com 30 cm de espessura debaixo de cada pé',
+                       'Aparafusar uma cantoneira em L em inox a cada pé e pousar o produto',
+                       'Furar o betão pelo furo de cada cantoneira',
+                       'Colocar as buchas segmentadas M10 x 90, anilha e porca e apertar'],
+                req=['O que é preciso', '%d bases de betão de 40 x 40 cm com 30 cm de espessura, uma debaixo de cada pé.' % n,
+                     '%d cantoneiras em L em inox, aparafusadas aos pés.' % n,
+                     '%d buchas segmentadas M10 x 90, uma por cantoneira.' % n])
+
+def sem_fixacao(p):
+    return dict(key='n', label='Sem fixação', anim='n', native=False, dropAt=1, geo=dict(cov=[], fixS=[], mov=[], movS=[]),
+                steps=['Escolher um piso firme e nivelado: betão, pavê ou terra bem compactada',
+                       'Pousar o produto no sítio',
+                       'Confirmar que fica nivelado e não abana'],
+                req=['Quando faz sentido', 'Em espaços privados ou vigiados, ou quando quer poder mudar o produto de sítio.',
+                     'Sem fixação o produto pode ser arrastado ou levado. Em espaços públicos recomendamos fixar ao chão.',
+                     'O produto vai sem a parte dos pés que fica enterrada.' if p['mode'] == 'c' else 'Não precisa de obra nem de ferramentas.'])
+
 for p in json.load(open('products5.json')):
-    json.dump({k:v for k,v in p.items() if k!='id'},open('cfg/%d.json'%p['id'],'w'),ensure_ascii=False,indent=1)
+    if p['mode'] == 'b':
+        opts = [sem_fixacao(p), chumbada_from_feet(p), bucha_native(p)]
+    else:
+        opts = [sem_fixacao(p), chumbada_native(p), bucha_from_legs(p)]
+    opts = [o for o in opts if o['key'] not in p.get('no_fix', [])]
+    out = {k: v for k, v in p.items() if k not in ('id', 'steps', 'req', 'zoom', 'holes')}
+    out['fix'] = opts; out['fixDefault'] = p['mode']
+    json.dump(out, open('cfg/%d.json' % p['id'], 'w'), ensure_ascii=False, indent=1)
 print(sorted(p['id'] for p in json.load(open('products5.json'))))

@@ -38,3 +38,6 @@
 .rm3d-req{margin:12px 0 0;border-left:3px solid #0B3039;background:#eef4f5;border-radius:0 4px 4px 0;padding:10px 12px;color:#0B3039;font-size:12px;line-height:1.45}.rm3d-req b{display:block;font-size:13px;margin-bottom:4px}.rm3d-req span{display:block;margin-top:3px}
 .rm3d-mont-note{font-size:12px;color:#5f6b70;margin:10px 0 0}
 @media (max-width:600px){.rm3d-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rm3d-mont .rm3d-mv2{height:260px}}
+.rm3d-fixtabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.rm3d-fixtabs button{border:1px solid #0B3039;background:#fff;color:#0B3039;border-radius:18px;padding:6px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.rm3d-fixtabs button.on{background:#0B3039;color:#fff}
