@@ -42,8 +42,8 @@
    "p": "-1.12 0.37 0.1",
    "n": "0 0 1",
    "o": "-30deg 70deg 4.5m",
-   "t": "Parafusaria em inox A2",
-   "d": "Fixações em aço inox AISI 304, que não enferrujam."
+   "t": "Parafusaria em aço",
+   "d": "Parafusos em aço, do mesmo material das peças metálicas, para não haver corrosão entre metais diferentes."
   }
  ],
  "bolt": "M8",
@@ -215,7 +215,7 @@
    "req": [
     "O que é preciso",
     "3 covas com 40 cm de fundo, uma debaixo de cada pé (40 x 40 cm na primeira).",
-    "12 varões roscados M8 em inox, com 35 cm, um em cada furo, com anilha e porca.",
+    "12 varões roscados M8 em aço, com 35 cm, um em cada furo, com anilha e porca.",
     "Betão para encher as covas."
    ]
   },

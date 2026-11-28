@@ -36,7 +36,7 @@ def chumbada_from_feet(p):
                        'Encher as covas com betão até ao nível do chão',
                        'Depois do betão ganhar presa, colocar anilha e porca e apertar'],
                 req=['O que é preciso', '%d covas com 40 cm de fundo, uma debaixo de cada pé (%s na primeira).' % (n, size),
-                     '%d varões roscados %s em inox, com 35 cm, um em cada furo, com anilha e porca.' % (nh, m),
+                     '%d varões roscados %s em aço, com 35 cm, um em cada furo, com anilha e porca.' % (nh, m),
                      'Betão para encher as covas.'])
 
 def bucha_from_legs(p):
