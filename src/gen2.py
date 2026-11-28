@@ -29,7 +29,7 @@ def plastic_textures(sz=256, seed=7):
     n=np.dstack([-gx*k,-gy*k,np.ones_like(h)]); n/=np.linalg.norm(n,axis=2,keepdims=True)
     nm=Image.fromarray(((n*0.5+0.5)*255).astype(np.uint8))
     c=0.86+0.035*noise(25)+0.03*noise(4)                     # manchas suaves
-    fl=noise(3); c=np.where(fl>2.6,1.0,np.where(fl<-2.6,0.70,c))   # pintas claras/escuras do reciclado
+    # sem pintas: pareciam cabecas de parafuso no tampo (Rodrigo 2026-11-28)
     cm=Image.fromarray((np.clip(c,0,1)*255).astype(np.uint8)).convert('RGB')
     j['samplers'].append({"magFilter":9729,"minFilter":9987,"wrapS":10497,"wrapT":10497}); smp=len(j['samplers'])-1
     out=[]
