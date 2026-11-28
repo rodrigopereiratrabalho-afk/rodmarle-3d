@@ -145,6 +145,10 @@
    "Uma base de betão com 30 cm de espessura debaixo de cada pé: 30 x 90 cm na mesa e 30 x 45 cm em cada banco.",
    "14 buchas segmentadas M10 x 90: 3 em cada pé da mesa e 2 em cada pé dos bancos.",
    "Apertar a porca ao binário indicado pelo fabricante da bucha."
+  ],
+  "no_fix": [
+   "n",
+   "c"
   ]
  },
  {
