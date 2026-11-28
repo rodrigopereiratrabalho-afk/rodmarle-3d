@@ -40,7 +40,7 @@ def chumbada_from_feet(p):
                      'Betão para encher as covas.'])
 
 def bucha_from_legs(p):
-    # produto com pes em plastico: base de betao 40x40 em cada pe, cantoneira em L em inox aparafusada ao pe, bucha segmentada M10x90
+    # produto com pes em plastico: base de betao 40x40 em cada pe, cantoneira em L em aço aparafusada ao pe, bucha segmentada M10x90
     cov, fixS, movS = [], [], []
     for f in p['fp']:
         cx, cz = (f[0]+f[1])/2, (f[2]+f[3])/2
@@ -57,11 +57,11 @@ def bucha_from_legs(p):
     return dict(key='b', label='Bucha + base de betão', anim='b', native=False, dropAt=1, fixAt=3, zoom=zoom,
                 geo=dict(cov=cov, fixS=fixS, mov=[], movS=movS),
                 steps=['Fazer uma base de betão de 40 x 40 cm com 30 cm de espessura debaixo de cada pé',
-                       'Aparafusar uma cantoneira em L em inox a cada pé e pousar o produto',
+                       'Aparafusar uma cantoneira em L em aço a cada pé e pousar o produto',
                        'Furar o betão pelo furo de cada cantoneira',
                        'Colocar as buchas segmentadas M10 x 90, anilha e porca e apertar'],
                 req=['O que é preciso', '%d bases de betão de 40 x 40 cm com 30 cm de espessura, uma debaixo de cada pé.' % n,
-                     '%d cantoneiras em L em inox, aparafusadas aos pés.' % n,
+                     '%d cantoneiras em L em aço, aparafusadas aos pés.' % n,
                      '%d buchas segmentadas M10 x 90, uma por cantoneira.' % n])
 
 def sem_fixacao(p):
