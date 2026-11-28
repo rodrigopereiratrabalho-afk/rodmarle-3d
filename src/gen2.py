@@ -6,6 +6,9 @@ up, ax_x, ax_z = cfg['up'], cfg['x'], cfg['z']      # eixos do Fusion: [indice, 
 G0 = cfg['ground']; C = cfg['center']                 # mm, no eixo de cima / centro em planta (fusion x-axis, z-axis)
 def tf(v):
     return np.stack([ax_x[1]*(v[:,ax_x[0]]-C[0])/1000, up[1]*(v[:,up[0]]-G0)/1000, ax_z[1]*(v[:,ax_z[0]]-C[1])/1000], 1)
+M=np.zeros((3,3))
+for r,(ax,sg) in enumerate((ax_x,up,ax_z)): M[r,ax]=sg
+FLIP=np.linalg.det(M)<0      # eixos espelhados: inverter a ordem dos vertices para as faces ficarem viradas para fora
 def tfn(n): return np.stack([ax_x[1]*n[:,ax_x[0]], up[1]*n[:,up[0]], ax_z[1]*n[:,ax_z[0]]], 1)
 j = {"asset":{"version":"2.0","generator":"RODMARLE"},"scene":0,"scenes":[{"nodes":[]}],"nodes":[],"meshes":[],"materials":[],
      "accessors":[],"bufferViews":[],"buffers":[{"byteLength":0}],"images":[],"textures":[],"samplers":[]}
@@ -14,13 +17,36 @@ exec(open('lib.py').read())
 mP = mat("Perfil plastico reciclado", [0.032,0.026,0.021,1], 1.0)
 mS = mat("Aco inox", [0.62,0.63,0.64,1], 0.4); j['materials'][-1]['pbrMetallicRoughness']['metallicFactor']=0.85
 groups={'p':([],[],[]),'s':([],[],[])}
+EDGES=[]
+def feature_edges(w, idx, ang=30):
+    # arestas vivas de um corpo: fronteira ou angulo entre faces > ang graus
+    key={}; P=[]
+    def vid(p):
+        t=tuple(np.round(p,5))
+        if t not in key: key[t]=len(P); P.append(p)
+        return key[t]
+    T=[(vid(w[idx[a]]),vid(w[idx[a+1]]),vid(w[idx[a+2]])) for a in range(0,len(idx),3)]
+    P=np.array(P); em={}
+    for f,(a,b,c) in enumerate(T):
+        nrm=np.cross(P[b]-P[a],P[c]-P[a]); l=np.linalg.norm(nrm)
+        if l==0: continue
+        nrm=nrm/l
+        for e in ((a,b),(b,c),(c,a)):
+            em.setdefault(tuple(sorted(e)),[]).append(nrm)
+    cs=np.cos(np.radians(ang)); out=[]
+    for (a,b),ns in em.items():
+        if len(ns)==1 or (len(ns)==2 and np.dot(ns[0],ns[1])<cs) or len(ns)>2:
+            out.append((P[a].tolist(),P[b].tolist()))
+    return out
 for o in d:
     v=np.array(o['v'],float).reshape(-1,3); n=np.array(o['n'],float).reshape(-1,3)
     w=tf(v)
     if w[:,1].max() <= 0.0005: continue                 # totalmente enterrado
     w[:,1]=np.maximum(w[:,1],0.0)                       # corta o que fica abaixo do chao (pecas retas)
     g=groups['s' if ('Aço' in o['mat'] or 'inox' in o['mat'].lower() or 'AÇO' in o['occ'] or 'BARRA' in o['occ'] or 'CANTONEIRA' in o['occ']) else 'p']
-    k=len(g[0]); g[0].extend(w.tolist()); g[1].extend(tfn(n).tolist()); g[2].extend([x+k for x in o['i']])
+    k=len(g[0]); g[0].extend(w.tolist()); g[1].extend(tfn(n).tolist()); ii=o['i'] if not FLIP else [o['i'][a+d] for a in range(0,len(o['i']),3) for d in (0,2,1)]
+    g[2].extend([x+k for x in ii])
+    EDGES.extend(feature_edges(w, o['i']))
 for b in cfg.get('extra',[]):   # pecas novas em mm [x0,x1,y0,y1,z0,z1] no referencial final
     p,nn,_,ii=box(*[a/1000 for a in b]); g=groups['p']; k=len(g[0]); g[0].extend(p); g[1].extend(nn); g[2].extend([x+k for x in ii])
 prims=[]
@@ -63,7 +89,14 @@ lw=label("CW","%d mm"%cfg['W'],(X0+X1)/2,0.004,zf+0.09*s,0.12*s,upv,fw)
 ld=label("CD","%d mm"%cfg['D'],xs-0.2*s,0.004,0,0.10*s,upv,(-1,0,0))
 lh=label("CH","%d mm"%cfg['H'],xs,H/2,Z+0.01,0.10*s,(0,0,1),(0,1,0))
 Nd=lambda dd:(j['nodes'].append(dd),len(j['nodes'])-1)[1]
-g_b=Nd({"name":"Banco","children":[Nd({"name":"Geo%d"%i,"mesh":m}) for i,m in enumerate(prims)]})
+bch=[Nd({"name":"Geo%d"%i,"mesh":m}) for i,m in enumerate(prims)]
+if EDGES and cfg.get('edges',True):
+    LP=np.array([p for e in EDGES for p in e],np.float32)
+    mL=mat("Aresta", [0,0,0,1], 1.0)
+    j['meshes'].append({"name":"Arestas","primitives":[{"attributes":{"POSITION":addacc(LP,"VEC3",mm=True)},"mode":1,"material":mL}]})
+    bch.append(Nd({"name":"Linhas","mesh":len(j['meshes'])-1}))
+    print('arestas',len(EDGES))
+g_b=Nd({"name":"Banco","children":bch})
 hl=[[a/1000 for a in h] for h in cfg.get('holes',[])]
 mHole=mat("Furo bucha", [0.05,0.05,0.05,1], 1.0)
 ch=[Nd({"name":"FxGeo","mesh":holes}),Nd({"name":"FxFr","mesh":hfr})]
