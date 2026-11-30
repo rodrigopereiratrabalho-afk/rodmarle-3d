@@ -57,9 +57,9 @@
    "d": "Cada apoio tem 2 pés e 2 travessas em perfil de 100 x 50 mm. O banco fica pousado no chão, sem obra."
   },
   {
-   "p": "-0.35 0.125 0.05",
+   "p": "0.38 0.125 0.05",
    "n": "0 0 1",
-   "o": "-25deg 80deg 3.5m",
+   "o": "25deg 80deg 3.5m",
    "t": "Viga central",
    "d": "Um perfil de 1,60 m liga os 3 apoios e dá rigidez ao banco."
   },
