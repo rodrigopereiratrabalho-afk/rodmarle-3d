@@ -499,5 +499,101 @@
    "Apertar a porca ao binário indicado pelo fabricante da bucha."
   ],
   "bolt": "M8"
+ },
+ {
+  "id": 63,
+  "file": "banco-2a-1900",
+  "name": "Banco 2A 1900",
+  "orbit": "-30deg 68deg 6m",
+  "target": "0m 0.22m 0m",
+  "mode": "n",
+  "fp": [
+   [
+    0.7,
+    0.75,
+    0.06,
+    0.16
+   ],
+   [
+    0.7,
+    0.75,
+    -0.16,
+    -0.06
+   ],
+   [
+    0.025,
+    0.075,
+    0.06,
+    0.16
+   ],
+   [
+    0.025,
+    0.075,
+    -0.16,
+    -0.06
+   ],
+   [
+    -0.75,
+    -0.7,
+    0.06,
+    0.16
+   ],
+   [
+    -0.75,
+    -0.7,
+    -0.16,
+    -0.06
+   ]
+  ],
+  "fpb": [
+   [
+    0.7,
+    0.8,
+    -0.16,
+    0.16
+   ],
+   [
+    -0.025,
+    0.075,
+    -0.16,
+    0.16
+   ],
+   [
+    -0.8,
+    -0.7,
+    -0.16,
+    0.16
+   ]
+  ],
+  "hs": [
+   {
+    "p": "0 0.44 0",
+    "o": "-15deg 45deg 4.5m",
+    "t": "Assento em plástico 100% reciclado",
+    "d": "3 perfis de 100 x 50 mm com 1,90 m, com proteção UV. Não apodrecem, não lascam e não precisam de pintura nem verniz."
+   },
+   {
+    "p": "0.75 0.2 0.16",
+    "n": "0 0 1",
+    "o": "20deg 75deg 3.5m",
+    "t": "3 apoios em plástico",
+    "d": "Cada apoio tem 2 pés e 2 travessas em perfil de 100 x 50 mm. O banco fica pousado no chão, sem obra."
+   },
+   {
+    "p": "-0.35 0.125 0.05",
+    "n": "0 0 1",
+    "o": "-25deg 80deg 3.5m",
+    "t": "Viga central",
+    "d": "Um perfil de 1,60 m liga os 3 apoios e dá rigidez ao banco."
+   },
+   {
+    "p": "-0.75 0.37 0.16",
+    "n": "0 0 1",
+    "o": "-30deg 70deg 3.5m",
+    "t": "Parafusaria em inox A2",
+    "d": "Fixações em aço inox, que não enferrujam. Aparafusado por baixo: o assento não tem parafusos à vista."
+   }
+  ],
+  "no_fix": []
  }
 ]
