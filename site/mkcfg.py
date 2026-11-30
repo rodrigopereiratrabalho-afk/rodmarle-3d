@@ -81,32 +81,33 @@ def chumbada_from_plastic_legs(p):
                      'Betão para encher as covas.'])
 
 def bucha_from_frames(p):
-    # apoios em plastico (pes + travessas): uma base de betao 40x40 por apoio, cantoneira em L em aco em cada pe, bucha segmentada M10x90
-    cov, fixS, movS = [], [], []
+    # apoios em plastico (pes + travessa no chao): uma base de betao 40x40 por apoio e bucha segmentada M10 a atravessar
+    # a travessa de baixo, por dentro do perfil, sem cantoneiras (Rodrigo 2026-11-30: sempre que possivel a bucha dentro do perfil)
+    cov, fixS = [], []
+    TOP = 0.1   # altura da travessa de baixo (perfil de 100 mm deitado)
     for fr in p['fpb']:
         cx, cz = (fr[0]+fr[1])/2, (fr[2]+fr[3])/2
-        sx = 1 if cx >= 0 else -1; x0 = fr[1] if sx > 0 else fr[0]
-        def xs(a, b):
-            return sorted([x0+sx*a, x0+sx*b])
         cov.append([cx-0.2, cx+0.2, -0.3, -0.002, cz-0.2, cz+0.2])
-        for f in p['fp']:
-            if not (fr[0]-1e-6 <= f[0] and f[1] <= fr[1]+1e-6): continue
+        legs = [f for f in p['fp'] if fr[0]-1e-6 <= f[0] and f[1] <= fr[1]+1e-6]
+        lx0, lx1 = min(f[0] for f in legs), max(f[1] for f in legs)
+        r0, r1 = (lx1, fr[1]) if fr[1]-lx1 > lx0-fr[0] else (fr[0], lx0)   # travessa = parte do apoio sem pes
+        rx = (r0+r1)/2
+        for f in legs:
             lz = (f[2]+f[3])/2
-            a = xs(0, 0.004); movS.append([a[0], a[1], 0, 0.1, lz-0.04, lz+0.04])
-            a = xs(0, 0.06); movS.append([a[0], a[1], 0, 0.004, lz-0.04, lz+0.04])
-            bx = x0+sx*0.035; fixS.append([bx-R, bx+R, -0.09, 0.015, lz-R, lz+R])
-    nb, nc = len(p['fpb']), len(fixS)
+            fixS.append([rx-R, rx+R, -0.09, TOP+0.008, lz-R, lz+R])                  # bucha dentro do perfil
+            fixS.append([rx-0.015, rx+0.015, TOP, TOP+0.003, lz-0.015, lz+0.015])    # anilha
+    nb, nc = len(p['fpb']), len(fixS)//2
     f0 = p['fpb'][0]; cx, cz = (f0[0]+f0[1])/2, (f0[2]+f0[3])/2
-    zoom = ['%.3fm 0.05m %.3fm' % (cx, cz), '%ddeg 60deg 2.4m' % (-60 if cx < 0 else 60)]
+    zoom = ['%.3fm 0.05m %.3fm' % (cx, cz), '%ddeg 55deg 2.2m' % (-60 if cx < 0 else 60)]
     return dict(key='b', label='Bucha + base de betão', anim='b', native=False, dropAt=1, fixAt=3, zoom=zoom,
-                geo=dict(cov=cov, fixS=fixS, mov=[], movS=movS),
+                geo=dict(cov=cov, fixS=fixS, mov=[], movS=[]),
                 steps=['Fazer uma base de betão de 40 x 40 cm com 30 cm de espessura debaixo de cada apoio',
-                       'Aparafusar uma cantoneira em L em aço a cada pé e pousar o banco',
-                       'Furar o betão pelo furo de cada cantoneira',
-                       'Colocar as buchas segmentadas M10 x 90, anilha e porca e apertar'],
+                       'Pousar o banco com cada apoio em cima da sua base',
+                       'Furar a travessa de baixo de cada apoio e o betão, junto a cada pé',
+                       'Meter as buchas segmentadas M10 pelos furos, colocar anilha e porca e apertar'],
                 req=['O que é preciso', '%d bases de betão de 40 x 40 cm com 30 cm de espessura, uma debaixo de cada apoio.' % nb,
-                     '%d cantoneiras em L em aço, aparafusadas aos pés, com parafusos em aço.' % nc,
-                     '%d buchas segmentadas M10 x 90, uma por cantoneira.' % nc])
+                     '%d buchas segmentadas M10, compridas para atravessar o perfil de 100 mm e entrar no betão.' % nc,
+                     'A bucha fica dentro do perfil: sem cantoneiras nem ferragens de lado.'])
 
 def sem_fixacao(p):
     return dict(key='n', label='Sem fixação', anim='n', native=p['mode'] == 'n', dropAt=1, geo=dict(cov=[], fixS=[], mov=[], movS=[]),
