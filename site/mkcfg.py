@@ -109,6 +109,31 @@ def bucha_from_frames(p):
                      '%d buchas segmentadas M10, compridas para atravessar o perfil de 100 mm e entrar no betão.' % nc,
                      'A bucha fica dentro do perfil: sem cantoneiras nem ferragens de lado.'])
 
+def bucha_through_feet(p):
+    # produto com pes deitados no chao (perfis de 30 mm): base de betao debaixo de cada pe e bucha segmentada a atravessar o pe
+    # (Rodrigo 2026-11-30: sempre que possivel a bucha dentro do perfil, sem cantoneiras)
+    cov, fixS = [], []
+    for f in p['feet']:
+        x0, x1, z0, z1, top = f
+        cx, cz, L = (x0+x1)/2, (z0+z1)/2, z1-z0
+        cov.append([cx-0.15, cx+0.15, -0.3, -0.002, z0-0.055, z1+0.055])
+        for bz in (z0+0.1, z1-0.1):
+            fixS.append([cx-R, cx+R, -0.07, top+0.008, bz-R, bz+R])
+            fixS.append([cx-0.015, cx+0.015, top, top+0.003, bz-0.015, bz+0.015])
+    sizes = sorted(set(round((c[5]-c[4])*100) for c in cov), reverse=True)
+    nb, nc = len(cov), len(fixS)//2
+    f0 = p['feet'][0]; cx, cz = (f0[0]+f0[1])/2, (f0[2]+f0[3])/2
+    zoom = p.get('bzoom') or ['%.3fm 0.05m %.3fm' % (cx, cz), '%ddeg 55deg 2.2m' % (-60 if cx < 0 else 60)]
+    return dict(key='b', label='Bucha + base de betão', anim='b', native=False, dropAt=1, fixAt=3, zoom=zoom,
+                geo=dict(cov=cov, fixS=fixS, mov=[], movS=[]),
+                steps=['Fazer uma base de betão com 30 cm de espessura debaixo de cada pé',
+                       'Pousar o produto com cada pé em cima da sua base',
+                       'Furar cada pé e o betão, 10 cm antes de cada ponta',
+                       'Meter as buchas segmentadas M10 x 90 pelos furos, colocar anilha e porca e apertar'],
+                req=['O que é preciso', '%d bases de betão com 30 cm de espessura, uma debaixo de cada pé (%s cm).' % (nb, ' e '.join('30 x %d' % s for s in sizes)),
+                     '%d buchas segmentadas M10 x 90, 2 em cada pé.' % nc,
+                     'A bucha fica dentro do perfil do pé: sem cantoneiras nem ferragens de lado.'])
+
 def sem_fixacao(p):
     return dict(key='n', label='Sem fixação', anim='n', native=p['mode'] == 'n', dropAt=1, geo=dict(cov=[], fixS=[], mov=[], movS=[]),
                 steps=['Escolher um piso firme e nivelado: betão, pavê ou terra bem compactada',
@@ -124,9 +149,9 @@ for p in json.load(open('products5.json')):
     elif p['mode'] == 'n':
         opts = [sem_fixacao(p), chumbada_from_plastic_legs(p), bucha_from_frames(p)]
     else:
-        opts = [sem_fixacao(p), chumbada_native(p), bucha_from_legs(p)]
+        opts = [sem_fixacao(p), chumbada_native(p), bucha_through_feet(p) if p.get('feet') else bucha_from_legs(p)]
     opts = [o for o in opts if o['key'] not in p.get('no_fix', [])]
-    out = {k: v for k, v in p.items() if k not in ('id', 'steps', 'req', 'zoom', 'holes', 'fpb')}
+    out = {k: v for k, v in p.items() if k not in ('id', 'steps', 'req', 'zoom', 'holes', 'fpb', 'feet')}
     out['fix'] = opts; out['fixDefault'] = p['mode']
     json.dump(out, open('cfg/%d.json' % p['id'], 'w'), ensure_ascii=False, indent=1)
 print(sorted(p['id'] for p in json.load(open('products5.json'))))
