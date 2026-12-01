@@ -1,5 +1,5 @@
 /* RODMARLE - visualizador 3D e RA na ficha de produto (modelo do Banco 8A). Config por produto em site/cfg/<id>.json */
-(function(){var MARKUP="<div class=\"rm3d-stage\">\n    <span class=\"rm3d-badge\">3D</span>\n    <button type=\"button\" class=\"rm3d-reset\" title=\"Repor vista\" aria-label=\"Repor vista\">↺</button>\n    <model-viewer class=\"rm3d-main\" camera-controls=\"\" touch-action=\"pan-y\" auto-rotate=\"\" auto-rotate-delay=\"3000\" rotation-per-second=\"15deg\" interaction-prompt=\"none\" shadow-intensity=\"1\" shadow-softness=\"0.8\" exposure=\"1.1\" environment-image=\"legacy\" tone-mapping=\"aces\" min-camera-orbit=\"auto 10deg auto\" max-camera-orbit=\"auto 95deg auto\" field-of-view=\"20deg\">\n      <div class=\"rm3d-tools\"><button type=\"button\" class=\"on\" data-g=\"b\">Produto</button><button type=\"button\" data-g=\"d\">Dimensões</button><button type=\"button\" data-g=\"m\">Fixação</button></div>\n    </model-viewer>\n    <model-viewer class=\"rm3d-arv\" loading=\"eager\" ar=\"\" ar-scale=\"fixed\" ar-placement=\"floor\" ar-modes=\"scene-viewer quick-look webxr\"><span slot=\"ar-button\" style=\"display:none\"></span></model-viewer>\n    <button type=\"button\" class=\"rm3d-ar\" style=\"display:none\">Ver no seu espaço (tamanho real)</button>\n    <div class=\"rm3d-warn\" hidden=\"\"><div class=\"rm3d-warn-box\"><b>Atenção às medidas</b><p>Pode haver um erro de 1 a 2 cm em todas as medidas. Confirme sempre com fita métrica.</p><p class=\"s\">Aponte o telemóvel para o chão, com boa luz, e mexa-o devagar.</p><button type=\"button\" class=\"rm3d-warn-ok\">OK</button></div></div>\n    <div class=\"rm3d-hint\">Arraste para rodar · toque nos números</div>\n  </div>\n  <div class=\"rm3d-notes\"></div>\n  <details class=\"rfp-extra-info rm3d-mont\"><summary>Como se fixa<span class=\"rfp-extra-info-toggle\" aria-hidden=\"true\">+</span></summary><div class=\"rfp-extra-info-content\">\n    <div class=\"rm3d-fixtabs\"></div>\n    <model-viewer class=\"rm3d-mv2\" camera-controls=\"\" touch-action=\"pan-y\" interaction-prompt=\"none\" shadow-intensity=\"1\" exposure=\"1.1\" environment-image=\"legacy\" tone-mapping=\"aces\" field-of-view=\"22deg\" min-camera-orbit=\"auto 10deg 0.4m\" max-camera-orbit=\"auto 95deg auto\"></model-viewer>\n    <ol class=\"rm3d-steps\"></ol>\n    <button type=\"button\" class=\"rm3d-replay\">↺ Ver de novo</button>\n    <div class=\"rm3d-req\"></div>\n    <p class=\"rm3d-mont-note\">Toque num passo para o ver.</p>\n  </div></details>";
+(function(){var MARKUP="<div class=\"rm3d-stage\">\n    <span class=\"rm3d-badge\">3D</span>\n    <button type=\"button\" class=\"rm3d-reset\" title=\"Repor vista\" aria-label=\"Repor vista\">↺</button>\n    <model-viewer class=\"rm3d-main\" camera-controls=\"\" touch-action=\"pan-y\" auto-rotate=\"\" auto-rotate-delay=\"3000\" rotation-per-second=\"15deg\" interaction-prompt=\"none\" shadow-intensity=\"0\" exposure=\"1.1\" environment-image=\"legacy\" tone-mapping=\"aces\" min-camera-orbit=\"auto 10deg auto\" max-camera-orbit=\"auto 95deg auto\" field-of-view=\"20deg\">\n      <div class=\"rm3d-tools\"><button type=\"button\" class=\"on\" data-g=\"b\">Produto</button><button type=\"button\" data-g=\"d\">Dimensões</button><button type=\"button\" data-g=\"m\">Fixação</button></div>\n    </model-viewer>\n    <model-viewer class=\"rm3d-arv\" loading=\"eager\" ar=\"\" ar-scale=\"fixed\" ar-placement=\"floor\" ar-modes=\"scene-viewer quick-look webxr\"><span slot=\"ar-button\" style=\"display:none\"></span></model-viewer>\n    <button type=\"button\" class=\"rm3d-ar\" style=\"display:none\">Ver no seu espaço (tamanho real)</button>\n    <div class=\"rm3d-warn\" hidden=\"\"><div class=\"rm3d-warn-box\"><b>Atenção às medidas</b><p>Pode haver um erro de 1 a 2 cm em todas as medidas. Confirme sempre com fita métrica.</p><p class=\"s\">Aponte o telemóvel para o chão, com boa luz, e mexa-o devagar.</p><button type=\"button\" class=\"rm3d-warn-ok\">OK</button></div></div>\n    <div class=\"rm3d-hint\">Arraste para rodar · toque nos números</div>\n  </div>\n  <div class=\"rm3d-notes\"></div>\n  <details class=\"rfp-extra-info rm3d-mont\"><summary>Como se fixa<span class=\"rfp-extra-info-toggle\" aria-hidden=\"true\">+</span></summary><div class=\"rfp-extra-info-content\">\n    <div class=\"rm3d-fixtabs\"></div>\n    <model-viewer class=\"rm3d-mv2\" camera-controls=\"\" touch-action=\"pan-y\" interaction-prompt=\"none\" shadow-intensity=\"0\" exposure=\"1.1\" environment-image=\"legacy\" tone-mapping=\"aces\" field-of-view=\"22deg\" min-camera-orbit=\"auto 10deg 0.4m\" max-camera-orbit=\"auto 95deg auto\"></model-viewer>\n    <ol class=\"rm3d-steps\"></ol>\n    <button type=\"button\" class=\"rm3d-replay\">↺ Ver de novo</button>\n    <div class=\"rm3d-req\"></div>\n    <p class=\"rm3d-mont-note\">Toque num passo para o ver.</p>\n  </div></details>";
 
       var holder=document.getElementById('rm3d'); if(!holder){return;}
       var me=document.currentScript, CR=me.src.replace(/site\/rm3d\.js.*$/,'');
@@ -96,14 +96,14 @@
           var D=Math.sqrt(g.x*g.x+g.z*g.z)*0.92, r=Math.max(D/2/Math.tan(hf/2), g.y*1.2/2/Math.tan(vf/2))+D*0.2;
           return Math.min(r*1.05,d);}catch(e){return d*0.8;}}
       function zoomLim(r){var d=parseFloat(C.orbit.split(' ')[2]); var f=fillR(); var lo=r?Math.min(r,f):f;
-        mv.setAttribute('min-camera-orbit','auto 10deg '+lo.toFixed(2)+'m'); mv.setAttribute('max-camera-orbit','auto 95deg '+(d*1.5).toFixed(2)+'m');}
-      zoomLim(); mv.addEventListener('load',function(){setTimeout(function(){zoomLim();},400);}); addEventListener('resize',function(){if(!stage.querySelector('.hs.on')){zoomLim();}});
+        mv.setAttribute('min-camera-orbit','auto 0deg '+lo.toFixed(2)+'m'); mv.setAttribute('max-camera-orbit','auto 95deg '+(d*1.5).toFixed(2)+'m');}
+      zoomLim(); mv.addEventListener('load',function(){setTimeout(function(){zoomLim();},400);}); addEventListener('resize',function(){zoomLim();});
       function pick(i){
         hs.forEach(function(e){e.classList.toggle('on',e.getAttribute('data-i')===i);});
         rows.forEach(function(e){e.classList.toggle('on',e.getAttribute('data-i')===i);});
         var h=stage.querySelector('.hs[data-i="'+i+'"]'); mv.autoRotate=false;
-        mv.cameraTarget=h.getAttribute('data-position').split(' ').map(function(v){return v+'m';}).join(' ');
-        zoomLim(parseFloat(h.getAttribute('data-orbit').split(' ')[2])); mv.cameraOrbit=h.getAttribute('data-orbit');
+        /* Rodrigo 2026-12-01: nunca aproximar ate a peca; roda para o ponto e mostra o conjunto todo */
+        var o2=h.getAttribute('data-orbit').split(' '); zoomLim(); mv.cameraTarget=home.target; mv.cameraOrbit=o2[0]+' '+o2[1]+' '+fillR().toFixed(2)+'m';
       }
       hs.forEach(function(e){e.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();pick(e.getAttribute('data-i'));});});
       rows.forEach(function(e){e.addEventListener('click',function(){pick(e.getAttribute('data-i'));});});
@@ -128,11 +128,12 @@
       /* como se fixa: animacao por passos */
       var loaded2=false, ready2=false, t0=0, tStart=0, playing=false, camStep=-2;
       var lift=Math.max(0.6,parseFloat(C.target.split(' ')[1])*1.6);
-      var ob=C.orbit.split(' '), dist=parseFloat(ob[2]), cams=[];
+      var ob=C.orbit.split(' '), dist=parseFloat(ob[2]), cams=[], CAMSHIFT=0, FIXV2=null;
       function setCams(){
         cams=[[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit]];
         if(OPT.anim==='b'){if(OPT.zoom){cams[OPT.fixAt]=OPT.zoom; if(OPT.fixAt===1){cams[3]=OPT.zoom;}}}
         if(OPT.anim==='c'){cams[0]=['0m 0m 0m',ob[0]+' 50deg '+(dist*0.7).toFixed(2)+'m'];cams[2]=['0m -0.1m 0m',ob[0]+' 84deg '+(dist*0.85).toFixed(2)+'m'];}
+        if(CAMSHIFT){cams=cams.map(function(c){var v=c[0].split(' ').map(parseFloat); v[0]+=CAMSHIFT; return [v.map(function(x){return x.toFixed(3)+'m';}).join(' '),c[1]];});}
       }
       setCams();
       function ease(x){var y=x;if(y !== Math.max(0,y)){y=0;}if(y !== Math.min(1,y)){y=1;}return y*y*(3-2*y);}
@@ -219,16 +220,50 @@
         /* escala humana: boneco sentado (1,75 m) que se liga e desliga */
         var pb=el('button','','Pessoa'); pb.type='button'; pb.title='Mostrar uma pessoa sentada (1,75 m) para ver o tamanho'; tl.appendChild(pb);
         function addPerson(){var sc=scn(mv); if(!sc){return null;} var ex=sc.getObjectByName('Pessoa'); if(ex){return ex;}
-          var ban=sc.getObjectByName('Banco'), src=null; if(!ban){return null;} ban.traverse(function(o){if(o.isMesh&&!src){src=o;}}); if(!src){return null;}
+          var ban=sc.getObjectByName('Banco'), src=null, bx=null; if(!ban){return null;} ban.updateMatrixWorld(true);
+          ban.traverse(function(o){if(o.isMesh&&o.visible){if(!src){src=o;} o.geometry.computeBoundingBox(); var q=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); bx=bx?bx.union(q):q;}}); if(!src||!bx){return null;}
+          var par=ban.parent, lo=par.worldToLocal(bx.min.clone()), hi=par.worldToLocal(bx.max.clone());
+          var X=Math.min(lo.x,hi.x)+0.3*Math.abs(hi.x-lo.x), Ys=Math.max(lo.y,hi.y), Yg=Math.min(lo.y,hi.y), Zc=(lo.z+hi.z)/2;
+          var P=[],N=[],I=[];
+          function sph(c,rx,ry,rz){var n0=P.length/3, A=18, B=12; for(var b=0;b<=B;b++){var th=Math.PI*b/B; for(var a=0;a<=A;a++){var ph=2*Math.PI*a/A; var nx=Math.sin(th)*Math.cos(ph), ny=Math.cos(th), nz=Math.sin(th)*Math.sin(ph);
+              P.push(c[0]+rx*nx,c[1]+ry*ny,c[2]+rz*nz); var l=Math.hypot(nx/rx,ny/ry,nz/rz)||1; N.push(nx/rx/l,ny/ry/l,nz/rz/l);}}
+            for(b=0;b<B;b++){for(a=0;a<A;a++){var p=n0+b*(A+1)+a, q=p+A+1; I.push(p,p+1,q,p+1,q+1,q);}}}
+          function tube(a,b2,r1,r2){var d=[b2[0]-a[0],b2[1]-a[1],b2[2]-a[2]], L=Math.hypot(d[0],d[1],d[2]); d=d.map(function(v){return v/L;});
+            var t=Math.abs(d[1])<0.9?[0,1,0]:[1,0,0], u=[d[1]*t[2]-d[2]*t[1],d[2]*t[0]-d[0]*t[2],d[0]*t[1]-d[1]*t[0]], lu=Math.hypot(u[0],u[1],u[2]); u=u.map(function(v){return v/lu;});
+            var w=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]], n0=P.length/3, A=16;
+            [[a,r1],[b2,r2]].forEach(function(e){for(var k=0;k<=A;k++){var f=2*Math.PI*k/A, c=Math.cos(f), s2=Math.sin(f), n=[c*u[0]+s2*w[0],c*u[1]+s2*w[1],c*u[2]+s2*w[2]];
+              P.push(e[0][0]+e[1]*n[0],e[0][1]+e[1]*n[1],e[0][2]+e[1]*n[2]); N.push(n[0],n[1],n[2]);}});
+            for(var k=0;k<A;k++){var p=n0+k, q=n0+A+1+k; I.push(p,q,p+1,p+1,q,q+1);} sph(b2,r2,r2,r2);}
+          var y=Ys, z=Zc;
+          sph([X,y+0.10,z-0.02],0.17,0.10,0.13); sph([X,y+0.37,z-0.05],0.18,0.24,0.11);
+          tube([X,y+0.58,z-0.05],[X,y+0.68,z-0.04],0.05,0.05); sph([X,y+0.79,z-0.03],0.09,0.115,0.10);
+          [-1,1].forEach(function(sx){var hip=[X+sx*0.09,y+0.09,z+0.02], knee=[X+sx*0.10,y+0.10,z+0.44], ank=[X+sx*0.11,Yg+0.09,z+0.48];
+            tube(hip,knee,0.075,0.056); tube(knee,ank,0.052,0.04); sph([X+sx*0.11,Yg+0.04,z+0.53],0.045,0.04,0.11);
+            var sh=[X+sx*0.20,y+0.53,z-0.05], el2=[X+sx*0.23,y+0.28,z+0.02], wr=[X+sx*0.15,y+0.16,z+0.26];
+            sph(sh,0.055,0.055,0.055); tube(sh,el2,0.046,0.04); tube(el2,wr,0.04,0.032); sph([X+sx*0.145,y+0.15,z+0.31],0.035,0.026,0.06);});
           var GeoC=src.geometry.constructor, AttC=src.geometry.attributes.position.constructor, MeshC=src.constructor;
-          var x0=-0.42, L=[[x0-0.17,x0+0.17,0.44,0.58,-0.08,0.38],[x0-0.16,x0-0.03,0.05,0.5,0.28,0.40],[x0+0.03,x0+0.16,0.05,0.5,0.28,0.40],[x0-0.16,x0-0.03,0,0.07,0.26,0.52],[x0+0.03,x0+0.16,0,0.07,0.26,0.52],
-            [x0-0.19,x0+0.19,0.58,1.12,-0.13,0.09],[x0-0.08,x0+0.08,1.12,1.18,-0.06,0.04],[x0-0.1,x0+0.1,1.18,1.42,-0.11,0.11],[x0-0.27,x0-0.19,0.72,1.08,-0.08,0.06],[x0+0.19,x0+0.27,0.72,1.08,-0.08,0.06],[x0-0.27,x0-0.19,0.62,0.72,-0.06,0.30],[x0+0.19,x0+0.27,0.62,0.72,-0.06,0.30]];
-          var P=[],N=[],I=[]; L.forEach(function(b){var x0_=b[0],x1=b[1],y0=b[2],y1=b[3],z0=b[4],z1=b[5];
-            [[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1],[1,0,0]],[[x0_,y0,z1],[x0_,y1,z1],[x0_,y1,z0],[x0_,y0,z0],[-1,0,0]],[[x0_,y1,z0],[x0_,y1,z1],[x1,y1,z1],[x1,y1,z0],[0,1,0]],[[x0_,y0,z1],[x0_,y0,z0],[x1,y0,z0],[x1,y0,z1],[0,-1,0]],[[x0_,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0_,y1,z1],[0,0,1]],[[x1,y0,z0],[x0_,y0,z0],[x0_,y1,z0],[x1,y1,z0],[0,0,-1]]].forEach(function(f){var n=P.length/3; [0,1,2,3].forEach(function(i){P.push(f[i][0],f[i][1],f[i][2]);N.push(f[4][0],f[4][1],f[4][2]);}); I.push(n,n+1,n+2,n,n+2,n+3);});});
           var g=new GeoC(); g.setAttribute('position',new AttC(new Float32Array(P),3)); g.setAttribute('normal',new AttC(new Float32Array(N),3)); g.setIndex(I); g.computeBoundingBox(); g.computeBoundingSphere();
-          var m=src.material.clone(); m.map=null; m.normalMap=null; m.vertexColors=false; if(m.color){m.color.setRGB(0.62,0.70,0.72);} m.roughness=1; m.metalness=0; m.transparent=true; m.opacity=0.92; m.needsUpdate=true;
-          var me=new MeshC(g,m); me.name='Pessoa'; me.visible=false; ban.parent.add(me); return me;}
+          var m=src.material.clone(); ['map','normalMap','roughnessMap','metalnessMap','aoMap'].forEach(function(k){if(k in m){m[k]=null;}}); m.vertexColors=false; m.flatShading=false;
+          if(m.color){m.color.setRGB(0.70,0.74,0.76);} m.roughness=0.75; m.metalness=0; m.transparent=false; m.opacity=1; m.needsUpdate=true;
+          var me=new MeshC(g,m); me.name='Pessoa'; me.visible=false; par.add(me); return me;}
         pb.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var p=addPerson(); if(!p){return;} pb.classList.toggle('on'); p.visible=pb.classList.contains('on'); var sc=scn(mv); if(sc){sc.queueRender();}});
+        /* cubo de vistas: Frente, Topo, Lado (Rodrigo 2026-12-01) */
+        var cube=el('div','rmx-cube'), cc=el('div','c'); cube.appendChild(cc); stage.appendChild(cube);
+        [['Frente','f','0deg 90deg'],['Trás','k','180deg 90deg'],['Direita','r','90deg 90deg'],['Esquerda','l','-90deg 90deg'],['Topo','t','0deg 0.5deg'],['Base','u','']].forEach(function(v){
+          var f=el('button','f '+v[1],v[0]); f.type='button'; cc.appendChild(f); if(!v[2]){f.disabled=true; return;}
+          f.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); cap.hidden=true; zoomLim(); mv.cameraTarget=home.target; mv.cameraOrbit=v[2]+' '+fillR().toFixed(2)+'m';});});
+        function syncCube(){var o=mv.getCameraOrbit(); cc.style.transform='rotateX('+(o.phi*180/Math.PI-90).toFixed(1)+'deg) rotateY('+(-o.theta*180/Math.PI).toFixed(1)+'deg)';}
+        mv.addEventListener('camera-change',syncCube);
+        /* Fixacao dentro do 3D (Rodrigo 2026-12-01): sem abrir nada, a montagem passa no palco */
+        var fl=el('div','rmx-fix'); fl.hidden=true; mv.insertAdjacentElement('afterend',fl); fl.appendChild(mv2); fl.appendChild(reqBox);
+        var fbar=el('div','rmx-fixbar'); fbar.hidden=true; var rp=mont.querySelector('.rm3d-replay'); fbar.appendChild(tabsBox); fbar.appendChild(stepsBox); fbar.appendChild(rp); wrapS.appendChild(fbar);
+        mont.style.display='none'; mv2.setAttribute('shadow-intensity','0'); mv2.setAttribute('field-of-view','20deg'); CAMSHIFT=0.3; setCams();
+        var fixBtn=tl.querySelector('button[data-g="m"]'), fixOn=false;
+        function setFix(on){fixOn=on; fl.hidden=!on; fbar.hidden=!on; wrapS.classList.toggle('rmx-fixing',on); fixBtn.classList.toggle('on',on); if(on){cap.hidden=true; playFrom(0);}}
+        FIXV2=function(){setFix(true);};
+        fixBtn.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation(); setFix(!fixOn);},true);
+        [].forEach.call(tl.querySelectorAll('button'),function(b){if(b!==fixBtn){b.addEventListener('click',function(ev){if(fixOn){setFix(false); if(b.getAttribute('data-g')==='b'){ev.preventDefault();ev.stopImmediatePropagation();}}},true);}});
+        rs.addEventListener('click',function(){setFix(false);},true); chips.addEventListener('click',function(){setFix(false);},true);
         var n2=0;(function arrange(){
           var top=document.querySelector('.rfp-ref-top'), grid=document.querySelector('.rfp-ref-grid'), info=document.querySelector('.rfp-ref-info'), gal=document.querySelector('.rfp-ref-gallery');
           var tag=document.querySelector('.rfp-ref-tag'), dims=document.querySelector('.rfp-dimensions-general'), price=document.querySelector('.rfp-price'), cfg=document.querySelector('.rfp-config'), qb=document.querySelector('.rfp-quote-btn');
@@ -261,7 +296,7 @@
       document.addEventListener('click',function(ev){
         var opt=ev.target.closest ? ev.target.closest('.rfp-dynamic-option') : null; if(!opt){return;}
         var grp=opt.closest('.rfp-dynamic-variant-group'); var lab=grp ? grp.querySelector('.rfp-config-label') : null;
-        if(lab){if(/fixa|fissag/i.test(lab.textContent)){var tx=opt.textContent||''; var kk=/bucha|met[aá]lic/i.test(tx)?'b':(/chumb|ancor/i.test(tx)?'c':(/sem|remov|amov/i.test(tx)?'n':'')); if(kk){OPT=FX.filter(function(x){return x.key===kk;})[0]||OPT; fillSteps(); setCams(); if(ready2){var sc2=scn(mv2); if(sc2){try{buildBuried(sc2,OPT);}catch(e){}}}} if(!mont.open){mont.open=true;}else{playFrom(0);}mont.scrollIntoView({behavior:'smooth',block:'center'});}}
+        if(lab){if(/fixa|fissag/i.test(lab.textContent)){var tx=opt.textContent||''; var kk=/bucha|met[aá]lic/i.test(tx)?'b':(/chumb|ancor/i.test(tx)?'c':(/sem|remov|amov/i.test(tx)?'n':'')); if(kk){OPT=FX.filter(function(x){return x.key===kk;})[0]||OPT; fillSteps(); setCams(); if(ready2){var sc2=scn(mv2); if(sc2){try{buildBuried(sc2,OPT);}catch(e){}}}} if(FIXV2){FIXV2();}else{if(!mont.open){mont.open=true;}else{playFrom(0);}mont.scrollIntoView({behavior:'smooth',block:'center'});}}}
       });
       }
     })();
