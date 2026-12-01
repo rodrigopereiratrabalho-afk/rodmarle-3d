@@ -337,8 +337,8 @@
         mv.setAttribute('camera-orbit',(parseFloat(ob2[0])-40)+'deg 62deg '+(parseFloat(ob2[2])*1.15).toFixed(2)+'m');
         /* vista inicial ajustada a cada produto: cabe todo acima do nome (computador) ou no quadro (telemovel) - auditoria 2026-12-01 */
         function fitHome(){var g=bancoDim(); if(!g){return;} var W=mv.clientWidth, H=mv.clientHeight, desk=innerWidth>900; if(desk){var pn=document.querySelector('.rmx-panel'); if(pn){W-=pn.offsetWidth+24;}} if(W<50||H<50){return;}
-          var tv=Math.tan(parseFloat(mv.getAttribute('field-of-view')||'20')*Math.PI/360), th=tv*W/H, D=Math.sqrt(g.x*g.x+g.z*g.z), ext=g.y*0.94+Math.max(g.x,g.z)*0.34, fr=desk?0.5:0.72;
-          var R=Math.max(D/(0.88*2*th), ext/(fr*2*tv)); var Vh=2*R*tv, ty=g.y/2-(desk?0.13*Vh:0.02*Vh);
+          var tv=Math.tan(parseFloat(mv.getAttribute('field-of-view')||'20')*Math.PI/360), th=tv*W/H, D=Math.sqrt(g.x*g.x+g.z*g.z), ext=g.y*0.94+Math.max(g.x,g.z)*0.34, fr=desk?0.38:0.6;
+          var R=Math.max(D/(0.88*2*th), ext/(fr*2*tv)); var Vh=2*R*tv, ty=g.y/2-(desk?0.14*Vh:0.02*Vh);
           home.orbit=(parseFloat(ob2[0])+2)+'deg 70deg '+R.toFixed(2)+'m'; home.target=(desk?(0.3*R/6).toFixed(2):'0')+'m '+ty.toFixed(2)+'m 0m';
           HOMER=R; zoomLim();
           mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}
