@@ -246,7 +246,7 @@
           var m=src.material.clone(); ['map','normalMap','roughnessMap','metalnessMap','aoMap'].forEach(function(k){if(k in m){m[k]=null;}}); m.vertexColors=false; m.flatShading=false;
           if(m.color){m.color.setRGB(0.70,0.74,0.76);} m.roughness=0.75; m.metalness=0; m.transparent=false; m.opacity=1; m.needsUpdate=true;
           var me=new MeshC(g,m); me.name='Pessoa'; me.visible=false; par.updateMatrixWorld(true); me.applyMatrix4(par.matrixWorld.clone().invert()); par.add(me); return me;}
-        pb.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var p=addPerson(); if(!p){return;} pb.classList.toggle('on'); p.visible=pb.classList.contains('on'); var sc=scn(mv); if(sc){sc.queueRender();}});
+        pb.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var p=addPerson(); if(!p){return;} pb.classList.toggle('on'); p.visible=pb.classList.contains('on'); var sc=scn(mv); if(sc){sc.queueRender();} var oc=mv.getCameraOrbit(); if(p.visible){mv.cameraTarget='0.3m 0.5m 0m'; mv.cameraOrbit=(oc.theta*180/Math.PI).toFixed(1)+'deg 74deg '+(fillR()*1.25).toFixed(2)+'m';}else{mv.cameraTarget=home.target;}});
         /* cubo de vistas: Frente, Topo, Lado (Rodrigo 2026-12-01) */
         var cube=el('div','rmx-cube'), cc=el('div','c'); cube.appendChild(cc); stage.appendChild(cube);
         [['Frente','f','0deg 90deg'],['Trás','k','180deg 90deg'],['Direita','r','90deg 90deg'],['Esquerda','l','-90deg 90deg'],['Topo','t','0deg 0.5deg'],['Base','u','']].forEach(function(v){
