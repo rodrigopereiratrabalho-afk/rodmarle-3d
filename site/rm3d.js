@@ -207,6 +207,8 @@
         rs.addEventListener('click',function(){cap.hidden=true; chips.querySelectorAll('.rmx-chip').forEach(function(c){c.classList.remove('on');});});
         /* painel de compra a flutuar */
         var pan=el('aside','rmx-panel'); wrapS.appendChild(pan);
+        /* enquanto o 3D carrega (auditoria 2026-12-01: ficava um quadro vazio) */
+        if(!mv.loaded){var ld=el('div','rmx-loading','A carregar o 3D…'); ld.setAttribute('role','status'); stage.appendChild(ld); mv.addEventListener('load',function(){if(ld.parentNode){ld.parentNode.removeChild(ld);}},{once:true});}
         arBtn.style.display=''; arBtn.textContent='Ver no seu espaço'; arBtn.className='rm3d-ar rmx-ar';
         var qr=el('div','rm3d-arqr'); qr.hidden=true; qr.innerHTML='<div class="rm3d-warn-box"><b>Ver no seu espaço</b><p>Abra esta página no telemóvel e toque em “Ver no seu espaço”. O banco aparece no seu chão, em tamanho real.</p><button type="button" class="rm3d-warn-ok">OK</button></div>'; stage.appendChild(qr);
         qr.querySelector('button').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();qr.hidden=true;});
@@ -290,7 +292,7 @@
             if(hero.parentNode!==top){grid.insertAdjacentElement('beforebegin',hero);}
             if(!pan.firstChild){
               var sl=el('div','rmx-slides'); pan.appendChild(sl);
-              var s1=el('div','rmx-slide on'); if(tag){s1.appendChild(tag.cloneNode(true));} s1.appendChild(el('h3','rmx-h','Escolha a cor, a fixação e a quantidade')); s1.appendChild(el('div','rmx-cfgslot'));
+              var s1=el('div','rmx-slide on'); s1.appendChild(el('h3','rmx-h','Escolha a cor, a fixação e a quantidade')); s1.appendChild(el('div','rmx-cfgslot'));
               var qw=el('div','rmx-qty'); qw.appendChild(el('div','rfp-config-label','Quantidade')); var qr2=el('div','rmx-qtyrow'); var qm=el('button','','−'), qn=el('input'), qp=el('button','','+'); qm.type=qp.type='button'; qm.setAttribute('aria-label','Menos um'); qp.setAttribute('aria-label','Mais um');
               qn.type='number'; qn.min='1'; qn.value='1'; qn.inputMode='numeric'; qn.setAttribute('aria-label','Quantidade'); qr2.appendChild(qm); qr2.appendChild(qn); qr2.appendChild(qp); qw.appendChild(qr2); s1.appendChild(qw);
               function setQ(v){QTY=Math.max(1,Math.min(999,parseInt(v,10)||1)); qn.value=String(QTY); showTotal();}

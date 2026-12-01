@@ -252,3 +252,9 @@ body.rm3d-v2{overflow-x:clip}
 .rmx-fixpop .rmx-fixh{margin:0;font-weight:700;color:var(--ink);font-size:14.5px}
 .rmx-fixlink{align-self:flex-start;margin-top:8px;border:0;background:none;padding:2px 0;font:inherit;font-size:13.5px;font-weight:600;color:var(--pet);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media (max-width:900px){.rm3d-v2 .rmx-panel{position:relative;inset:auto}.rmx-fixpop{inset:0}}
+
+.rmx-loading{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);z-index:2;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink,#0B3039);pointer-events:none}
+.rmx-loading:before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(11,48,57,.18);border-top-color:var(--pet,#117793);animation:rmxSpin .8s linear infinite}
+@keyframes rmxSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rmx-loading:before{animation:none}}
+@media (max-width:900px){.rm3d-v2 .rm3d-stage .hs.lab .lb small{display:none}.rm3d-v2 .rm3d-stage .hs.lab .lb{padding:3px 7px;margin-left:5px}.rm3d-v2 .rm3d-stage .hs.lab.l .lb{margin:0 5px 0 0}.rm3d-v2 .rm3d-stage .hs.lab .lb b{font-size:10.5px}.rm3d-v2 .rm3d-stage .hs.lab .d{width:10px;height:10px}}
