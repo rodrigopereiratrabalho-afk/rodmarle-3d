@@ -96,7 +96,7 @@
           var D=Math.sqrt(g.x*g.x+g.z*g.z)*0.92, r=Math.max(D/2/Math.tan(hf/2), g.y*1.2/2/Math.tan(vf/2))+D*0.2;
           return Math.min(r*1.05,d);}catch(e){return d*0.8;}}
       function zoomLim(r){var d=parseFloat(C.orbit.split(' ')[2]); var f=fillR(); var lo=r?Math.min(r,f):f;
-        mv.setAttribute('min-camera-orbit','auto 0deg '+lo.toFixed(2)+'m'); mv.setAttribute('max-camera-orbit','auto 95deg '+(d*1.5).toFixed(2)+'m');}
+        mv.setAttribute('min-camera-orbit','auto 0deg '+lo.toFixed(2)+'m'); var fv=mv.getAttribute('field-of-view')||'20deg'; mv.setAttribute('min-field-of-view',fv); mv.setAttribute('max-field-of-view',fv); mv.setAttribute('max-camera-orbit','auto 95deg '+(d*1.5).toFixed(2)+'m');}
       zoomLim(); mv.addEventListener('load',function(){setTimeout(function(){zoomLim();},400);}); addEventListener('resize',function(){zoomLim();});
       function pick(i){
         hs.forEach(function(e){e.classList.toggle('on',e.getAttribute('data-i')===i);});
@@ -260,7 +260,7 @@
         /* Fixacao dentro do 3D (Rodrigo 2026-12-01): sem abrir nada, a montagem passa no palco */
         var fl=el('div','rmx-fix'); fl.hidden=true; mv.insertAdjacentElement('afterend',fl); fl.appendChild(mv2); fl.appendChild(reqBox);
         var fbar=el('div','rmx-fixbar'); fbar.hidden=true; var rp=mont.querySelector('.rm3d-replay'); fbar.appendChild(tabsBox); fbar.appendChild(stepsBox); fbar.appendChild(rp); wrapS.appendChild(fbar);
-        mont.style.display='none'; mv2.setAttribute('shadow-intensity','0'); mv2.setAttribute('field-of-view','20deg'); CAMSHIFT=0.3; setCams();
+        mont.style.display='none'; mv2.setAttribute('shadow-intensity','0'); mv2.setAttribute('field-of-view','20deg'); mv2.setAttribute('min-field-of-view','20deg'); mv2.setAttribute('max-field-of-view','20deg'); mv2.setAttribute('min-camera-orbit','auto 0deg '+(dist*0.9).toFixed(2)+'m'); CAMSHIFT=0.3; setCams();
         var fixBtn=tl.querySelector('button[data-g="m"]'), fixOn=false;
         function setFix(on){fixOn=on; fl.hidden=!on; fbar.hidden=!on; wrapS.classList.toggle('rmx-fixing',on); fixBtn.classList.toggle('on',on); if(on){cap.hidden=true; playFrom(0);}}
         /* painel por passos ao fazer scroll (Rodrigo 2026-12-01): o 3D fica fixo e o painel muda */
