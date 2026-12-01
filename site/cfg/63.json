@@ -64,11 +64,11 @@
    "d": "Um perfil de 1,60 m liga os 3 apoios e dá rigidez ao banco."
   },
   {
-   "p": "-0.75 0.37 0.16",
-   "n": "0 0 1",
-   "o": "-30deg 70deg 3.5m",
-   "t": "Parafusaria em inox A2",
-   "d": "Fixações em aço inox, que não enferrujam. Aparafusado por baixo: o assento não tem parafusos à vista."
+   "p": "0.8 0.33 0.11",
+   "n": "1 0 0",
+   "o": "70deg 80deg 1.8m",
+   "t": "Parafusos de aglomerado em inox A2",
+   "d": "Torx, de cabeça de embeber, rentes às travessas dos apoios, e não enferrujam. O assento é aparafusado por baixo: não tem parafusos à vista."
   }
  ],
  "no_fix": [],

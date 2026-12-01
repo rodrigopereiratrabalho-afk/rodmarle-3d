@@ -160,6 +160,45 @@
         if(ready2){var sc=scn(mv2); if(sc){try{buildBuried(sc,OPT);}catch(e){}}} playFrom(0);}
       tabsBox.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();choose(b.getAttribute('data-k'));});});
       mont.querySelector('.rm3d-replay').addEventListener('click',function(){playFrom(0);});
+
+      /* ===== TESTE de design v2 (so com ?rmv2=1; Rodrigo 2026-12-01) ===== */
+      var V2=false; try{if(/[?&]rmv2=1/.test(location.search)){sessionStorage.setItem('rmv2','1');} if(/[?&]rmv2=0/.test(location.search)){sessionStorage.removeItem('rmv2');} V2=sessionStorage.getItem('rmv2')==='1';}catch(e){V2=/[?&]rmv2=1/.test(location.search);}
+      if(holder.getAttribute('data-pid')!=='63'){V2=false;}
+      if(V2){(function(){
+        document.body.classList.add('rm3d-v2');
+        /* separadores por cima do 3D e botoes ecra inteiro / RA no canto */
+        var tl=stage.querySelector('.rm3d-tools'); stage.appendChild(tl);
+        var fs=el('button','rm3d-fs','⛶'); fs.type='button'; fs.title='Ecrã inteiro'; fs.setAttribute('aria-label','Ecrã inteiro'); stage.appendChild(fs);
+        fs.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var d=document; if(d.fullscreenElement){d.exitFullscreen();}else{(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage);}});
+        arBtn.style.display=''; arBtn.textContent='Ver no seu espaço';
+        var qr=el('div','rm3d-arqr'); qr.hidden=true; qr.innerHTML='<div class="rm3d-warn-box"><b>Ver no seu espaço</b><p>Abra esta página no telemóvel e toque em “Ver no seu espaço”. O banco aparece no seu chão, em tamanho real.</p><button type="button" class="rm3d-warn-ok">OK</button></div>'; stage.appendChild(qr);
+        qr.querySelector('button').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();qr.hidden=true;});
+        arBtn.addEventListener('click',function(ev){if(!mvAR.canActivateAR){ev.stopImmediatePropagation();warn.hidden=true;qr.hidden=false;}},true);
+        /* legenda do numero escolhido dentro do 3D */
+        var cap=el('div','rm3d-cap'); cap.hidden=true; stage.appendChild(cap);
+        function showCap(i){var h=C.hs[parseInt(i,10)-1]; if(!h){return;} cap.innerHTML=''; cap.appendChild(el('span','n',i)); var w=el('div'); w.appendChild(el('b','',h.t)); w.appendChild(el('span','',h.d)); cap.appendChild(w); cap.hidden=false;}
+        hs.forEach(function(e){e.addEventListener('click',function(){showCap(e.getAttribute('data-i')); det.open=true; rows.forEach(function(r){r.classList.toggle('on',r.getAttribute('data-i')===e.getAttribute('data-i'));});});});
+        stage.querySelector('.rm3d-reset').addEventListener('click',function(){cap.hidden=true;});
+        /* lista 1-4 passa para um separador "Detalhes" mais abaixo */
+        var det=el('details','rfp-extra-info rm3d-det'); var sm=el('summary'); sm.appendChild(document.createTextNode('Detalhes do produto')); var tg=el('span','rfp-extra-info-toggle','+'); tg.setAttribute('aria-hidden','true'); sm.appendChild(tg); det.appendChild(sm);
+        var dc=el('div','rfp-extra-info-content'); det.appendChild(dc);
+        /* precos a seguir as dimensoes; coluna da direita fixa; info longa passa para a esquerda */
+        var n2=0;(function arrange(){
+          var info=document.querySelector('.rfp-ref-info'), gal=document.querySelector('.rfp-ref-gallery');
+          var dims=document.querySelector('.rfp-dimensions-general'), price=document.querySelector('.rfp-price'), cfg=document.querySelector('.rfp-config');
+          if(info&&gal&&dims&&price&&notes.parentNode){
+            if(dims.nextElementSibling!==price){dims.insertAdjacentElement('afterend',price);}
+            if(notes.parentNode!==dc){dc.appendChild(notes);}
+            var moving=[det,mont].concat([].slice.call(info.querySelectorAll('.rfp-tech-access, .rfp-extra-info:not(.rm3d-mont):not(.rm3d-det)')));
+            moving.forEach(function(m){if(m.parentNode!==gal){gal.appendChild(m);}});
+            var mn=document.querySelector('.rfp-ref-main'); if(mn&&det.previousElementSibling!==mn){mn.insertAdjacentElement('afterend',det);}
+            if(det.nextElementSibling!==mont){det.insertAdjacentElement('afterend',mont);}
+          }
+          n2+=1; if(n2<120){setTimeout(arrange,250);}
+        })();
+        /* produto maior no cartao */
+        var ob2=C.orbit.split(' '); home.orbit=ob2[0]+' '+ob2[1]+' '+(parseFloat(ob2[2])*0.78).toFixed(2)+'m'; mv.setAttribute('camera-orbit',home.orbit);
+      })();}
       document.addEventListener('click',function(ev){
         var opt=ev.target.closest ? ev.target.closest('.rfp-dynamic-option') : null; if(!opt){return;}
         var grp=opt.closest('.rfp-dynamic-variant-group'); var lab=grp ? grp.querySelector('.rfp-config-label') : null;
