@@ -278,7 +278,7 @@
           if(i===0){cap.hidden=true; zoomLim(); if(!PWANT){mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}}}
         function syncTools(){[].forEach.call(tl.querySelectorAll('button'),function(x){var g=x.getAttribute('data-g')||'p'; x.classList.toggle('on',g==='b'?cur===0:g==='m'?cur===1:g==='d'?DIMON:g==='mat'?MATON:PWANT); x.setAttribute('aria-pressed',x.classList.contains('on')?'true':'false');});
           var sc=scn(mv); if(sc){vis(sc,'Banco',true); vis(sc,'Cotas',DIMON); vis(sc,'Macicos',false); vis(sc,'CotasMacicos',false); vis(sc,'Enterrado',false); sc.queueRender();} mv.classList.remove('rm3d-nob');}
-        function goSlide(i){applyState(Math.max(0,Math.min(SL.length-1,i))); if(innerWidth<=900){var on=pan; if(on){var y=on.getBoundingClientRect().top+scrollY-(stage.getBoundingClientRect().height+64+8); if(Math.abs(y-scrollY)>40){scrollTo({top:y,behavior:'smooth'});}}}}
+        function goSlide(i){applyState(Math.max(0,Math.min(SL.length-1,i))); if(innerWidth<=900){var on=wrapS; if(on){var hd=document.querySelector('header'), hh=hd&&getComputedStyle(hd).position!=='static'?hd.getBoundingClientRect().bottom:0; var y=on.getBoundingClientRect().top+scrollY-Math.max(0,hh)-8; if(Math.abs(y-scrollY)>40){scrollTo({top:y,behavior:'smooth'});}}}}
         mv.addEventListener('load',function(){var c=cur; cur=-1; applyState(c<0?0:c);});
         /* a roda do rato sobre o 3D faz andar a pagina (nao faz zoom); zoom com os botoes + e - ou Ctrl+roda */
         var zb=el('div','rmx-zoom'); [['+','Aproximar',0.85],['−','Afastar',1.18]].forEach(function(z){var b=el('button','',z[0]); b.type='button'; b.title=z[1]; b.setAttribute('aria-label',z[1]);
