@@ -177,7 +177,7 @@
         fs.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); if(document.fullscreenElement){document.exitFullscreen();}else{(hero.requestFullscreen||hero.webkitRequestFullscreen).call(hero);}});
         /* bloco do titulo por cima do palco */
         var ttl=el('div','rmx-title'), nm=(C.name||'').split(/\s+(?=\d{3,4}\s*mm|\d{3,4}$)/);
-        ttl.appendChild(el('h2','rmx-name',nm[0]||C.name)); if(nm[1]){ttl.appendChild(el('span','rmx-size',nm[1].replace(/mm$/,' mm')));}
+        ttl.appendChild(el('h2','rmx-name',nm[0]||C.name)); if(nm[1]){ttl.appendChild(el('span','rmx-size',nm[1].replace(/\s*mm$/,'')+' mm'));}
         wrapS.appendChild(ttl);
         /* pontos do produto como fichas em baixo */
         var chips=el('div','rmx-chips'); C.hs.forEach(function(h,i){var b=el('button','rmx-chip'); b.type='button'; b.setAttribute('data-i',String(i+1)); b.appendChild(el('span','n',String(i+1))); b.appendChild(el('span','',h.t)); chips.appendChild(b);
@@ -218,9 +218,9 @@
           }
           n2+=1; if(n2<120){setTimeout(arrange,250);}
         })();
-        var ob2=C.orbit.split(' '); home.orbit=ob2[0]+' 72deg '+(parseFloat(ob2[2])*0.62).toFixed(2)+'m'; home.target='0.18m 0.16m 0m'; mv.setAttribute('camera-target',home.target);
+        var ob2=C.orbit.split(' '); home.orbit=(parseFloat(ob2[0])+2)+'deg 70deg '+parseFloat(ob2[2]).toFixed(2)+'m'; home.target='0.3m 0.02m 0m'; mv.setAttribute('camera-target',home.target);
         /* entrada: um so movimento de camara ate a vista de 3/4 */
-        mv.setAttribute('camera-orbit',(parseFloat(ob2[0])-35)+'deg 60deg '+(parseFloat(ob2[2])*0.8).toFixed(2)+'m');
+        mv.setAttribute('camera-orbit',(parseFloat(ob2[0])-40)+'deg 62deg '+(parseFloat(ob2[2])*1.15).toFixed(2)+'m');
         mv.addEventListener('load',function(){setTimeout(function(){mv.cameraOrbit=home.orbit;},250);},{once:true});
       })();}
       document.addEventListener('click',function(ev){
