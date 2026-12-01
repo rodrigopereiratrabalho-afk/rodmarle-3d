@@ -235,6 +235,20 @@ body.rm3d-v2{overflow-x:clip}
 .rm3d-v2 .rm3d-stage .hs.lab .lb b{font-size:13px;line-height:1.2;color:var(--ink,#0B3039)}
 .rm3d-v2 .rm3d-stage .hs.lab .lb small{font-size:11.5px;line-height:1.2;color:#4c6168}
 .rm3d-v2 .rm3d-stage .hs.lab.on .lb{background:var(--ink,#0B3039)}.rm3d-v2 .rm3d-stage .hs.lab.on .lb b,.rm3d-v2 .rm3d-stage .hs.lab.on .lb small{color:#fff}
-.rm3d-v2 .rm3d-stage .hs.lab[data-visible]{opacity:1}.rm3d-v2 .rm3d-stage .hs.lab:not([data-visible]){opacity:.35}
 .rm3d-v2 .rm3d-stage .hs.lab:focus-visible .lb{outline:2px solid var(--pet,#117793);outline-offset:2px}
 @media (max-width:900px){.rm3d-v2 .rm3d-stage .hs.lab .lb{padding:4px 8px 5px;border-radius:10px}.rm3d-v2 .rm3d-stage .hs.lab .lb b{font-size:11px}.rm3d-v2 .rm3d-stage .hs.lab .lb small{font-size:10px}}
+
+/* v2i: janela pequena "Tipos de fixacao" no painel, sem passo 2 (Rodrigo 2026-12-01) */
+.rmx-panel.rmx-popon{overflow:hidden}
+.rmx-fixpop{position:absolute;inset:10px;z-index:6;display:flex;flex-direction:column;gap:12px;padding:18px;border-radius:18px;background:#fff;box-shadow:0 18px 50px rgba(11,48,57,.22);overflow-y:auto;overscroll-behavior:contain;animation:rmxPopIn .28s cubic-bezier(.2,.8,.2,1)}
+.rmx-fixpop[hidden]{display:none}
+@keyframes rmxPopIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rmx-fixpop{animation:none}}
+.rmx-pophead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rmx-pophead .rmx-h{margin:0}
+.rmx-popx{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.rmx-popx:hover{background:var(--mist)}.rmx-popx:focus-visible,.rmx-fixlink:focus-visible{outline:2px solid var(--pet);outline-offset:2px}
+.rmx-fixpop .rm3d-fixtabs{margin:0}
+.rmx-fixpop .rmx-fixh{margin:0;font-weight:700;color:var(--ink);font-size:14.5px}
+.rmx-fixlink{align-self:flex-start;margin-top:8px;border:0;background:none;padding:2px 0;font:inherit;font-size:13.5px;font-weight:600;color:var(--pet);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media (max-width:900px){.rm3d-v2 .rmx-panel{position:relative}.rmx-fixpop{inset:0}}

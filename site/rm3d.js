@@ -266,10 +266,8 @@
         var SL=['Cor, fixação e quantidade','Como se fixa'], cur=-1, DIMON=false, SCR=function(){return innerWidth>900;};
         /* passos claros com botoes Seguinte/Anterior (Rodrigo 2026-12-01: o scroll nao era intuitivo; tem de funcionar no telemovel) */
         fbar.style.display='none';
-        var CAPS=['Escolha a cor: o 3D muda logo de cor.','O 3D mostra a montagem da fixação escolhida.'];
-        function applyState(i){if(i===cur){return;} cur=i;
-          [].forEach.call(pan.querySelectorAll('.rmx-slide'),function(x,k){x.classList.toggle('on',k===i);});
-          [].forEach.call(pan.querySelectorAll('.rmx-prog button'),function(x,k){x.classList.toggle('on',k===i); x.classList.toggle('done',k<i); x.setAttribute('aria-current',k===i?'step':'false');});
+                function applyState(i){if(i===cur){return;} cur=i;
+          var pop=pan.querySelector('.rmx-fixpop'); if(pop){if(i===1){pan.scrollTop=0;} pop.hidden=i!==1; pan.classList.toggle('rmx-popon',i===1); if(i===1){var cl=pop.querySelector('.rmx-popx'); if(cl){cl.focus({preventScroll:true});}}}
           var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();}
           setFix(i===1); syncTools();
           if(i===0){cap.hidden=true; zoomLim(); if(!PWANT){mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}}}
@@ -280,8 +278,8 @@
         /* a roda do rato sobre o 3D faz andar a pagina (nao faz zoom); zoom com os botoes + e - ou Ctrl+roda */
         var zb=el('div','rmx-zoom'); [['+','Aproximar',0.85],['−','Afastar',1.18]].forEach(function(z){var b=el('button','',z[0]); b.type='button'; b.title=z[1]; b.setAttribute('aria-label',z[1]);
           b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var o=mv.getCameraOrbit(); mv.cameraOrbit=(o.theta*180/Math.PI).toFixed(2)+'deg '+(o.phi*180/Math.PI).toFixed(2)+'deg '+(o.radius*z[2]).toFixed(2)+'m';}); zb.appendChild(b);}); stage.appendChild(zb);
-        tl.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b){return;} ev.preventDefault(); ev.stopPropagation(); var g=b.getAttribute('data-g')||'p'; if(g==='b'){goSlide(0);}else if(g==='m'){goSlide(1);}else if(g==='d'){if(cur===1){goSlide(0);} DIMON=!DIMON; syncTools();}else{if(cur===1){goSlide(0);} setPessoa(!PWANT); syncTools();}},true);
-        FIXV2=function(){var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();} if(cur===1){playFrom(0);}};
+        tl.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b){return;} ev.preventDefault(); ev.stopPropagation(); var g=b.getAttribute('data-g')||'p'; if(g==='b'){goSlide(0);}else if(g==='m'){goSlide(cur===1?0:1);}else if(g==='d'){if(cur===1){goSlide(0);} DIMON=!DIMON; syncTools();}else{if(cur===1){goSlide(0);} setPessoa(!PWANT); syncTools();}},true);
+        FIXV2=function(){var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();} if(cur===1){playFrom(0);}else{goSlide(1);}};
         fixBtn.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation(); setFix(!fixOn);},true);
         [].forEach.call(tl.querySelectorAll('button'),function(b){if(b!==fixBtn){b.addEventListener('click',function(ev){if(fixOn){setFix(false); if(b.getAttribute('data-g')==='b'){ev.preventDefault();ev.stopImmediatePropagation();}}},true);}});
         rs.addEventListener('click',function(){setFix(false);},true); chips.addEventListener('click',function(){setFix(false);},true);
@@ -291,23 +289,32 @@
           if(top&&grid&&info&&gal&&price){
             if(hero.parentNode!==top){grid.insertAdjacentElement('beforebegin',hero);}
             if(!pan.firstChild){
-              var prog=el('div','rmx-prog'); SL.forEach(function(t,k){var x=el('button',''); x.type='button'; x.appendChild(el('i','',String(k+1))); x.appendChild(el('span','',t)); x.addEventListener('click',function(ev){ev.preventDefault(); goSlide(k);}); prog.appendChild(x);}); pan.appendChild(prog);
               var sl=el('div','rmx-slides'); pan.appendChild(sl);
-              var s1=el('div','rmx-slide'); if(tag){s1.appendChild(tag.cloneNode(true));} s1.appendChild(el('h3','rmx-h','Escolha a cor, a fixação e a quantidade')); s1.appendChild(el('div','rmx-cfgslot'));
+              var s1=el('div','rmx-slide on'); if(tag){s1.appendChild(tag.cloneNode(true));} s1.appendChild(el('h3','rmx-h','Escolha a cor, a fixação e a quantidade')); s1.appendChild(el('div','rmx-cfgslot'));
               var qw=el('div','rmx-qty'); qw.appendChild(el('div','rfp-config-label','Quantidade')); var qr2=el('div','rmx-qtyrow'); var qm=el('button','','−'), qn=el('input'), qp=el('button','','+'); qm.type=qp.type='button'; qm.setAttribute('aria-label','Menos um'); qp.setAttribute('aria-label','Mais um');
               qn.type='number'; qn.min='1'; qn.value='1'; qn.inputMode='numeric'; qn.setAttribute('aria-label','Quantidade'); qr2.appendChild(qm); qr2.appendChild(qn); qr2.appendChild(qp); qw.appendChild(qr2); s1.appendChild(qw);
               function setQ(v){QTY=Math.max(1,Math.min(999,parseInt(v,10)||1)); qn.value=String(QTY); showTotal();}
               qm.addEventListener('click',function(ev){ev.preventDefault(); setQ(QTY-1);}); qp.addEventListener('click',function(ev){ev.preventDefault(); setQ(QTY+1);}); qn.addEventListener('change',function(){setQ(qn.value);});
-              var s2=el('div','rmx-slide'); s2.appendChild(el('h3','rmx-h rmx-fixh','Como se fixa')); s2.appendChild(el('div','rmx-fixslot'));
+              /* sem passo 2 (Rodrigo 2026-12-01): ao carregar em Fixacao abre uma janela pequena com os tipos de fixacao; o 3D mostra a montagem */
+              var s2=el('div','rmx-fixpop'); s2.hidden=true; s2.setAttribute('role','dialog'); s2.setAttribute('aria-label','Tipos de fixação');
+              var ph=el('div','rmx-pophead'); ph.appendChild(el('h3','rmx-h','Tipos de fixação')); var px=el('button','rmx-popx','×'); px.type='button'; px.setAttribute('aria-label','Fechar'); px.addEventListener('click',function(ev){ev.preventDefault(); goSlide(0);}); ph.appendChild(px); s2.appendChild(ph);
+              s2.appendChild(tabsBox); s2.appendChild(el('p','rmx-fixh','Como se fixa')); s2.appendChild(el('div','rmx-fixslot'));
+              s2.addEventListener('keydown',function(ev){if(ev.key==='Escape'){goSlide(0);}});
               if(dims){var d2=el('p','rmx-dimsline',(dims.querySelector('strong')||dims).textContent.trim()); s1.insertBefore(d2,s1.querySelector('.rmx-cfgslot'));}
               var s3=null, s4=null;
-              [s1,s2].forEach(function(x,k){var nv=el('div','rmx-nav'); if(k>0){var bk=el('button','rmx-back','← Anterior'); bk.type='button'; bk.addEventListener('click',function(ev){ev.preventDefault(); goSlide(k-1);}); nv.appendChild(bk);}
-                if(k<SL.length-1){var nx=el('button','rmx-nextb','Seguinte: '+SL[k+1]+' →'); nx.type='button'; nx.addEventListener('click',function(ev){ev.preventDefault(); goSlide(k+1);}); nv.appendChild(nx);} x.appendChild(nv); sl.appendChild(x);}); pan.appendChild(el('div','rmx-buy'));
+              sl.appendChild(s1); pan.appendChild(s2); pan.appendChild(el('div','rmx-buy'));
+              /* escolher o tipo na janela muda tambem a opcao do Odoo (preco) */
+              [].forEach.call(tabsBox.querySelectorAll('button'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k');
+                [].forEach.call(document.querySelectorAll('.rfp-dynamic-variant-group'),function(g){var lab=g.querySelector('.rfp-config-label'); if(!lab||!/fixa/i.test(lab.textContent)){return;}
+                  [].forEach.call(g.querySelectorAll('.rfp-dynamic-option'),function(o){if(fixKey(o.textContent||'')===k){var ip=o.querySelector('input'); if(ip&&!ip.checked){ip.click();}}});});
+                if(cur===1){playFrom(0);}});});
               var fs2=s2.querySelector('.rmx-fixslot'); fs2.appendChild(reqBox); fs2.appendChild(stepsBox); fs2.appendChild(rp);
               cur=-1; applyState(0);
             }
             var slot=pan.querySelector('.rmx-cfgslot'), buy=pan.querySelector('.rmx-buy'), arslot=buy;
             if(cfg&&cfg.parentNode!==slot){slot.appendChild(cfg);}
+            if(cfg&&!cfg.querySelector('.rmx-fixlink')){[].forEach.call(cfg.querySelectorAll('.rfp-dynamic-variant-group'),function(g){var lab=g.querySelector('.rfp-config-label'); if(!lab||!/fixa/i.test(lab.textContent)){return;}
+              var fk=el('button','rmx-fixlink','Ver os tipos de fixação'); fk.type='button'; fk.addEventListener('click',function(ev){ev.preventDefault(); goSlide(1);}); g.appendChild(fk);});}
             if(price&&price.parentNode!==buy){buy.insertBefore(price,buy.firstChild);}
             if(qb&&qb.parentNode!==buy){buy.appendChild(qb);}
             if(qb&&qb.dataset.rfQuoteBound&&!qb.dataset.rmxQty){qb.dataset.rmxQty='1'; qb.addEventListener('click',function(){if(QTY<2){return;} try{var key='rodmarle_quote', cart=JSON.parse(localStorage.getItem(key)||'[]');
