@@ -166,3 +166,20 @@ body.rm3d-v2{overflow-x:clip}
 .rmx-panel .rmx-buy{flex:none}
 @media (prefers-reduced-motion:reduce){.rmx-slide.on,.rmx-next:after{animation:none}}
 @media (max-width:900px){.rmx-hero.rmx-scrolly{height:auto}.rmx-scrolly .rmx-stagewrap{position:relative;top:auto}.rmx-prog,.rmx-next{display:none}.rmx-slide{display:flex!important;animation:none!important}.rmx-slides{overflow:visible;display:flex;flex-direction:column;gap:22px}}
+/* v2e (2026-12-01): progresso continuo, botoes de zoom, sem detalhes/descricao em baixo, produtos da categoria */
+.rmx-prog button{border-bottom:0;padding-bottom:9px;background:linear-gradient(var(--ink),var(--ink)) left bottom/calc(var(--f,0)*100%) 3px no-repeat,linear-gradient(var(--stone),var(--stone)) left bottom/100% 3px no-repeat}
+.rmx-prog button.done,.rmx-prog button.on{border-color:transparent}
+.rmx-zoom{position:absolute;top:24px;right:calc(min(360px,30%) + 146px);z-index:4;display:flex;border-radius:999px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(11,48,57,.08)}
+.rmx-zoom button{width:42px;height:42px;border:0;background:none;color:var(--ink);font:600 20px/1 inherit;cursor:pointer;border-radius:999px}
+.rmx-zoom button:hover{background:rgba(11,48,57,.06)}
+.rmx-cube{right:calc(min(360px,30%) + 160px)}
+.rm3d-v2 .rm3d-det,.rm3d-v2 .rfp-ref-info{display:none!important}
+.rm3d-v2 .rfp-ref-grid{display:block!important;max-width:860px;margin-left:auto;margin-right:auto}
+.rfp-related.rmx-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.rfp-related.rmx-rel .rfp-product-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink,#0B3039);border:2px solid var(--rfp-cat,#d3dddE);border-radius:16px;overflow:hidden;background:#fff;transition:transform .25s}
+.rfp-related.rmx-rel .rfp-product-card:hover{transform:translateY(-3px)}
+.rfp-related.rmx-rel .rfp-product-media{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center}
+.rfp-related.rmx-rel .rfp-product-media img{width:100%;height:100%;object-fit:contain}
+.rfp-related.rmx-rel .rfp-product-badge{display:none}
+.rfp-related.rmx-rel .rfp-product-title{padding:0 14px 14px;font-weight:700;font-size:14.5px}
+@media (max-width:900px){.rmx-zoom{right:116px;top:16px}.rmx-zoom button{width:36px;height:36px}}

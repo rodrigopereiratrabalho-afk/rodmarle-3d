@@ -117,6 +117,18 @@
         vis(sc,'Banco',b); vis(sc,'Cotas',d ? b : false); vis(sc,'Macicos',m); vis(sc,'CotasMacicos',d ? m : false); vis(sc,'Enterrado',m); ['EnPerfil','EnAco','EnFix','EnBetao'].forEach(function(n){vis(sc,n,true);});
         if(sc.updateShadow){sc.updateShadow();} sc.queueRender(); mv.classList.toggle('rm3d-nob',!b);}
       mv.addEventListener('load',function(){prep(mv);applyTools();});
+      /* luz que acompanha a camara: o lado que se ve esta sempre iluminado (Rodrigo 2026-12-01: tras nao pode ficar escuro) */
+      var H0=parseFloat(C.orbit.split(' ')[0])*Math.PI/180;
+      [mv,mv2].forEach(function(v){function hl(){var sc=scn(v); if(!sc||!sc.environmentRotation){return;} sc.environmentRotation.y=v.getCameraOrbit().theta-H0; sc.queueRender();}
+        v.addEventListener('camera-change',hl); v.addEventListener('load',function(){setTimeout(hl,50);});});
+      /* outros produtos da mesma categoria no fim da pagina */
+      (function related(n){var box=document.querySelector('.rfp-related'), cat=document.querySelector('a[href*="/shop/category/"]');
+        if(!box||!cat){if(n<40){setTimeout(function(){related(n+1);},300);} return;} if(box.children.length){return;}
+        fetch(cat.getAttribute('href')).then(function(r){return r.text();}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html'), here=location.pathname;
+          [].slice.call(d.querySelectorAll('a.rfp-product-card')).filter(function(c){return c.getAttribute('href')!==here;}).slice(0,8).forEach(function(c){
+            var k=document.importNode(c,true), bd=k.querySelector('.rfp-product-badge'); if(bd){var col=bd.style.getPropertyValue('--rfp-color'); if(col){k.style.setProperty('--rfp-cat',col.trim());}}
+            var im=k.querySelector('img'); if(im){im.loading='lazy';} box.appendChild(k);});
+          box.classList.add('rmx-rel');}).catch(function(){});})(0);
       tools.forEach(function(b){b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();b.classList.toggle('on');applyTools();});});
       /* realidade aumentada: so o produto, tamanho real */
       setSrc(mvAR,C.file+'-ar.glb');
@@ -220,34 +232,27 @@
         function paintSwatches(){document.querySelectorAll('.rmx-panel .rfp-dynamic-option').forEach(function(o){if(o.querySelector('.rmx-sw')){return;} var k=corDe(o.textContent); var grp=o.closest('.rfp-dynamic-variant-group'), lb=grp?grp.querySelector('.rfp-config-label'):null; if(!k||!lb||!/cor|colo/i.test(lb.textContent)){return;} var c=CORES[k], sw=el('i','rmx-sw'); sw.style.background='rgb('+Math.round(Math.pow(c[0]/0.78,1/2.2)*255)+','+Math.round(Math.pow(c[1]/0.78,1/2.2)*255)+','+Math.round(Math.pow(c[2]/0.78,1/2.2)*255)+')'; o.insertBefore(sw,o.firstChild);});}
         /* escala humana: boneco sentado (1,75 m) que se liga e desliga */
         var pb=el('button','','Pessoa'); pb.type='button'; pb.title='Mostrar uma pessoa sentada (1,75 m) para ver o tamanho'; tl.appendChild(pb);
-        function addPerson(){var sc=scn(mv); if(!sc){return null;} var ex=sc.getObjectByName('Pessoa'); if(ex){return ex;}
+        /* pessoa sentada realista (manequim, 1,75 m), pose feita a partir de um modelo humano articulado; dados em glb/pessoa.bin */
+        var PBIN=null, PLOAD=false, PWANT=false;
+        function loadPerson(){if(PLOAD){return;} PLOAD=true; var u=CDN+'pessoa.bin';
+          fetch(u).then(function(r){if(!r.ok){throw 0;} return r.arrayBuffer();}).catch(function(){return fetch(RAW+'pessoa.bin').then(function(r){return r.arrayBuffer();});})
+            .then(function(ab){PBIN=ab; if(PWANT){setPessoa(true);}}).catch(function(){});}
+        function addPerson(){var sc=scn(mv); if(!sc){return null;} var ex=sc.getObjectByName('Pessoa'); if(ex){return ex;} if(!PBIN){loadPerson(); return null;}
           var ban=sc.getObjectByName('Banco'), src=null, bx=null; if(!ban){return null;} ban.updateMatrixWorld(true);
           ban.traverse(function(o){if(o.isMesh&&o.visible){if(!src){src=o;} o.geometry.computeBoundingBox(); var q=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); bx=bx?bx.union(q):q;}}); if(!src||!bx){return null;}
-          var par=ban.parent, lo=bx.min, hi=bx.max;
-          var X=Math.min(lo.x,hi.x)+0.3*Math.abs(hi.x-lo.x), Ys=Math.max(lo.y,hi.y), Yg=Math.min(lo.y,hi.y), Zc=(lo.z+hi.z)/2;
-          var P=[],N=[],I=[];
-          function sph(c,rx,ry,rz){var n0=P.length/3, A=18, B=12; for(var b=0;b<=B;b++){var th=Math.PI*b/B; for(var a=0;a<=A;a++){var ph=2*Math.PI*a/A; var nx=Math.sin(th)*Math.cos(ph), ny=Math.cos(th), nz=Math.sin(th)*Math.sin(ph);
-              P.push(c[0]+rx*nx,c[1]+ry*ny,c[2]+rz*nz); var l=Math.hypot(nx/rx,ny/ry,nz/rz)||1; N.push(nx/rx/l,ny/ry/l,nz/rz/l);}}
-            for(b=0;b<B;b++){for(a=0;a<A;a++){var p=n0+b*(A+1)+a, q=p+A+1; I.push(p,p+1,q,p+1,q+1,q);}}}
-          function tube(a,b2,r1,r2){var d=[b2[0]-a[0],b2[1]-a[1],b2[2]-a[2]], L=Math.hypot(d[0],d[1],d[2]); d=d.map(function(v){return v/L;});
-            var t=Math.abs(d[1])<0.9?[0,1,0]:[1,0,0], u=[d[1]*t[2]-d[2]*t[1],d[2]*t[0]-d[0]*t[2],d[0]*t[1]-d[1]*t[0]], lu=Math.hypot(u[0],u[1],u[2]); u=u.map(function(v){return v/lu;});
-            var w=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]], n0=P.length/3, A=16;
-            [[a,r1],[b2,r2]].forEach(function(e){for(var k=0;k<=A;k++){var f=2*Math.PI*k/A, c=Math.cos(f), s2=Math.sin(f), n=[c*u[0]+s2*w[0],c*u[1]+s2*w[1],c*u[2]+s2*w[2]];
-              P.push(e[0][0]+e[1]*n[0],e[0][1]+e[1]*n[1],e[0][2]+e[1]*n[2]); N.push(n[0],n[1],n[2]);}});
-            for(var k=0;k<A;k++){var p=n0+k, q=n0+A+1+k; I.push(p,q,p+1,p+1,q,q+1);} sph(b2,r2,r2,r2);}
-          var y=Ys, z=Zc;
-          sph([X,y+0.10,z-0.02],0.17,0.10,0.13); sph([X,y+0.37,z-0.05],0.18,0.24,0.11);
-          tube([X,y+0.58,z-0.05],[X,y+0.68,z-0.04],0.05,0.05); sph([X,y+0.79,z-0.03],0.09,0.115,0.10);
-          [-1,1].forEach(function(sx){var hip=[X+sx*0.09,y+0.09,z+0.02], knee=[X+sx*0.10,y+0.10,z+0.44], ank=[X+sx*0.11,Yg+0.09,z+0.48];
-            tube(hip,knee,0.075,0.056); tube(knee,ank,0.052,0.04); sph([X+sx*0.11,Yg+0.04,z+0.53],0.045,0.04,0.11);
-            var sh=[X+sx*0.20,y+0.53,z-0.05], el2=[X+sx*0.23,y+0.28,z+0.02], wr=[X+sx*0.15,y+0.16,z+0.26];
-            sph(sh,0.055,0.055,0.055); tube(sh,el2,0.046,0.04); tube(el2,wr,0.04,0.032); sph([X+sx*0.145,y+0.15,z+0.31],0.035,0.026,0.06);});
+          var par=ban.parent, X=bx.min.x+0.3*(bx.max.x-bx.min.x), Ys=bx.max.y, Zc=(bx.min.z+bx.max.z)/2-0.03;
           var GeoC=src.geometry.constructor, AttC=src.geometry.attributes.position.constructor, MeshC=src.constructor;
-          var g=new GeoC(); g.setAttribute('position',new AttC(new Float32Array(P),3)); g.setAttribute('normal',new AttC(new Float32Array(N),3)); g.setIndex(I); g.computeBoundingBox(); g.computeBoundingSphere();
-          var m=src.material.clone(); ['map','normalMap','roughnessMap','metalnessMap','aoMap'].forEach(function(k){if(k in m){m[k]=null;}}); m.vertexColors=false; m.flatShading=false;
-          if(m.color){m.color.setRGB(0.70,0.74,0.76);} m.roughness=0.75; m.metalness=0; m.transparent=false; m.opacity=1; m.needsUpdate=true;
-          var me=new MeshC(g,m); me.name='Pessoa'; me.visible=false; par.updateMatrixWorld(true); me.applyMatrix4(par.matrixWorld.clone().invert()); par.add(me); return me;}
-        function setPessoa(on){var p=addPerson(); if(!p){return;} pb.classList.toggle('on',on); if(p.visible===on){return;} p.visible=on; var sc=scn(mv); if(sc){sc.queueRender();}
+          var grp=new par.constructor(); grp.name='Pessoa'; var dv=new DataView(PBIN), off=0, np=dv.getUint32(0,true); off=4;
+          for(var k=0;k<np;k++){var nv=dv.getUint32(off,true), ni=dv.getUint32(off+4,true); off+=8;
+            var p16=new Int16Array(PBIN,off,nv*3); off+=nv*6; var n8=new Int8Array(PBIN,off,nv*3); off+=nv*3; off+=(4-((nv*3)%4))%4;
+            var i16=new Uint16Array(PBIN,off,ni); off+=ni*2; if((ni*2)%4){off+=2;}
+            var P=new Float32Array(nv*3), N=new Float32Array(nv*3); for(var t=0;t<nv;t++){P[t*3]=X+p16[t*3]/1000; P[t*3+1]=Ys+p16[t*3+1]/1000; P[t*3+2]=Zc+p16[t*3+2]/1000; N[t*3]=n8[t*3]/127; N[t*3+1]=n8[t*3+1]/127; N[t*3+2]=n8[t*3+2]/127;}
+            var g=new GeoC(); g.setAttribute('position',new AttC(P,3)); g.setAttribute('normal',new AttC(N,3)); g.setIndex(new AttC(new Uint16Array(i16),1)); g.computeBoundingBox(); g.computeBoundingSphere();
+            var m=src.material.clone(); ['map','normalMap','roughnessMap','metalnessMap','aoMap'].forEach(function(kk){if(kk in m){m[kk]=null;}}); m.vertexColors=false; m.flatShading=false;
+            var c=k===0?[0.50,0.54,0.57]:[0.86,0.88,0.89]; if(m.color){m.color.setRGB(c[0],c[1],c[2]);} m.roughness=0.55; m.metalness=0; m.transparent=false; m.opacity=1; m.needsUpdate=true;
+            grp.add(new MeshC(g,m));}
+          grp.visible=false; par.updateMatrixWorld(true); grp.applyMatrix4(par.matrixWorld.clone().invert()); par.add(grp); return grp;}
+        function setPessoa(on){PWANT=on; pb.classList.toggle('on',on); var p=addPerson(); if(!p){return;} pb.classList.toggle('on',on); if(p.visible===on){return;} p.visible=on; var sc=scn(mv); if(sc){sc.queueRender();}
           var oc=mv.getCameraOrbit(); if(on){mv.cameraTarget='0.3m 0.5m 0m'; mv.cameraOrbit=(oc.theta*180/Math.PI).toFixed(1)+'deg 74deg '+(fillR()*1.25).toFixed(2)+'m';}else{mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}}
         pb.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); setPessoa(!pb.classList.contains('on'));});
         /* cubo de vistas: Frente, Topo, Lado (Rodrigo 2026-12-01) */
@@ -276,7 +281,16 @@
           if(i===0||i===2){cap.hidden=true; zoomLim(); mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}}
         function onScroll(){if(!SCR()){return;} var r=hero.getBoundingClientRect(), tot=hero.offsetHeight-innerHeight; var p=tot>0?Math.min(0.999,Math.max(0,-r.top/tot)):0; applyState(Math.floor(p*SL.length));}
         function goSlide(i){if(!SCR()){applyState(i);return;} var t=hero.getBoundingClientRect().top+scrollY, tot=hero.offsetHeight-innerHeight; scrollTo({top:t+tot*(i+0.5)/SL.length,behavior:'smooth'});}
-        addEventListener('scroll',onScroll,{passive:true}); mv.addEventListener('load',function(){var c=cur; cur=-1; applyState(c<0?0:c);});
+        addEventListener('scroll',onScroll,{passive:true});
+        /* a roda do rato sobre o 3D faz andar os passos (nao faz zoom); zoom com os botoes + e - ou Ctrl+roda */
+        stage.addEventListener('wheel',function(ev){if(SCR()&&!ev.ctrlKey){ev.stopPropagation();}},{capture:true,passive:true});
+        var zb=el('div','rmx-zoom'); [['+','Aproximar',0.85],['−','Afastar',1.18]].forEach(function(z){var b=el('button','',z[0]); b.type='button'; b.title=z[1]; b.setAttribute('aria-label',z[1]);
+          b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var o=mv.getCameraOrbit(); mv.cameraOrbit=(o.theta*180/Math.PI).toFixed(2)+'deg '+(o.phi*180/Math.PI).toFixed(2)+'deg '+(o.radius*z[2]).toFixed(2)+'m';}); zb.appendChild(b);}); stage.appendChild(zb);
+        /* encaixe suave em cada passo quando o scroll para */
+        var snapT=0; addEventListener('scroll',function(){if(!SCR()){return;} clearTimeout(snapT); snapT=setTimeout(function(){var r=hero.getBoundingClientRect(), tot=hero.offsetHeight-innerHeight, y=-r.top; if(y<=2||y>=tot-2){return;}
+          var k=Math.min(SL.length-1,Math.floor(y/tot*SL.length)), tg=r.top+scrollY+(k===0?0:tot*(k+0.5)/SL.length); if(Math.abs(tg-scrollY)>6){scrollTo({top:tg,behavior:'smooth'});}},180);},{passive:true});
+        addEventListener('scroll',function(){var r=hero.getBoundingClientRect(), tot=hero.offsetHeight-innerHeight, f=tot>0?Math.max(0,Math.min(1,-r.top/tot))*SL.length:0;
+          [].forEach.call(pan.querySelectorAll('.rmx-prog button'),function(x,k){x.style.setProperty('--f',Math.max(0,Math.min(1,f-k)).toFixed(3));});},{passive:true}); mv.addEventListener('load',function(){var c=cur; cur=-1; applyState(c<0?0:c);});
         tl.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b||!SCR()){return;} ev.preventDefault(); ev.stopPropagation(); var g=b.getAttribute('data-g')||'p'; goSlide(['b','m','d','p'].indexOf(g));},true);
         FIXV2=function(){var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();} if(!SCR()){setFix(true);}else if(cur===1){playFrom(0);}};
         fixBtn.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation(); setFix(!fixOn);},true);
