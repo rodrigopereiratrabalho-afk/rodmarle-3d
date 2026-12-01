@@ -168,7 +168,7 @@
         document.body.classList.add('rm3d-v2');
         try{var MVE=customElements.get('model-viewer'); if(MVE){MVE.minimumRenderScale=1;}}catch(e){}
         mv.removeAttribute('auto-rotate'); mv.autoRotate=false;
-        mv.setAttribute('shadow-intensity','0.55'); mv.setAttribute('shadow-softness','1'); mv.setAttribute('rotation-per-second','8deg'); mv.setAttribute('interpolation-decay','120');
+        mv.setAttribute('shadow-intensity','0'); mv.setAttribute('rotation-per-second','8deg'); mv.setAttribute('interpolation-decay','120');
         var hero=el('section','rmx-hero'), wrapS=el('div','rmx-stagewrap'); hero.appendChild(wrapS); wrapS.appendChild(stage);
         var tl=stage.querySelector('.rm3d-tools'); stage.appendChild(tl);
         var fs=el('button','rm3d-fs'); fs.type='button'; fs.title='Ecrã inteiro'; fs.setAttribute('aria-label','Ecrã inteiro');
