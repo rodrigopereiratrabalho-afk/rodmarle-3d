@@ -281,3 +281,5 @@ body.rm3d-v2{overflow-x:clip}
 .rmx-feats{display:flex;flex-wrap:wrap;gap:8px}
 .rmx-feats li{border:1px solid rgba(11,48,57,.14);border-left:1px solid rgba(11,48,57,.14);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.85)}
 .rmx-feats .rmx-fm{font-size:14px;font-weight:600}
+.rmx-feats.rmx-feats-m{display:none}
+@media (max-width:900px){.rmx-feats.rmx-feats-m{display:flex;margin:0 0 4px}}
