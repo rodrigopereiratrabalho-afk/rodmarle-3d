@@ -277,3 +277,7 @@ body.rm3d-v2{overflow-x:clip}
 @media (max-width:900px){.rmx-feats-m{display:grid;margin:0 0 4px;grid-template-columns:1fr 1fr;gap:10px 14px}.rmx-feats-m .rmx-fm{font-size:14px}}
 .rmx-feats{grid-template-columns:repeat(2,max-content)}
 @media (max-width:900px){.rmx-feats-m{grid-template-columns:1fr}}
+/* etiquetas de material (Rodrigo 2026-12-01): so plastico e parafusos, por baixo da medida */
+.rmx-feats{display:flex;flex-wrap:wrap;gap:8px}
+.rmx-feats li{border:1px solid rgba(11,48,57,.14);border-left:1px solid rgba(11,48,57,.14);border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.85)}
+.rmx-feats .rmx-fm{font-size:14px;font-weight:600}
