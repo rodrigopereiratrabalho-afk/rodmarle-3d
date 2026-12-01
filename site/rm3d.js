@@ -95,8 +95,8 @@
           var vf=parseFloat(mv.getAttribute('field-of-view')||'20')*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*W/H);
           var D=Math.sqrt(g.x*g.x+g.z*g.z)*0.92, r=Math.max(D/2/Math.tan(hf/2), g.y*1.2/2/Math.tan(vf/2))+D*0.2;
           return Math.min(r*1.05,d);}catch(e){return d*0.8;}}
-      function zoomLim(r){var d=parseFloat(C.orbit.split(' ')[2]); var f=fillR(); var lo=r?Math.min(r,f):f;
-        mv.setAttribute('min-camera-orbit','auto 0deg '+lo.toFixed(2)+'m'); var fv=mv.getAttribute('field-of-view')||'20deg'; mv.setAttribute('min-field-of-view',fv); mv.setAttribute('max-field-of-view',fv); mv.setAttribute('max-camera-orbit','auto 95deg '+(d*1.5).toFixed(2)+'m');}
+      var HOMER=0; function zoomLim(r){var d=parseFloat(C.orbit.split(' ')[2]); var f=fillR(); var lo=r?Math.min(r,f):f;
+        mv.setAttribute('min-camera-orbit','auto 0deg '+lo.toFixed(2)+'m'); var fv=mv.getAttribute('field-of-view')||'20deg'; mv.setAttribute('min-field-of-view',fv); mv.setAttribute('max-field-of-view',fv); mv.setAttribute('max-camera-orbit','auto 95deg '+Math.max(d*1.5,HOMER*1.3).toFixed(2)+'m');}
       zoomLim(); mv.addEventListener('load',function(){setTimeout(function(){zoomLim();},400);}); addEventListener('resize',function(){zoomLim();});
       function pick(i){
         hs.forEach(function(e){e.classList.toggle('on',e.getAttribute('data-i')===i);});
@@ -335,7 +335,14 @@
         var ob2=C.orbit.split(' '); home.orbit=(parseFloat(ob2[0])+2)+'deg 70deg '+parseFloat(ob2[2]).toFixed(2)+'m'; home.target=(innerWidth>900?'0.3m':'0m')+' 0.02m 0m'; mv.setAttribute('camera-target',home.target);
         /* entrada: um so movimento de camara ate a vista de 3/4 */
         mv.setAttribute('camera-orbit',(parseFloat(ob2[0])-40)+'deg 62deg '+(parseFloat(ob2[2])*1.15).toFixed(2)+'m');
-        mv.addEventListener('load',function(){setTimeout(function(){mv.cameraOrbit=home.orbit;},250);},{once:true});
+        /* vista inicial ajustada a cada produto: cabe todo acima do nome (computador) ou no quadro (telemovel) - auditoria 2026-12-01 */
+        function fitHome(){var g=bancoDim(); if(!g){return;} var W=mv.clientWidth, H=mv.clientHeight, desk=innerWidth>900; if(desk){var pn=document.querySelector('.rmx-panel'); if(pn){W-=pn.offsetWidth+24;}} if(W<50||H<50){return;}
+          var tv=Math.tan(parseFloat(mv.getAttribute('field-of-view')||'20')*Math.PI/360), th=tv*W/H, D=Math.sqrt(g.x*g.x+g.z*g.z), ext=g.y*0.94+Math.max(g.x,g.z)*0.34, fr=desk?0.5:0.72;
+          var R=Math.max(D/(0.88*2*th), ext/(fr*2*tv)); var Vh=2*R*tv, ty=g.y/2-(desk?0.13*Vh:0.02*Vh);
+          home.orbit=(parseFloat(ob2[0])+2)+'deg 70deg '+R.toFixed(2)+'m'; home.target=(desk?(0.3*R/6).toFixed(2):'0')+'m '+ty.toFixed(2)+'m 0m';
+          HOMER=R; zoomLim();
+          mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}
+        mv.addEventListener('load',function(){setTimeout(fitHome,250);},{once:true});
       })();}
       /* garantia por produto (Rodrigo 2026-12-01: Banco 2A, so plastico = 20 anos) */
       if(C.garantia){(function gar(n){var ds=document.querySelectorAll('details.rfp-extra-info'), done=false;
