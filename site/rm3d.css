@@ -265,3 +265,13 @@ body.rm3d-v2{overflow-x:clip}
 .rm3d-v2 .rm3d-stage .hs.lab .lb:before{display:none}
 
 .rm3d-v2 .rm3d-stage.rmx-nomat .hs.lab{display:none}
+
+/* v2k: caracteristicas + material por baixo da medida; sem etiquetas nem pontos no 3D (Rodrigo 2026-12-01) */
+.rm3d-v2 .rm3d-stage .hs{display:none!important}
+.rmx-title.rmx-hasfeats{bottom:28px}
+.rmx-feats{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,max-content));gap:8px 22px}
+.rmx-feats li{display:flex;flex-direction:column;gap:1px;padding-left:12px;border-left:2px solid var(--pet)}
+.rmx-fp{font-size:13px;color:#4c6168}
+.rmx-fm{font-size:15px;font-weight:700;color:var(--ink)}
+.rmx-feats-m{display:none}
+@media (max-width:900px){.rmx-feats-m{display:grid;margin:0 0 4px;grid-template-columns:1fr 1fr;gap:10px 14px}.rmx-feats-m .rmx-fm{font-size:14px}}

@@ -196,6 +196,9 @@
         /* bloco do titulo por cima do palco */
         var ttl=el('div','rmx-title'), nm=(C.name||'').split(/\s+(?=\d{3,4}\s*mm|\d{3,4}$)/);
         ttl.appendChild(el('h2','rmx-name',nm[0]||C.name)); if(nm[1]){ttl.appendChild(el('span','rmx-size',nm[1].replace(/\s*mm$/,'')+' mm'));}
+        /* Rodrigo 2026-12-01: as caracteristicas com o material ficam por baixo da medida (nada em cima do 3D) */
+        function feats(){var ul=el('ul','rmx-feats'); C.hs.forEach(function(h){var li=el('li'); li.appendChild(el('span','rmx-fp',h.pt||h.t)); if(h.m){li.appendChild(el('b','rmx-fm',h.m));} ul.appendChild(li);}); return ul;}
+        if(C.hs.length&&C.hs[0].m){ttl.appendChild(feats()); ttl.classList.add('rmx-hasfeats');}
         wrapS.appendChild(ttl);
         /* pontos do produto como fichas em baixo */
         var chips=el('div','rmx-chips'); C.hs.forEach(function(h,i){var b=el('button','rmx-chip'); b.type='button'; b.setAttribute('data-i',String(i+1)); b.appendChild(el('span','n',String(i+1))); b.appendChild(el('span','',h.t)); chips.appendChild(b);
@@ -225,7 +228,7 @@
         document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.rfp-dynamic-option')){setTimeout(syncColour,60);setTimeout(syncColour,400);}},true);
         function paintSwatches(){document.querySelectorAll('.rmx-panel .rfp-dynamic-option').forEach(function(o){if(o.querySelector('.rmx-sw')){return;} var k=corDe(o.textContent); var grp=o.closest('.rfp-dynamic-variant-group'), lb=grp?grp.querySelector('.rfp-config-label'):null; if(!k||!lb||!/cor|colo/i.test(lb.textContent)){return;} var c=CORES[k], sw=el('i','rmx-sw'); sw.style.background='rgb('+Math.round(Math.pow(c[0]/0.78,1/2.2)*255)+','+Math.round(Math.pow(c[1]/0.78,1/2.2)*255)+','+Math.round(Math.pow(c[2]/0.78,1/2.2)*255)+')'; o.insertBefore(sw,o.firstChild);});}
         /* escala humana: boneco sentado (1,75 m) que se liga e desliga */
-        var pb=el('button','','Pessoa'); pb.type='button'; pb.title='Mostrar uma pessoa sentada (1,75 m) para ver o tamanho'; /* Rodrigo 2026-12-01: sem pessoa no 3D; no lugar dela fica o botao Materiais (mostra/esconde as etiquetas de material) */ var MATON=true; if(C.hs[0]&&C.hs[0].m){var mb=el('button','on','Materiais'); mb.type='button'; mb.setAttribute('data-g','mat'); mb.title='Mostrar os materiais no 3D'; tl.appendChild(mb);}
+        var pb=el('button','','Pessoa'); pb.type='button'; pb.title='Mostrar uma pessoa sentada (1,75 m) para ver o tamanho'; /* Rodrigo 2026-12-01: sem pessoa no 3D */ var MATON=true;
         /* pessoa sentada realista (manequim, 1,75 m), pose feita a partir de um modelo humano articulado; dados em glb/pessoa.bin */
         var PBIN=null, PLOAD=false, PWANT=false;
         function loadPerson(){if(PLOAD){return;} PLOAD=true; var u=CDN+'pessoa.bin';
@@ -292,7 +295,7 @@
             if(hero.parentNode!==top){grid.insertAdjacentElement('beforebegin',hero);}
             if(!pan.firstChild){
               var sl=el('div','rmx-slides'); pan.appendChild(sl);
-              var s1=el('div','rmx-slide on'); s1.appendChild(el('h3','rmx-h','Escolha a cor, a fixação e a quantidade')); s1.appendChild(el('div','rmx-cfgslot'));
+              var s1=el('div','rmx-slide on'); if(C.hs.length&&C.hs[0].m){var fm=feats(); fm.classList.add('rmx-feats-m'); s1.appendChild(fm);} s1.appendChild(el('h3','rmx-h','Escolha a cor, a fixação e a quantidade')); s1.appendChild(el('div','rmx-cfgslot'));
               var qw=el('div','rmx-qty'); qw.appendChild(el('div','rfp-config-label','Quantidade')); var qr2=el('div','rmx-qtyrow'); var qm=el('button','','−'), qn=el('input'), qp=el('button','','+'); qm.type=qp.type='button'; qm.setAttribute('aria-label','Menos um'); qp.setAttribute('aria-label','Mais um');
               qn.type='number'; qn.min='1'; qn.value='1'; qn.inputMode='numeric'; qn.setAttribute('aria-label','Quantidade'); qr2.appendChild(qm); qr2.appendChild(qn); qr2.appendChild(qp); qw.appendChild(qr2); s1.appendChild(qw);
               function setQ(v){QTY=Math.max(1,Math.min(999,parseInt(v,10)||1)); qn.value=String(QTY); showTotal();}
