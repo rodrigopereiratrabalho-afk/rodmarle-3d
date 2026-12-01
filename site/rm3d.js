@@ -87,9 +87,15 @@
       },1000);
       var home={orbit:C.orbit,target:C.target};
       /* zoom (Rodrigo 2026-12-01): o cliente so aproxima ate o produto encher o ecra; nos pontos pode ver o detalhe */
-      function zoomLim(r){var d=parseFloat(C.orbit.split(' ')[2]); var lo=r?Math.min(r,d*0.55):d*0.55;
+      function fillR(){var d=parseFloat(C.orbit.split(' ')[2]); try{var g=mv.getDimensions(), W=mv.clientWidth, H=mv.clientHeight;
+          var pan=document.querySelector('.rmx-panel'); if(pan&&innerWidth>900){W-=pan.offsetWidth+24;}
+          if(!(g&&g.x>0&&W>50&&H>50)){return d*0.8;}
+          var vf=parseFloat(mv.getAttribute('field-of-view')||'20')*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*W/H);
+          var D=Math.sqrt(g.x*g.x+g.z*g.z)*0.92, r=Math.max(D/2/Math.tan(hf/2), g.y*1.2/2/Math.tan(vf/2))+D*0.2;
+          return Math.min(r*1.05,d);}catch(e){return d*0.8;}}
+      function zoomLim(r){var d=parseFloat(C.orbit.split(' ')[2]); var f=fillR(); var lo=r?Math.min(r,f):f;
         mv.setAttribute('min-camera-orbit','auto 10deg '+lo.toFixed(2)+'m'); mv.setAttribute('max-camera-orbit','auto 95deg '+(d*1.5).toFixed(2)+'m');}
-      zoomLim();
+      zoomLim(); mv.addEventListener('load',function(){setTimeout(function(){zoomLim();},400);}); addEventListener('resize',function(){if(!stage.querySelector('.hs.on')){zoomLim();}});
       function pick(i){
         hs.forEach(function(e){e.classList.toggle('on',e.getAttribute('data-i')===i);});
         rows.forEach(function(e){e.classList.toggle('on',e.getAttribute('data-i')===i);});
