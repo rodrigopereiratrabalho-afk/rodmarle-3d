@@ -1,7 +1,7 @@
 /* Rodmarle: "Explore a categoria" com os outros produtos da mesma categoria, em todas as fichas de produto (Rodrigo 2026-12-01). */
 (function(){
   if(window.__rmRel){return;} window.__rmRel=1;
-  var css='.rfp-related.rmx-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}'+
+  var css='.rfp-related.rmx-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}'+
     '.rfp-related.rmx-rel .rfp-product-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink,#0B3039);border:2px solid var(--rfp-cat,#d3ddde);border-radius:16px;overflow:hidden;background:#fff;transition:transform .25s}'+
     '.rfp-related.rmx-rel .rfp-product-card:hover{transform:translateY(-3px)}'+
     '.rfp-related.rmx-rel .rfp-product-media{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center}'+
