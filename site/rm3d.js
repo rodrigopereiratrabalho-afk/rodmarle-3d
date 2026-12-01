@@ -166,7 +166,8 @@
       if(holder.getAttribute('data-pid')!=='63'){V2=false;}
       if(V2){(function(){
         document.body.classList.add('rm3d-v2');
-        try{if(window.ModelViewerElement){ModelViewerElement.minimumRenderScale=1;}}catch(e){}
+        try{var MVE=customElements.get('model-viewer'); if(MVE){MVE.minimumRenderScale=1;}}catch(e){}
+        mv.removeAttribute('auto-rotate'); mv.autoRotate=false;
         mv.setAttribute('shadow-intensity','0.55'); mv.setAttribute('shadow-softness','1'); mv.setAttribute('rotation-per-second','8deg'); mv.setAttribute('interpolation-decay','120');
         var hero=el('section','rmx-hero'), wrapS=el('div','rmx-stagewrap'); hero.appendChild(wrapS); wrapS.appendChild(stage);
         var tl=stage.querySelector('.rm3d-tools'); stage.appendChild(tl);
@@ -202,6 +203,7 @@
             if(hero.parentNode!==top){grid.insertAdjacentElement('beforebegin',hero);}
             if(!pan.firstChild){
               if(tag){pan.appendChild(tag.cloneNode(true));}
+              var ds=document.querySelector('.rfp-ref-desc'); if(ds){var t1=ds.textContent.trim().replace(/,?\s*parafusaria em inox a2/i,''); pan.appendChild(el('p','rmx-desc',t1));}
               if(dims){var d2=el('div','rmx-dims'); d2.appendChild(el('span','',(dims.querySelector('strong')||dims).textContent.trim())); pan.appendChild(d2);}
               var pv=price.querySelector('strong'); if(pv){var p2=el('div','rmx-price'); p2.appendChild(el('strong','',pv.textContent.trim())); p2.appendChild(el('small','','IVA incluído')); pan.appendChild(p2);}
               var go=el('button','rmx-cta','Configurar e pedir orçamento'); go.type='button'; pan.appendChild(go);
@@ -216,7 +218,10 @@
           }
           n2+=1; if(n2<120){setTimeout(arrange,250);}
         })();
-        var ob2=C.orbit.split(' '); home.orbit=ob2[0]+' 72deg '+(parseFloat(ob2[2])*0.62).toFixed(2)+'m'; home.target='0.18m 0.16m 0m'; mv.setAttribute('camera-orbit',home.orbit); mv.setAttribute('camera-target',home.target);
+        var ob2=C.orbit.split(' '); home.orbit=ob2[0]+' 72deg '+(parseFloat(ob2[2])*0.62).toFixed(2)+'m'; home.target='0.18m 0.16m 0m'; mv.setAttribute('camera-target',home.target);
+        /* entrada: um so movimento de camara ate a vista de 3/4 */
+        mv.setAttribute('camera-orbit',(parseFloat(ob2[0])-35)+'deg 60deg '+(parseFloat(ob2[2])*0.8).toFixed(2)+'m');
+        mv.addEventListener('load',function(){setTimeout(function(){mv.cameraOrbit=home.orbit;},250);},{once:true});
       })();}
       document.addEventListener('click',function(ev){
         var opt=ev.target.closest ? ev.target.closest('.rfp-dynamic-option') : null; if(!opt){return;}
