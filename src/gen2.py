@@ -50,7 +50,7 @@ def box_uv(P,N):   # projecao em caixa: cada face usa os dois eixos do seu plano
     return np.stack([u,v],1)/TILE
 TONES={'p':[],'q':[]}
 mS = mat("Aco inox", [0.62,0.63,0.64,1], 0.4); j['materials'][-1]['pbrMetallicRoughness']['metallicFactor']=0.85
-groups={'p':([],[],[]),'s':([],[],[]),'q':([],[],[])}
+groups={'p':([],[],[]),'s':([],[],[]),'q':([],[],[]),'t':([],[],[])}
 EDGES=[]; EDGESQ=[]
 PIL=cfg.get('pillars',False)   # pilares verticais em grupo proprio (pergulas: chumbam-se primeiro, o resto monta-se depois)
 def feature_edges(w, idx, ang=30):
@@ -103,12 +103,14 @@ if SCR:
     if SCR=='contacts' or (SCR=='auto' and not items):
         sel=[k for k,(w,n,i,g) in enumerate(BODIES) if g=='p' and vol(w,i)>0.8*np.prod(np.ptp(w,0))]
         items=SC.from_contacts([bx[k] for k in sel],[int(np.argmax(np.ptp(BODIES[k][0],0))) for k in sel])
-    items+= [(np.array(s_[:3])/1000,np.array(s_[3:6],float),s_[6]/1000 if len(s_)>6 else 0.010) for s_ in cfg.get('screws_add',[])]
-    geo,nsc=SC.build(items,bx); print('parafusos',nsc)
+    items+= [(np.array(s_[:3])/1000,np.array(s_[3:6],float),s_[6]/1000 if len(s_)>6 else 0.006) for s_ in cfg.get('screws_add',[])]
+    geos,nsc=SC.build(items,bx); print('parafusos',nsc)
     if nsc:
-        g=groups['s']; k=len(g[0]); g[0].extend(geo[0]); g[1].extend(geo[1]); g[2].extend([x+k for x in geo[3]])
+        for gk_,geo in zip(('s','t'),geos):
+            g=groups[gk_]; k=len(g[0]); g[0].extend(geo[0]); g[1].extend(geo[1]); g[2].extend([x+k for x in geo[3]])
 prims=[]; primQ=None
-for k,m in (('p',mP),('s',mS),('q',mP)):
+mT = mat("Torx", [0.06,0.06,0.06,1], 0.8)
+for k,m in (('p',mP),('s',mS),('q',mP),('t',mT)):
     P,N,I=groups[k]
     if not P: continue
     if k in TONES and TEX:

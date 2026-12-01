@@ -32,16 +32,27 @@ def _prism(c, ax, R, h, n=6, rot=0.0):
             I.extend(tri)
     return P, N, I
 
-def fastener(c, out, d, nut=False):
-    """Anilha + cabeca sextavada (ou porca com ponta do varao) em c (m), virada para 'out'."""
-    parts = [_prism(c, out, d * 1.05, d * 0.2, n=16),                     # anilha
-             _prism(np.asarray(c) + np.asarray(out) * d * 0.2, out, d * 0.92, d * 0.65, n=6)]   # cabeca / porca
-    if nut:
-        parts.append(_prism(np.asarray(c) + np.asarray(out) * d * 0.85, out, d * 0.5, d * 0.5, n=12))  # ponta do varao
-    P = []; N = []; I = []
-    for p, n, i in parts:
-        k = len(P); P += p; N += n; I += [x + k for x in i]
+def _star(c, ax, ro, ri, h, n=6):
+    """Estrela (impressao torx) plana, n pontas, sobre c no eixo ax."""
+    ax = np.asarray(ax, float); ax /= np.linalg.norm(ax)
+    t = np.cross(ax, [0, 1, 0]) if abs(ax[1]) < 0.9 else np.cross(ax, [1, 0, 0]); t /= np.linalg.norm(t)
+    b = np.cross(ax, t); top = np.asarray(c) + ax * h
+    P = [list(map(float, top))]; N = [list(map(float, ax))]; I = []
+    for i in range(2 * n):
+        r = ro if i % 2 == 0 else ri; a = i * np.pi / n
+        P.append(list(map(float, top + r * (np.cos(a) * t + np.sin(a) * b)))); N.append(list(map(float, ax)))
+    for i in range(2 * n):
+        p, q = 1 + i, 1 + (i + 1) % (2 * n); tri = [0, p, q]
+        if np.dot(np.cross(np.array(P[p]) - P[0], np.array(P[q]) - P[0]), ax) < 0: tri = [0, q, p]
+        I.extend(tri)
     return P, N, I
+
+def fastener(c, out, d):
+    """Parafuso de aglomerado, cabeca de embeber (rente ao perfil) com impressao torx.
+    Devolve (geo da cabeca, geo da impressao)."""
+    head = _prism(c, out, d, 0.0007, n=20)                 # cabeca rente a face (diametro 2d)
+    rec = _star(c, out, d * 0.42, d * 0.24, 0.0010)        # impressao torx escura
+    return head, rec
 
 def _hidden(p, boxes, eps=0.002, skip=-1):
     for q, b in enumerate(boxes):
@@ -84,9 +95,12 @@ def from_holes(bodies, rmax=0.012):
                 if ev[0] < 0.15: continue                          # normais nao dao a volta: nao e furo
                 t = w[ids][:, a]
                 c = np.zeros(3); c[o[0]], c[o[1]] = c2
+                lo, hi = w[:, a].min(), w[:, a].max()
                 for s, tt in ((1, t.max()), (-1, t.min())):
                     p = c.copy(); p[a] = tt
-                    out.append((p, ax * s, 2 * r * 0.9, bi))
+                    edge = hi if s > 0 else lo                       # embeber: a cabeca fica rente a face
+                    if abs(edge - tt) < 0.008: p[a] = edge
+                    out.append((p, ax * s, 2 * r, bi))
                 used[ids] = True
     return out
 
@@ -113,8 +127,9 @@ def from_contacts(boxes, axes_long, minov=0.03):
                     p = [0, 0, 0]; p[o[0]] = lo[0] + fu * du; p[o[1]] = lo[1] + fv * dv
                     e0 = list(p); e0[k] = A[0][k]; e1 = list(p); e1[k] = B[1][k]
                     dneg = [0, 0, 0]; dneg[k] = -1; dpos = [0, 0, 0]; dpos[k] = 1
-                    res.append((np.array(e0), np.array(dneg, float), 0.010))
-                    res.append((np.array(e1), np.array(dpos, float), 0.010))
+                    ta = A[1][k] - A[0][k]; tb = B[1][k] - B[0][k]
+                    useA = ta < tb - 1e-4 or (abs(ta - tb) <= 1e-4 and abs(e0[k]) >= abs(e1[k]))
+                    res.append((np.array(e0), np.array(dneg, float), 0.006) if useA else (np.array(e1), np.array(dpos, float), 0.006))
     return res
 
 def build(items, boxes, ground=0.0):
@@ -126,9 +141,8 @@ def build(items, boxes, ground=0.0):
         if _hidden(p + o * 0.004, boxes, skip=own): continue
         if any(np.linalg.norm(p - q) < 0.045 and np.dot(o, oo) > 0.9 for q, oo, _ in keep): continue
         keep.append((p, o, d))
-    P = []; N = []; I = []
+    G = [[[], [], []], [[], [], []]]
     for p, o, d in keep:
-        nut = float(np.dot(o, p * np.array([1, 0, 1]))) < 0    # virado para dentro = porca
-        pp, nn, ii = fastener(p, o, d, nut)
-        k = len(P); P += pp; N += nn; I += [x + k for x in ii]
-    return (P, N, None, I), len(keep)
+        for g, (pp, nn, ii) in zip(G, fastener(p, o, d)):
+            k = len(g[0]); g[0] += pp; g[1] += nn; g[2] += [x + k for x in ii]
+    return [(g[0], g[1], None, g[2]) for g in G], len(keep)

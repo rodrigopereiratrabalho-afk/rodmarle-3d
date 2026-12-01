@@ -1,5 +1,1 @@
-{"src":"/mnt/user-data/uploads/rodmarle_renders/banco-2a-1900-ar.json","out":"b2a-ar.glb","up":[2,1],"x":[0,1],"z":[1,-1],"ground":535,"center":[25,170],
-"W":1900,"D":340,"H":440,
-"footprints":[[700,800,-160,160],[-25,75,-160,160],[-800,-700,-160,160]],
-"fix_x":[800,700],"fix_z":[160,-160],
-"labels":{"xin":"1400 mm entre apoios","xout":"1600 mm fora a fora","zin":"320 mm","zout":"320 mm","note":"3 apoios em plástico, de 100 x 320 mm"}}
+{"src": "/mnt/user-data/uploads/rodmarle_renders/banco-2a-1900-ar.json", "out": "b2a-ar.glb", "up": [2, 1], "x": [0, 1], "z": [1, -1], "ground": 535, "center": [25, 170], "W": 1900, "D": 340, "H": 440, "footprints": [[700, 800, -160, 160], [-25, 75, -160, 160], [-800, -700, -160, 160]], "fix_x": [800, 700], "fix_z": [160, -160], "labels": {"xin": "1400 mm entre apoios", "xout": "1600 mm fora a fora", "zin": "320 mm", "zout": "320 mm", "note": "3 apoios em pl\u00e1stico, de 100 x 320 mm"}, "screws": "holes"}
