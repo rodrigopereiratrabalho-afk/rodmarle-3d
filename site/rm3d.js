@@ -343,6 +343,9 @@
           ct.innerHTML=''; ct.appendChild(el('p','','Garantia de '+C.garantia+' anos desde a entrega, contra defeitos de fabrico, em condições de bom uso. A reparação é assegurada pela Rodmarle ou por um parceiro. Em caso de substituição, a peça fica a cargo da Rodmarle; o transporte e a mão de obra de desmontagem e montagem ficam a cargo do cliente. Parafusos e elementos de fixação não estão abrangidos por esta garantia comercial. Mantêm-se os direitos legais de conformidade do consumidor.')); done=true;});
         if(!done&&n<30){setTimeout(function(){gar(n+1);},300);}})(0);}
       function fixKey(tx){return /bucha|met[aá]lic/i.test(tx)?'b':(/chumb|ancor/i.test(tx)?'c':(/sem|remov|amov/i.test(tx)?'n':''));}
+      /* nomes oficiais da fixacao = os do formulario do Odoo (Rodrigo 2026-12-01); valem tambem nos produtos sem essa opcao no formulario */
+      var FXNAME={c:'Ancorada',b:'Metálica',n:'Amovível'}; FX.forEach(function(f){if(FXNAME[f.key]){f.label=FXNAME[f.key]; var tb=tabsBox.querySelector('button[data-k="'+f.key+'"]'); if(tb){tb.textContent=f.label;}}});
+      [['c','b','n']].forEach(function(o){o.forEach(function(k){var tb=tabsBox.querySelector('button[data-k="'+k+'"]'); if(tb){tabsBox.appendChild(tb);}});});
       /* ao abrir: a fixacao do 3D segue a opcao ja escolhida no formulario (auditoria 2026-12-01) */
       (function initFix(n){var gs=document.querySelectorAll('.rfp-dynamic-variant-group'), done=false;
         [].forEach.call(gs,function(g){var lab=g.querySelector('.rfp-config-label'); if(!lab||!/fixa|fissag/i.test(lab.textContent)){return;}
