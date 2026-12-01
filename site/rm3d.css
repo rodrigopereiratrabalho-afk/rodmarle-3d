@@ -212,3 +212,10 @@ body.rm3d-v2{overflow-x:clip}
  .rm3d-v2 .rm3d-tools{top:12px}
  .rmx-prog{display:flex!important}.rmx-slide{display:none!important}.rmx-slide.on{display:flex!important}
 }
+@media (max-width:900px){
+ .rm3d-v2 .rm3d-tools{left:10px;right:10px;top:10px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+ .rm3d-v2 .rm3d-tools button{padding:7px 12px;font-size:13px;flex:none}
+ .rmx-zoom{top:auto;bottom:10px;right:10px}.rm3d-v2 .rm3d-reset,.rm3d-v2 .rm3d-fs{top:auto;bottom:10px}.rm3d-v2 .rm3d-reset{right:150px}.rm3d-v2 .rm3d-fs{right:104px}
+ .rmx-cube{display:none}
+ .rmx-stepcap{top:58px;bottom:auto;left:50%!important;max-width:calc(100% - 20px);padding:6px 12px}.rmx-stepcap span{display:none}
+}

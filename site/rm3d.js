@@ -253,7 +253,7 @@
             grp.add(new MeshC(g,m));}
           grp.visible=false; par.updateMatrixWorld(true); grp.applyMatrix4(par.matrixWorld.clone().invert()); par.add(grp); return grp;}
         function setPessoa(on){PWANT=on; pb.classList.toggle('on',on); var p=addPerson(); if(!p){return;} pb.classList.toggle('on',on); if(p.visible===on){return;} p.visible=on; var sc=scn(mv); if(sc){sc.queueRender();}
-          var oc=mv.getCameraOrbit(); if(on){mv.cameraTarget='0.3m 0.5m 0m'; mv.cameraOrbit=(oc.theta*180/Math.PI).toFixed(1)+'deg 74deg '+(fillR()*1.25).toFixed(2)+'m';}else{mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}}
+          var oc=mv.getCameraOrbit(); if(on){mv.cameraTarget=(innerWidth>900?'0.3m':'0m')+' 0.5m 0m'; mv.cameraOrbit=(oc.theta*180/Math.PI).toFixed(1)+'deg 74deg '+(fillR()*1.25).toFixed(2)+'m';}else{mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}}
         pb.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); setPessoa(!pb.classList.contains('on'));});
         /* cubo de vistas: Frente, Topo, Lado (Rodrigo 2026-12-01) */
         var cube=el('div','rmx-cube'), cc=el('div','c'); cube.appendChild(cc); stage.appendChild(cube);
@@ -265,7 +265,7 @@
         /* Fixacao dentro do 3D (Rodrigo 2026-12-01): sem abrir nada, a montagem passa no palco */
         var fl=el('div','rmx-fix'); fl.hidden=true; mv.insertAdjacentElement('afterend',fl); fl.appendChild(mv2); fl.appendChild(reqBox);
         var fbar=el('div','rmx-fixbar'); fbar.hidden=true; var rp=mont.querySelector('.rm3d-replay'); fbar.appendChild(tabsBox); fbar.appendChild(stepsBox); fbar.appendChild(rp); wrapS.appendChild(fbar);
-        mont.style.display='none'; mv2.setAttribute('shadow-intensity','0'); mv2.setAttribute('field-of-view','20deg'); mv2.setAttribute('min-field-of-view','20deg'); mv2.setAttribute('max-field-of-view','20deg'); mv2.setAttribute('min-camera-orbit','auto 0deg '+(dist*0.9).toFixed(2)+'m'); CAMSHIFT=0.3; setCams();
+        mont.style.display='none'; mv2.setAttribute('shadow-intensity','0'); mv2.setAttribute('field-of-view','20deg'); mv2.setAttribute('min-field-of-view','20deg'); mv2.setAttribute('max-field-of-view','20deg'); mv2.setAttribute('min-camera-orbit','auto 0deg '+(dist*0.9).toFixed(2)+'m'); CAMSHIFT=innerWidth>900?0.3:0.0001; setCams();
         var fixBtn=tl.querySelector('button[data-g="m"]'), fixOn=false;
         function setFix(on){fixOn=on; fl.hidden=!on; fbar.hidden=!on; wrapS.classList.toggle('rmx-fixing',on); fixBtn.classList.toggle('on',on); if(on){cap.hidden=true; playFrom(0);}}
         /* painel por passos ao fazer scroll (Rodrigo 2026-12-01): o 3D fica fixo e o painel muda */
@@ -273,7 +273,7 @@
         /* passos claros com botoes Seguinte/Anterior (Rodrigo 2026-12-01: o scroll nao era intuitivo; tem de funcionar no telemovel) */
         fbar.style.display='none';
         var CAPS=['Escolha a cor: o 3D muda logo de cor.','O 3D mostra a montagem da fixação escolhida.','Medidas reais, em milímetros.','Pessoa sentada com 1,75 m, para ver o tamanho.'];
-        var scap=el('div','rmx-stepcap'); scap.setAttribute('aria-live','polite'); wrapS.appendChild(scap);
+        var scap=el('div','rmx-stepcap'); scap.setAttribute('aria-live','polite'); stage.appendChild(scap);
         function applyState(i){if(i===cur){return;} cur=i;
           [].forEach.call(pan.querySelectorAll('.rmx-slide'),function(x,k){x.classList.toggle('on',k===i);});
           [].forEach.call(pan.querySelectorAll('.rmx-prog button'),function(x,k){x.classList.toggle('on',k===i); x.classList.toggle('done',k<i); x.setAttribute('aria-current',k===i?'step':'false');});
@@ -283,7 +283,7 @@
           var sc=scn(mv); if(sc){vis(sc,'Banco',true); vis(sc,'Cotas',i===2); vis(sc,'Macicos',false); vis(sc,'CotasMacicos',false); vis(sc,'Enterrado',false); sc.queueRender();} mv.classList.remove('rm3d-nob');
           if(i===0||i===2){cap.hidden=true; zoomLim(); mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}
           scap.innerHTML=''; scap.appendChild(el('b','','Passo '+(i+1)+' de '+SL.length+' · '+SL[i])); scap.appendChild(el('span','',CAPS[i])); scap.classList.remove('pop'); void scap.offsetWidth; scap.classList.add('pop');}
-        function goSlide(i){applyState(Math.max(0,Math.min(SL.length-1,i))); if(innerWidth<=900){var on=pan.querySelector('.rmx-slide.on'); if(on){var y=on.getBoundingClientRect().top+scrollY-(stage.getBoundingClientRect().height+24); if(Math.abs(y-scrollY)>40){scrollTo({top:y,behavior:'smooth'});}}}}
+        function goSlide(i){applyState(Math.max(0,Math.min(SL.length-1,i))); if(innerWidth<=900){var on=pan; if(on){var y=on.getBoundingClientRect().top+scrollY-(stage.getBoundingClientRect().height+64+8); if(Math.abs(y-scrollY)>40){scrollTo({top:y,behavior:'smooth'});}}}}
         mv.addEventListener('load',function(){var c=cur; cur=-1; applyState(c<0?0:c);});
         /* a roda do rato sobre o 3D faz andar a pagina (nao faz zoom); zoom com os botoes + e - ou Ctrl+roda */
         stage.addEventListener('wheel',function(ev){if(!ev.ctrlKey){ev.stopPropagation();}},{capture:true,passive:true});
@@ -326,7 +326,7 @@
           }
           n2+=1; setTimeout(arrange,n2<120?250:1000);
         })();
-        var ob2=C.orbit.split(' '); home.orbit=(parseFloat(ob2[0])+2)+'deg 70deg '+parseFloat(ob2[2]).toFixed(2)+'m'; home.target='0.3m 0.02m 0m'; mv.setAttribute('camera-target',home.target);
+        var ob2=C.orbit.split(' '); home.orbit=(parseFloat(ob2[0])+2)+'deg 70deg '+parseFloat(ob2[2]).toFixed(2)+'m'; home.target=(innerWidth>900?'0.3m':'0m')+' 0.02m 0m'; mv.setAttribute('camera-target',home.target);
         /* entrada: um so movimento de camara ate a vista de 3/4 */
         mv.setAttribute('camera-orbit',(parseFloat(ob2[0])-40)+'deg 62deg '+(parseFloat(ob2[2])*1.15).toFixed(2)+'m');
         mv.addEventListener('load',function(){setTimeout(function(){mv.cameraOrbit=home.orbit;},250);},{once:true});
