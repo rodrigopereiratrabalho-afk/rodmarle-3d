@@ -268,7 +268,7 @@
         /* painel por passos ao fazer scroll (Rodrigo 2026-12-01): o 3D fica fixo e o painel muda */
         var QTY=1; function showTotal(){var tt=document.querySelector('.rmx-total'), pr=document.querySelector('.rfp-price'); if(!tt||!pr){return;} var m=(pr.textContent||'').match(/(\d{1,3}(?:[ .\u00a0]\d{3})*,\d{2})/); if(QTY<2||!m){tt.hidden=true; return;}
           var v=parseFloat(m[1].replace(/[ .\u00a0]/g,'').replace(',','.'))*QTY; tt.hidden=false; tt.textContent=QTY+' unidades: '+v.toLocaleString('pt-PT',{minimumFractionDigits:2,maximumFractionDigits:2})+' € (IVA incluído)';}
-        var SL=['Cor, fixação e quantidade','Como se fixa'], cur=-1, DIMON=false, SCR=function(){return innerWidth>900;};
+        var SL=['Cor e fixação','Como se fixa'], cur=-1, DIMON=false, SCR=function(){return innerWidth>900;};
         /* passos claros com botoes Seguinte/Anterior (Rodrigo 2026-12-01: o scroll nao era intuitivo; tem de funcionar no telemovel) */
         fbar.style.display='none';
                 function applyState(i){if(i===cur){return;} cur=i;
@@ -295,11 +295,7 @@
             if(hero.parentNode!==top){grid.insertAdjacentElement('beforebegin',hero);}
             if(!pan.firstChild){
               var sl=el('div','rmx-slides'); pan.appendChild(sl);
-              var s1=el('div','rmx-slide on'); if(C.mat||(C.hs.length&&C.hs[0].m)){var fm=feats(); fm.classList.add('rmx-feats-m'); s1.appendChild(fm);} s1.appendChild(el('h3','rmx-h','Escolha a cor, a fixação e a quantidade')); s1.appendChild(el('div','rmx-cfgslot'));
-              var qw=el('div','rmx-qty'); qw.appendChild(el('div','rfp-config-label','Quantidade')); var qr2=el('div','rmx-qtyrow'); var qm=el('button','','−'), qn=el('input'), qp=el('button','','+'); qm.type=qp.type='button'; qm.setAttribute('aria-label','Menos um'); qp.setAttribute('aria-label','Mais um');
-              qn.type='number'; qn.min='1'; qn.value='1'; qn.inputMode='numeric'; qn.setAttribute('aria-label','Quantidade'); qr2.appendChild(qm); qr2.appendChild(qn); qr2.appendChild(qp); qw.appendChild(qr2); s1.appendChild(qw);
-              function setQ(v){QTY=Math.max(1,Math.min(999,parseInt(v,10)||1)); qn.value=String(QTY); showTotal();}
-              qm.addEventListener('click',function(ev){ev.preventDefault(); setQ(QTY-1);}); qp.addEventListener('click',function(ev){ev.preventDefault(); setQ(QTY+1);}); qn.addEventListener('change',function(){setQ(qn.value);});
+              var s1=el('div','rmx-slide on'); if(C.mat||(C.hs.length&&C.hs[0].m)){var fm=feats(); fm.classList.add('rmx-feats-m'); s1.appendChild(fm);} s1.appendChild(el('h3','rmx-h','Escolha a cor e a fixação')); s1.appendChild(el('div','rmx-cfgslot'));
               /* sem passo 2 (Rodrigo 2026-12-01): ao carregar em Fixacao abre uma janela pequena com os tipos de fixacao; o 3D mostra a montagem */
               var s2=el('div','rmx-fixpop'); s2.hidden=true; s2.setAttribute('role','dialog'); s2.setAttribute('aria-label','Tipos de fixação');
               var ph=el('div','rmx-pophead'); ph.appendChild(el('h3','rmx-h','Tipos de fixação')); var px=el('button','rmx-popx','×'); px.type='button'; px.setAttribute('aria-label','Fechar'); px.addEventListener('click',function(ev){ev.preventDefault(); goSlide(0);}); ph.appendChild(px); s2.appendChild(ph);
