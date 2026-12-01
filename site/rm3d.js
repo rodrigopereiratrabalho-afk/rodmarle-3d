@@ -20,7 +20,7 @@
       mvAR.setAttribute('alt','Modelo 3D '+C.name+' RODMARLE');
       C.hs.forEach(function(h,i){var k=String(i+1);
         var b=el('button','hs'); b.type='button'; b.slot='hotspot-'+k; b.setAttribute('data-i',k); b.setAttribute('data-position',h.p); b.setAttribute('data-normal',h.n||'0 1 0'); b.setAttribute('data-orbit',h.o);
-        b.appendChild(el('span','d',k)); mv.appendChild(b);
+        b.appendChild(el('span','d',k)); if(h.m){b.classList.add('lab'); if(h.side==='l'){b.classList.add('l');} var lb=el('span','lb'); lb.appendChild(el('b','',h.m)); if(h.pt){lb.appendChild(el('small','',h.pt));} b.appendChild(lb); b.setAttribute('aria-label',(h.pt?h.pt+': ':'')+h.m);} mv.appendChild(b);
         var r=el('div','r'); r.setAttribute('data-i',k); r.appendChild(el('span','n',k)); var w=el('div'); w.appendChild(el('b','',h.t)); w.appendChild(el('span','t',h.d)); r.appendChild(w); notes.appendChild(r);
       });
       var FX=C.fix, NAT=FX.filter(function(o){return o.key===C.fixDefault;})[0]||FX[0], OPT=NAT, T=[], TEND=8.5, steps=[];
@@ -199,7 +199,7 @@
         wrapS.appendChild(ttl);
         /* pontos do produto como fichas em baixo */
         var chips=el('div','rmx-chips'); C.hs.forEach(function(h,i){var b=el('button','rmx-chip'); b.type='button'; b.setAttribute('data-i',String(i+1)); b.appendChild(el('span','n',String(i+1))); b.appendChild(el('span','',h.t)); chips.appendChild(b);
-          b.addEventListener('click',function(ev){ev.preventDefault(); var x=stage.querySelector('.hs[data-i="'+(i+1)+'"]'); if(x){x.click();}});}); wrapS.appendChild(chips);
+          b.addEventListener('click',function(ev){ev.preventDefault(); var x=stage.querySelector('.hs[data-i="'+(i+1)+'"]'); if(x){x.click();}});}); if(!(C.hs[0]&&C.hs[0].m)){wrapS.appendChild(chips);} /* com etiquetas de material no 3D as fichas em baixo saem (Rodrigo 2026-12-01) */
         var cap=el('div','rmx-cap'); cap.hidden=true; wrapS.appendChild(cap);
         function showCap(i){var h=C.hs[parseInt(i,10)-1]; if(!h){return;} /* sem balao (Rodrigo 2026-12-01): so roda a camara e marca a ficha */
           chips.querySelectorAll('.rmx-chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-i')===i);});}
@@ -329,10 +329,18 @@
         mv.setAttribute('camera-orbit',(parseFloat(ob2[0])-40)+'deg 62deg '+(parseFloat(ob2[2])*1.15).toFixed(2)+'m');
         mv.addEventListener('load',function(){setTimeout(function(){mv.cameraOrbit=home.orbit;},250);},{once:true});
       })();}
+      function fixKey(tx){return /bucha|met[aá]lic/i.test(tx)?'b':(/chumb|ancor/i.test(tx)?'c':(/sem|remov|amov/i.test(tx)?'n':''));}
+      /* ao abrir: a fixacao do 3D segue a opcao ja escolhida no formulario (auditoria 2026-12-01) */
+      (function initFix(n){var gs=document.querySelectorAll('.rfp-dynamic-variant-group'), done=false;
+        [].forEach.call(gs,function(g){var lab=g.querySelector('.rfp-config-label'); if(!lab||!/fixa|fissag/i.test(lab.textContent)){return;}
+          var ck=g.querySelector('input:checked'); var o=ck?ck.closest('.rfp-dynamic-option'):g.querySelector('.rfp-dynamic-option.active,.rfp-dynamic-option.is-active'); if(!o){return;}
+          var kk=fixKey(o.textContent||''); var f=FX.filter(function(x){return x.key===kk;})[0]; if(f){OPT=f; fillSteps(); setCams(); done=true;
+            var fh=document.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();}}});
+        if(!done&&n<30){setTimeout(function(){initFix(n+1);},300);}})(0);
       document.addEventListener('click',function(ev){
         var opt=ev.target.closest ? ev.target.closest('.rfp-dynamic-option') : null; if(!opt){return;}
         var grp=opt.closest('.rfp-dynamic-variant-group'); var lab=grp ? grp.querySelector('.rfp-config-label') : null;
-        if(lab){if(/fixa|fissag/i.test(lab.textContent)){var tx=opt.textContent||''; var kk=/bucha|met[aá]lic/i.test(tx)?'b':(/chumb|ancor/i.test(tx)?'c':(/sem|remov|amov/i.test(tx)?'n':'')); if(kk){OPT=FX.filter(function(x){return x.key===kk;})[0]||OPT; fillSteps(); setCams(); if(ready2){var sc2=scn(mv2); if(sc2){try{buildBuried(sc2,OPT);}catch(e){}}}} if(FIXV2){FIXV2();}else{if(!mont.open){mont.open=true;}else{playFrom(0);}mont.scrollIntoView({behavior:'smooth',block:'center'});}}}
+        if(lab){if(/fixa|fissag/i.test(lab.textContent)){var kk=fixKey(opt.textContent||''); if(kk){OPT=FX.filter(function(x){return x.key===kk;})[0]||OPT; fillSteps(); setCams(); if(ready2){var sc2=scn(mv2); if(sc2){try{buildBuried(sc2,OPT);}catch(e){}}}} if(FIXV2){FIXV2();}else{if(!mont.open){mont.open=true;}else{playFrom(0);}mont.scrollIntoView({behavior:'smooth',block:'center'});}}}
       });
       }
     })();
