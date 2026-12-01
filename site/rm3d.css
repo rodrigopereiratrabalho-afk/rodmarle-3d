@@ -275,3 +275,5 @@ body.rm3d-v2{overflow-x:clip}
 .rmx-fm{font-size:15px;font-weight:700;color:var(--ink)}
 .rmx-feats-m{display:none}
 @media (max-width:900px){.rmx-feats-m{display:grid;margin:0 0 4px;grid-template-columns:1fr 1fr;gap:10px 14px}.rmx-feats-m .rmx-fm{font-size:14px}}
+.rmx-feats{grid-template-columns:repeat(2,max-content)}
+@media (max-width:900px){.rmx-feats-m{grid-template-columns:1fr}}

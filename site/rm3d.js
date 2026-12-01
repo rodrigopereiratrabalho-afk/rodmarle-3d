@@ -197,8 +197,8 @@
         var ttl=el('div','rmx-title'), nm=(C.name||'').split(/\s+(?=\d{3,4}\s*mm|\d{3,4}$)/);
         ttl.appendChild(el('h2','rmx-name',nm[0]||C.name)); if(nm[1]){ttl.appendChild(el('span','rmx-size',nm[1].replace(/\s*mm$/,'')+' mm'));}
         /* Rodrigo 2026-12-01: as caracteristicas com o material ficam por baixo da medida (nada em cima do 3D) */
-        function feats(){var ul=el('ul','rmx-feats'); C.hs.forEach(function(h){var li=el('li'); li.appendChild(el('span','rmx-fp',h.pt||h.t)); if(h.m){li.appendChild(el('b','rmx-fm',h.m));} ul.appendChild(li);}); return ul;}
-        if(C.hs.length&&C.hs[0].m){ttl.appendChild(feats()); ttl.classList.add('rmx-hasfeats');}
+        function feats(){var ul=el('ul','rmx-feats'); if(C.mat){C.mat.forEach(function(t){var li=el('li'); li.appendChild(el('b','rmx-fm',t)); ul.appendChild(li);}); return ul;} C.hs.forEach(function(h){var li=el('li'); li.appendChild(el('span','rmx-fp',h.pt||h.t)); if(h.m){li.appendChild(el('b','rmx-fm',h.m));} ul.appendChild(li);}); return ul;}
+        if(C.mat||(C.hs.length&&C.hs[0].m)){ttl.appendChild(feats()); ttl.classList.add('rmx-hasfeats');}
         wrapS.appendChild(ttl);
         /* pontos do produto como fichas em baixo */
         var chips=el('div','rmx-chips'); C.hs.forEach(function(h,i){var b=el('button','rmx-chip'); b.type='button'; b.setAttribute('data-i',String(i+1)); b.appendChild(el('span','n',String(i+1))); b.appendChild(el('span','',h.t)); chips.appendChild(b);
@@ -295,7 +295,7 @@
             if(hero.parentNode!==top){grid.insertAdjacentElement('beforebegin',hero);}
             if(!pan.firstChild){
               var sl=el('div','rmx-slides'); pan.appendChild(sl);
-              var s1=el('div','rmx-slide on'); if(C.hs.length&&C.hs[0].m){var fm=feats(); fm.classList.add('rmx-feats-m'); s1.appendChild(fm);} s1.appendChild(el('h3','rmx-h','Escolha a cor, a fixação e a quantidade')); s1.appendChild(el('div','rmx-cfgslot'));
+              var s1=el('div','rmx-slide on'); if(C.mat||(C.hs.length&&C.hs[0].m)){var fm=feats(); fm.classList.add('rmx-feats-m'); s1.appendChild(fm);} s1.appendChild(el('h3','rmx-h','Escolha a cor, a fixação e a quantidade')); s1.appendChild(el('div','rmx-cfgslot'));
               var qw=el('div','rmx-qty'); qw.appendChild(el('div','rfp-config-label','Quantidade')); var qr2=el('div','rmx-qtyrow'); var qm=el('button','','−'), qn=el('input'), qp=el('button','','+'); qm.type=qp.type='button'; qm.setAttribute('aria-label','Menos um'); qp.setAttribute('aria-label','Mais um');
               qn.type='number'; qn.min='1'; qn.value='1'; qn.inputMode='numeric'; qn.setAttribute('aria-label','Quantidade'); qr2.appendChild(qm); qr2.appendChild(qn); qr2.appendChild(qp); qw.appendChild(qr2); s1.appendChild(qw);
               function setQ(v){QTY=Math.max(1,Math.min(999,parseInt(v,10)||1)); qn.value=String(QTY); showTotal();}
