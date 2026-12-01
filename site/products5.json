@@ -155,7 +155,8 @@
    "Cantoneiras em aço",
    "Parafusaria em aço"
   ],
-  "size": "1600 mm"
+  "size": "1600 mm",
+  "garantia": 5
  },
  {
   "id": 54,
@@ -527,7 +528,8 @@
    "Apoios em aço",
    "Parafusaria em aço"
   ],
-  "size": "3000 mm"
+  "size": "3000 mm",
+  "garantia": 5
  },
  {
   "id": 63,
