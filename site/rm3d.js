@@ -87,7 +87,9 @@
       },1000);
       var home={orbit:C.orbit,target:C.target};
       /* zoom (Rodrigo 2026-12-01): o cliente so aproxima ate o produto encher o ecra; nos pontos pode ver o detalhe */
-      function fillR(){var d=parseFloat(C.orbit.split(' ')[2]); try{var g=mv.getDimensions(), W=mv.clientWidth, H=mv.clientHeight;
+      function bancoDim(){var sc=scn(mv), bx=null; if(!sc){return null;} sc.traverse(function(o){if(o.name==='Banco'){o.updateMatrixWorld(true); o.traverse(function(m){if(m.isMesh&&m.visible){m.geometry.computeBoundingBox(); var q=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld); bx=bx?bx.union(q):q;}});}});
+        return bx?{x:bx.max.x-bx.min.x,y:bx.max.y-bx.min.y,z:bx.max.z-bx.min.z}:null;}
+      function fillR(){var d=parseFloat(C.orbit.split(' ')[2]); try{var g=bancoDim()||mv.getDimensions(), W=mv.clientWidth, H=mv.clientHeight;
           var pan=document.querySelector('.rmx-panel'); if(pan&&innerWidth>900){W-=pan.offsetWidth+24;}
           if(!(g&&g.x>0&&W>50&&H>50)){return d*0.8;}
           var vf=parseFloat(mv.getAttribute('field-of-view')||'20')*Math.PI/180, hf=2*Math.atan(Math.tan(vf/2)*W/H);
