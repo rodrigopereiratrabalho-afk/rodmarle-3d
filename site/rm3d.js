@@ -132,13 +132,13 @@
       /* como se fixa: animacao por passos */
       var loaded2=false, ready2=false, t0=0, tStart=0, playing=false, camStep=-2;
       var lift=Math.max(0.6,parseFloat(C.target.split(' ')[1])*1.6);
-      var ob=C.orbit.split(' '), dist=parseFloat(ob[2]), cams=[], CAMSHIFT=0, FIXV2=null;
+      var ob=C.orbit.split(' '), dist=parseFloat(ob[2]), cams=[], CAMSHIFT=0, FIXV2=null, FIXC=null;
       function setCams(){
         cams=[[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit]];
         if(OPT.anim==='b'){if(OPT.zoom){cams[OPT.fixAt]=OPT.zoom; if(OPT.fixAt===1){cams[3]=OPT.zoom;}}}
         if(OPT.anim==='c'){cams[0]=['0m 0m 0m',ob[0]+' 50deg '+(dist*0.7).toFixed(2)+'m'];cams[2]=['0m -0.1m 0m',ob[0]+' 84deg '+(dist*0.85).toFixed(2)+'m'];}
         /* v2: sempre o conjunto todo no ecra (Rodrigo 2026-12-01): mesmo angulo, sem aproximar */
-        if(CAMSHIFT){cams=cams.map(function(c){var v=C.target.split(' ').map(parseFloat); v[0]+=CAMSHIFT; var o=c[1].split(' '); o[2]=(dist*1.05).toFixed(2)+'m'; return [v.map(function(x){return x.toFixed(3)+'m';}).join(' '),o.join(' ')];});}
+        if(CAMSHIFT){var hz=!!FIXC; cams=cams.map(function(c){var v=(hz?FIXC.t:C.target).split(' ').map(parseFloat); if(!hz){v[0]+=CAMSHIFT;} var o=c[1].split(' '); if(hz){o[0]=home.orbit.split(' ')[0];} o[2]=(hz?FIXC.r:dist*1.05).toFixed(2)+'m'; return [v.map(function(x){return x.toFixed(3)+'m';}).join(' '),o.join(' ')];});}
       }
       setCams();
       function ease(x){var y=x;if(y !== Math.max(0,y)){y=0;}if(y !== Math.min(1,y)){y=1;}return y*y*(3-2*y);}
@@ -262,7 +262,7 @@
         /* Fixacao dentro do 3D (Rodrigo 2026-12-01): sem abrir nada, a montagem passa no palco */
         var fl=el('div','rmx-fix'); fl.hidden=true; mv.insertAdjacentElement('afterend',fl); fl.appendChild(mv2); fl.appendChild(reqBox);
         var fbar=el('div','rmx-fixbar'); fbar.hidden=true; var rp=mont.querySelector('.rm3d-replay'); fbar.appendChild(tabsBox); fbar.appendChild(stepsBox); fbar.appendChild(rp); wrapS.appendChild(fbar);
-        mont.style.display='none'; mv2.setAttribute('shadow-intensity','0'); mv2.setAttribute('field-of-view','20deg'); mv2.setAttribute('min-field-of-view','20deg'); mv2.setAttribute('max-field-of-view','20deg'); mv2.setAttribute('min-camera-orbit','auto 0deg '+(dist*0.9).toFixed(2)+'m'); CAMSHIFT=innerWidth>900?0.3:0.0001; setCams();
+        mont.style.display='none'; mv2.setAttribute('shadow-intensity','0'); mv2.setAttribute('field-of-view','20deg'); mv2.setAttribute('min-field-of-view','20deg'); mv2.setAttribute('max-field-of-view','20deg'); mv2.setAttribute('min-camera-orbit','auto 0deg '+((FIXC?FIXC.r:dist)*0.9).toFixed(2)+'m'); CAMSHIFT=innerWidth>900?0.3:0.0001; setCams();
         var fixBtn=tl.querySelector('button[data-g="m"]'), fixOn=false;
         function setFix(on){fixOn=on; fl.hidden=!on; fbar.hidden=!on; wrapS.classList.toggle('rmx-fixing',on); fixBtn.classList.toggle('on',on); if(on){cap.hidden=true; playFrom(0);}}
         /* painel por passos ao fazer scroll (Rodrigo 2026-12-01): o 3D fica fixo e o painel muda */
@@ -341,7 +341,10 @@
           var R=Math.max(D/(0.88*2*th), ext/(fr*2*tv)); var Vh=2*R*tv, ty=g.y/2-(desk?0.14*Vh:0.02*Vh);
           home.orbit=(parseFloat(ob2[0])+2)+'deg 70deg '+R.toFixed(2)+'m'; home.target=(desk?(0.3*R/6).toFixed(2):'0')+'m '+ty.toFixed(2)+'m 0m';
           HOMER=R; zoomLim();
-          mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}
+          mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;
+          /* camara da fixacao: produto inteiro + parte enterrada, ao lado do painel */
+          var Rf=Math.max(D/(0.8*2*th), (g.y+0.55)/(0.72*2*tv)); FIXC={r:Rf, t:(desk?(0.3*Rf/6).toFixed(2):'0')+'m '+(g.y/2-0.25).toFixed(2)+'m 0m'};
+          mv2.setAttribute('min-camera-orbit','auto 0deg '+(Rf*0.9).toFixed(2)+'m'); setCams(); camStep=-2;}
         mv.addEventListener('load',function(){setTimeout(fitHome,250);},{once:true});
       })();}
       /* garantia por produto (Rodrigo 2026-12-01: Banco 2A, so plastico = 20 anos) */
