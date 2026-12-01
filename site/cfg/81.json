@@ -268,5 +268,10 @@
    }
   }
  ],
- "fixDefault": "b"
+ "fixDefault": "b",
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Cantoneiras em aço",
+  "Parafusaria em aço"
+ ]
 }

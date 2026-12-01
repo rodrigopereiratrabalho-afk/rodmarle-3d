@@ -148,5 +148,10 @@
    }
   }
  ],
- "fixDefault": "c"
+ "fixDefault": "c",
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Parafusaria em inox A2"
+ ],
+ "garantia": 20
 }

@@ -180,8 +180,8 @@
       mont.querySelector('.rm3d-replay').addEventListener('click',function(){playFrom(0);});
 
       /* ===== TESTE de design v2 (so com ?rmv2=1; Rodrigo 2026-12-01) ===== */
-      var V2=false; try{if(/[?&]rmv2=1/.test(location.search)){sessionStorage.setItem('rmv2','1');} if(/[?&]rmv2=0/.test(location.search)){sessionStorage.removeItem('rmv2');} V2=sessionStorage.getItem('rmv2')==='1';}catch(e){V2=/[?&]rmv2=1/.test(location.search);}
-      if(holder.getAttribute('data-pid')!=='63'){V2=false;}
+      /* Rodrigo 2026-12-01 aprovou o design v2: passa a ser o design de todas as paginas com 3D (?rmv2=0 mostra o antigo, so para comparar) */
+      var V2=!/[?&]rmv2=0/.test(location.search);
       if(V2){(function(){
         document.body.classList.add('rm3d-v2');
         try{var MVE=customElements.get('model-viewer'); if(MVE){MVE.minimumRenderScale=1;}}catch(e){}
