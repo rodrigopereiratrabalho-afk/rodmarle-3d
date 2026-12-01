@@ -41,8 +41,8 @@
       var tries=0;
       (function place(){
         var main=document.querySelector('.rfp-ref-main');
-        if(main){if(stage.parentNode!==main){main.classList.add('rm3d-on');main.appendChild(stage);}
-          if(notes.previousElementSibling!==main){main.insertAdjacentElement('afterend',notes);}}
+        if(main){if(stage.parentNode!==main&&!document.body.classList.contains('rm3d-v2')){main.classList.add('rm3d-on');main.appendChild(stage);}
+          if(notes.previousElementSibling!==main&&!document.body.classList.contains('rm3d-v2')){main.insertAdjacentElement('afterend',notes);}}
         var firstInfo=document.querySelector('.rfp-ref-shell .rfp-extra-info:not(.rm3d-mont)'), tech=document.querySelector('.rfp-ref-shell .rfp-tech-access');
         if(mont.parentNode===holder){if(firstInfo){firstInfo.parentNode.insertBefore(mont,firstInfo);}else{if(tech){tech.insertAdjacentElement('afterend',mont);}}}
         tries+=1; if(tries!==120){setTimeout(place,250);}
@@ -166,38 +166,57 @@
       if(holder.getAttribute('data-pid')!=='63'){V2=false;}
       if(V2){(function(){
         document.body.classList.add('rm3d-v2');
-        /* separadores por cima do 3D e botoes ecra inteiro / RA no canto */
+        try{if(window.ModelViewerElement){ModelViewerElement.minimumRenderScale=1;}}catch(e){}
+        mv.setAttribute('shadow-intensity','0.55'); mv.setAttribute('shadow-softness','1'); mv.setAttribute('rotation-per-second','8deg'); mv.setAttribute('interpolation-decay','120');
+        var hero=el('section','rmx-hero'), wrapS=el('div','rmx-stagewrap'); hero.appendChild(wrapS); wrapS.appendChild(stage);
         var tl=stage.querySelector('.rm3d-tools'); stage.appendChild(tl);
-        var fs=el('button','rm3d-fs','⛶'); fs.type='button'; fs.title='Ecrã inteiro'; fs.setAttribute('aria-label','Ecrã inteiro'); stage.appendChild(fs);
-        fs.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var d=document; if(d.fullscreenElement){d.exitFullscreen();}else{(stage.requestFullscreen||stage.webkitRequestFullscreen).call(stage);}});
-        arBtn.style.display=''; arBtn.textContent='Ver no seu espaço';
+        var fs=el('button','rm3d-fs'); fs.type='button'; fs.title='Ecrã inteiro'; fs.setAttribute('aria-label','Ecrã inteiro');
+        fs.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'; stage.appendChild(fs);
+        var rs=stage.querySelector('.rm3d-reset'); rs.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+        fs.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); if(document.fullscreenElement){document.exitFullscreen();}else{(hero.requestFullscreen||hero.webkitRequestFullscreen).call(hero);}});
+        /* bloco do titulo por cima do palco */
+        var ttl=el('div','rmx-title'), nm=(C.name||'').split(/\s+(?=\d{3,4}\s*mm|\d{3,4}$)/);
+        ttl.appendChild(el('h2','rmx-name',nm[0]||C.name)); if(nm[1]){ttl.appendChild(el('span','rmx-size',nm[1].replace(/mm$/,' mm')));}
+        wrapS.appendChild(ttl);
+        /* pontos do produto como fichas em baixo */
+        var chips=el('div','rmx-chips'); C.hs.forEach(function(h,i){var b=el('button','rmx-chip'); b.type='button'; b.setAttribute('data-i',String(i+1)); b.appendChild(el('span','n',String(i+1))); b.appendChild(el('span','',h.t)); chips.appendChild(b);
+          b.addEventListener('click',function(ev){ev.preventDefault(); var x=stage.querySelector('.hs[data-i="'+(i+1)+'"]'); if(x){x.click();}});}); wrapS.appendChild(chips);
+        var cap=el('div','rmx-cap'); cap.hidden=true; wrapS.appendChild(cap);
+        function showCap(i){var h=C.hs[parseInt(i,10)-1]; if(!h){return;} cap.innerHTML=''; cap.appendChild(el('b','',h.t)); cap.appendChild(el('p','',h.d)); cap.hidden=false;
+          chips.querySelectorAll('.rmx-chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-i')===i);});}
+        hs.forEach(function(e){e.addEventListener('click',function(){showCap(e.getAttribute('data-i'));});});
+        rs.addEventListener('click',function(){cap.hidden=true; chips.querySelectorAll('.rmx-chip').forEach(function(c){c.classList.remove('on');});});
+        /* painel de compra a flutuar */
+        var pan=el('aside','rmx-panel'); wrapS.appendChild(pan);
+        arBtn.style.display=''; arBtn.textContent='Ver no seu espaço'; arBtn.className='rm3d-ar rmx-ar';
         var qr=el('div','rm3d-arqr'); qr.hidden=true; qr.innerHTML='<div class="rm3d-warn-box"><b>Ver no seu espaço</b><p>Abra esta página no telemóvel e toque em “Ver no seu espaço”. O banco aparece no seu chão, em tamanho real.</p><button type="button" class="rm3d-warn-ok">OK</button></div>'; stage.appendChild(qr);
         qr.querySelector('button').addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();qr.hidden=true;});
-        arBtn.addEventListener('click',function(ev){if(!mvAR.canActivateAR){ev.stopImmediatePropagation();warn.hidden=true;qr.hidden=false;}},true);
-        /* legenda do numero escolhido dentro do 3D */
-        var cap=el('div','rm3d-cap'); cap.hidden=true; stage.appendChild(cap);
-        function showCap(i){var h=C.hs[parseInt(i,10)-1]; if(!h){return;} cap.innerHTML=''; cap.appendChild(el('span','n',i)); var w=el('div'); w.appendChild(el('b','',h.t)); w.appendChild(el('span','',h.d)); cap.appendChild(w); cap.hidden=false;}
-        hs.forEach(function(e){e.addEventListener('click',function(){showCap(e.getAttribute('data-i')); det.open=true; rows.forEach(function(r){r.classList.toggle('on',r.getAttribute('data-i')===e.getAttribute('data-i'));});});});
-        stage.querySelector('.rm3d-reset').addEventListener('click',function(){cap.hidden=true;});
-        /* lista 1-4 passa para um separador "Detalhes" mais abaixo */
+        arBtn.addEventListener('click',function(ev){if(!mvAR.canActivateAR){ev.stopImmediatePropagation();ev.preventDefault();warn.hidden=true;qr.hidden=false;}},true);
+        /* detalhes 1-4 num separador mais abaixo */
         var det=el('details','rfp-extra-info rm3d-det'); var sm=el('summary'); sm.appendChild(document.createTextNode('Detalhes do produto')); var tg=el('span','rfp-extra-info-toggle','+'); tg.setAttribute('aria-hidden','true'); sm.appendChild(tg); det.appendChild(sm);
         var dc=el('div','rfp-extra-info-content'); det.appendChild(dc);
-        /* precos a seguir as dimensoes; coluna da direita fixa; info longa passa para a esquerda */
         var n2=0;(function arrange(){
-          var info=document.querySelector('.rfp-ref-info'), gal=document.querySelector('.rfp-ref-gallery');
-          var dims=document.querySelector('.rfp-dimensions-general'), price=document.querySelector('.rfp-price'), cfg=document.querySelector('.rfp-config');
-          if(info&&gal&&dims&&price&&notes.parentNode){
-            if(dims.nextElementSibling!==price){dims.insertAdjacentElement('afterend',price);}
+          var top=document.querySelector('.rfp-ref-top'), grid=document.querySelector('.rfp-ref-grid'), info=document.querySelector('.rfp-ref-info'), gal=document.querySelector('.rfp-ref-gallery');
+          var tag=document.querySelector('.rfp-ref-tag'), dims=document.querySelector('.rfp-dimensions-general'), price=document.querySelector('.rfp-price'), cfg=document.querySelector('.rfp-config'), qb=document.querySelector('.rfp-quote-btn');
+          if(top&&grid&&info&&gal&&price){
+            if(hero.parentNode!==top){grid.insertAdjacentElement('beforebegin',hero);}
+            if(!pan.firstChild){
+              if(tag){pan.appendChild(tag.cloneNode(true));}
+              if(dims){var d2=el('div','rmx-dims'); d2.appendChild(el('span','',(dims.querySelector('strong')||dims).textContent.trim())); pan.appendChild(d2);}
+              var pv=price.querySelector('strong'); if(pv){var p2=el('div','rmx-price'); p2.appendChild(el('strong','',pv.textContent.trim())); p2.appendChild(el('small','','IVA incluído')); pan.appendChild(p2);}
+              var go=el('button','rmx-cta','Configurar e pedir orçamento'); go.type='button'; pan.appendChild(go);
+              go.addEventListener('click',function(){var t=cfg||info; t.scrollIntoView({behavior:'smooth',block:'start'});});
+              pan.appendChild(arBtn);
+            }
             if(notes.parentNode!==dc){dc.appendChild(notes);}
             var moving=[det,mont].concat([].slice.call(info.querySelectorAll('.rfp-tech-access, .rfp-extra-info:not(.rm3d-mont):not(.rm3d-det)')));
             moving.forEach(function(m){if(m.parentNode!==gal){gal.appendChild(m);}});
-            var mn=document.querySelector('.rfp-ref-main'); if(mn&&det.previousElementSibling!==mn){mn.insertAdjacentElement('afterend',det);}
-            if(det.nextElementSibling!==mont){det.insertAdjacentElement('afterend',mont);}
+            if(gal.firstElementChild!==det){gal.insertBefore(det,gal.firstChild);} if(det.nextElementSibling!==mont){det.insertAdjacentElement('afterend',mont);}
+            if(dims&&price&&dims.nextElementSibling!==price){dims.insertAdjacentElement('afterend',price);}
           }
           n2+=1; if(n2<120){setTimeout(arrange,250);}
         })();
-        /* produto maior no cartao */
-        var ob2=C.orbit.split(' '); home.orbit=ob2[0]+' 70deg '+(parseFloat(ob2[2])*0.73).toFixed(2)+'m'; home.target='0m 0.2m 0m'; mv.setAttribute('camera-target',home.target); mv.setAttribute('camera-orbit',home.orbit);
+        var ob2=C.orbit.split(' '); home.orbit=ob2[0]+' 72deg '+(parseFloat(ob2[2])*0.62).toFixed(2)+'m'; home.target='0.18m 0.16m 0m'; mv.setAttribute('camera-orbit',home.orbit); mv.setAttribute('camera-target',home.target);
       })();}
       document.addEventListener('click',function(ev){
         var opt=ev.target.closest ? ev.target.closest('.rfp-dynamic-option') : null; if(!opt){return;}
