@@ -283,3 +283,6 @@ body.rm3d-v2{overflow-x:clip}
 .rmx-feats .rmx-fm{font-size:14px;font-weight:600}
 .rmx-feats.rmx-feats-m{display:none}
 @media (max-width:900px){.rmx-feats.rmx-feats-m{display:flex;margin:0 0 4px}}
+
+/* v2l: so as fixacoes do formulario */
+.rm3d-fixtabs button[hidden]{display:none!important}

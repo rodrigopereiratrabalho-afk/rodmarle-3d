@@ -362,6 +362,7 @@
         [].forEach.call(gs,function(g){var lab=g.querySelector('.rfp-config-label'); if(!lab||!/fixa|fissag/i.test(lab.textContent)){return;}
           /* Rodrigo 2026-12-01: os nomes certos sao os do formulario (Odoo); a janela e o 3D usam os mesmos */
           [].forEach.call(g.querySelectorAll('.rfp-dynamic-option'),function(o2){var t=(o2.textContent||'').replace(/\s+/g,' ').trim(), k2=fixKey(t), f2=FX.filter(function(x){return x.key===k2;})[0]; if(f2&&t){f2.label=t; var tb=tabsBox.querySelector('button[data-k="'+k2+'"]'); if(tb){tb.textContent=t; tabsBox.appendChild(tb);}}});
+          /* so as fixacoes que o formulario vende */ var ks=[].map.call(g.querySelectorAll('.rfp-dynamic-option'),function(o3){return fixKey(o3.textContent||'');}).filter(Boolean); if(ks.length){[].forEach.call(tabsBox.querySelectorAll('button[data-k]'),function(b){b.hidden=ks.indexOf(b.getAttribute('data-k'))<0;});}
           var ck=g.querySelector('input:checked'); var o=ck?ck.closest('.rfp-dynamic-option'):g.querySelector('.rfp-dynamic-option.active,.rfp-dynamic-option.is-active'); if(!o){return;}
           var kk=fixKey(o.textContent||''); var f=FX.filter(function(x){return x.key===kk;})[0]; if(f){OPT=f; fillSteps(); setCams(); done=true;
             var fh=document.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();}}});
