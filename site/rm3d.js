@@ -249,7 +249,7 @@
             var P=new Float32Array(nv*3), N=new Float32Array(nv*3); for(var t=0;t<nv;t++){P[t*3]=X+p16[t*3]/1000; P[t*3+1]=Ys+p16[t*3+1]/1000; P[t*3+2]=Zc+p16[t*3+2]/1000; N[t*3]=n8[t*3]/127; N[t*3+1]=n8[t*3+1]/127; N[t*3+2]=n8[t*3+2]/127;}
             var g=new GeoC(); g.setAttribute('position',new AttC(P,3)); g.setAttribute('normal',new AttC(N,3)); if(c8){var CL=new Float32Array(nv*3); for(var q=0;q<nv*3;q++){CL[q]=Math.pow(c8[q]/255,2.2);} g.setAttribute('color',new AttC(CL,3));} g.setIndex(new AttC(new Uint16Array(i16),1)); g.computeBoundingBox(); g.computeBoundingSphere();
             var m=src.material.clone(); ['map','normalMap','roughnessMap','metalnessMap','aoMap'].forEach(function(kk){if(kk in m){m[kk]=null;}}); m.vertexColors=false; m.flatShading=false;
-            var c=c8?[1,1,1]:(k===0?[0.50,0.54,0.57]:[0.86,0.88,0.89]); if(m.color){m.color.setRGB(c[0],c[1],c[2]);} if(c8){m.vertexColors=true;} m.roughness=0.7; m.metalness=0; m.transparent=false; m.opacity=1; m.needsUpdate=true;
+            var c=c8?[1,1,1]:(k===0?[0.50,0.54,0.57]:[0.86,0.88,0.89]); if(m.color){m.color.setRGB(c[0],c[1],c[2]);} if(c8){m.vertexColors=true;} m.side=0; m.roughness=0.7; m.metalness=0; m.transparent=false; m.opacity=1; m.needsUpdate=true;
             grp.add(new MeshC(g,m));}
           grp.visible=false; par.updateMatrixWorld(true); grp.applyMatrix4(par.matrixWorld.clone().invert()); par.add(grp); return grp;}
         function setPessoa(on){PWANT=on; pb.classList.toggle('on',on); var p=addPerson(); if(!p){return;} pb.classList.toggle('on',on); if(p.visible===on){return;} p.visible=on; var sc=scn(mv); if(sc){sc.queueRender();}
