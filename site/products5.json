@@ -575,32 +575,33 @@
     "m": "Plástico 100% reciclado"
    },
    {
-    "p": "-0.75 0.2 0.16",
+    "p": "0.75 0.2 0.16",
     "n": "0 0 1",
-    "o": "-20deg 75deg 3.5m",
+    "o": "20deg 75deg 3.5m",
     "t": "3 apoios em plástico",
     "d": "Cada apoio tem 2 pés e 2 travessas em perfil de 100 x 50 mm. O banco fica pousado no chão, sem obra.",
     "pt": "3 apoios",
-    "m": "Plástico 100% reciclado",
-    "side": "l"
+    "m": "Plástico 100% reciclado"
    },
    {
-    "p": "0.3 0.125 0.05",
+    "p": "-0.2 0.125 0.05",
     "n": "0 0 1",
     "o": "25deg 80deg 3.5m",
     "t": "Viga central",
     "d": "Um perfil de 1,60 m liga os 3 apoios e dá rigidez ao banco.",
     "pt": "Viga central",
-    "m": "Plástico 100% reciclado"
+    "m": "Plástico 100% reciclado",
+    "side": "l"
    },
    {
-    "p": "0.8 0.33 0.11",
-    "n": "1 0 0",
-    "o": "88deg 82deg 1.4m",
+    "p": "-0.8 0.33 0.11",
+    "n": "-1 0 0",
+    "o": "-88deg 82deg 1.4m",
     "t": "Parafusos de aglomerado em inox A2",
     "d": "Torx, de cabeça de embeber, rentes às travessas dos apoios, e não enferrujam. O assento é aparafusado por baixo: não tem parafusos à vista.",
     "pt": "Parafusos Torx",
-    "m": "Inox A2"
+    "m": "Inox A2",
+    "side": "l"
    }
   ],
   "no_fix": []
