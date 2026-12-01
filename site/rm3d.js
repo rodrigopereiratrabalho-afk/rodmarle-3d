@@ -220,7 +220,7 @@
         var det=el('details','rfp-extra-info rm3d-det'); var sm=el('summary'); sm.appendChild(document.createTextNode('Detalhes do produto')); var tg=el('span','rfp-extra-info-toggle','+'); tg.setAttribute('aria-hidden','true'); sm.appendChild(tg); det.appendChild(sm);
         var dc=el('div','rfp-extra-info-content'); det.appendChild(dc);
         /* cor ao vivo: a cor escolhida no configurador pinta o 3D */
-        var CORES={'preto':[0.016,0.016,0.017],'castanho':[0.034,0.024,0.017],'cinza':[0.085,0.085,0.088]}, corAtual='';
+        var CORES={'preto':[0.016,0.016,0.017],'castanho':[0.034,0.024,0.017],'cinza':[0.045,0.045,0.048]}, corAtual='';
         function corDe(t){t=(t||'').toLowerCase(); if(/castanh|brown|marr/.test(t)){return 'castanho';} if(/cinz|grey|gray|gris|grig/.test(t)){return 'cinza';} if(/pret|black|negr|ner/.test(t)){return 'preto';} return '';}
         function pinta(v,k){if(!v.model){return;} var c=CORES[k]; v.model.materials.forEach(function(m){if(/plastico/i.test(m.name)){m.pbrMetallicRoughness.setBaseColorFactor([c[0]/0.78,c[1]/0.78,c[2]/0.78,1]);}});}
         function syncColour(){var sel=document.querySelector('.rfp-dynamic-option.is-selected input[name="rfp-option-0"]'); var lab=sel?sel.parentNode.textContent:''; var k=corDe(lab); if(!k||k===corAtual){return;} corAtual=k; [mv,mv2,mvAR].forEach(function(v){pinta(v,k);});}
