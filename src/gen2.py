@@ -73,6 +73,7 @@ def feature_edges(w, idx, ang=30):
         if len(ns)==1 or (len(ns)==2 and np.dot(ns[0],ns[1])<cs) or len(ns)>2:
             out.append((P[a].tolist(),P[b].tolist()))
     return out
+BODIES=[]
 for o in d:
     v=np.array(o['v'],float).reshape(-1,3); n=np.array(o['n'],float).reshape(-1,3)
     w=tf(v)
@@ -85,8 +86,27 @@ for o in d:
     g[2].extend([x+k for x in ii])
     if gk in TONES: TONES[gk].extend([0.86+0.14*np.random.default_rng(len(TONES[gk])+k+(7 if gk=='q' else 0)).random()]*len(w))
     (EDGESQ if gk=='q' else EDGES).extend(feature_edges(w, o['i']))
+    BODIES.append((w, tfn(n), o['i'], gk))
 for b in cfg.get('extra',[]):   # pecas novas em mm [x0,x1,y0,y1,z0,z1] no referencial final
     p,nn,_,ii=box(*[a/1000 for a in b]); g=groups['p']; k=len(g[0]); g[0].extend(p); g[1].extend(nn); g[2].extend([x+k for x in ii])
+# parafusos visiveis (furos do Fusion; se nao houver, unioes de lado entre perfis)
+SCR=cfg.get('screws','auto')
+if SCR:
+    import screws as SC
+    def vol(w,idx):
+        t=np.array(idx).reshape(-1,3); a,b,c=w[t[:,0]],w[t[:,1]],w[t[:,2]]
+        return abs(np.einsum('ij,ij->i',a,np.cross(b,c)).sum()/6)
+    bx=[(w.min(0),w.max(0)) for w,_,_,_ in BODIES]
+    for b in cfg.get('extra',[]): bx.append((np.array([b[0],b[2],b[4]])/1000,np.array([b[1],b[3],b[5]])/1000))
+    items=[]
+    if SCR in ('auto','holes'): items=SC.from_holes([(w,n,i) for w,n,i,_ in BODIES])
+    if SCR=='contacts' or (SCR=='auto' and not items):
+        sel=[k for k,(w,n,i,g) in enumerate(BODIES) if g=='p' and vol(w,i)>0.8*np.prod(np.ptp(w,0))]
+        items=SC.from_contacts([bx[k] for k in sel],[int(np.argmax(np.ptp(BODIES[k][0],0))) for k in sel])
+    items+= [(np.array(s_[:3])/1000,np.array(s_[3:6],float),s_[6]/1000 if len(s_)>6 else 0.010) for s_ in cfg.get('screws_add',[])]
+    geo,nsc=SC.build(items,bx); print('parafusos',nsc)
+    if nsc:
+        g=groups['s']; k=len(g[0]); g[0].extend(geo[0]); g[1].extend(geo[1]); g[2].extend([x+k for x in geo[3]])
 prims=[]; primQ=None
 for k,m in (('p',mP),('s',mS),('q',mP)):
     P,N,I=groups[k]
