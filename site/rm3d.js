@@ -133,7 +133,7 @@
         cams=[[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit],[C.target,C.orbit]];
         if(OPT.anim==='b'){if(OPT.zoom){cams[OPT.fixAt]=OPT.zoom; if(OPT.fixAt===1){cams[3]=OPT.zoom;}}}
         if(OPT.anim==='c'){cams[0]=['0m 0m 0m',ob[0]+' 50deg '+(dist*0.7).toFixed(2)+'m'];cams[2]=['0m -0.1m 0m',ob[0]+' 84deg '+(dist*0.85).toFixed(2)+'m'];}
-        if(CAMSHIFT){cams=cams.map(function(c){var v=c[0].split(' ').map(parseFloat); v[0]+=CAMSHIFT; return [v.map(function(x){return x.toFixed(3)+'m';}).join(' '),c[1]];});}
+        if(CAMSHIFT){cams=cams.map(function(c){var v=c[0].split(' ').map(parseFloat); v[0]+=CAMSHIFT; v[1]-=0.12; var o=c[1].split(' '); o[2]=(parseFloat(o[2])*1.3).toFixed(2)+'m'; return [v.map(function(x){return x.toFixed(3)+'m';}).join(' '),o.join(' ')];});}
       }
       setCams();
       function ease(x){var y=x;if(y !== Math.max(0,y)){y=0;}if(y !== Math.min(1,y)){y=1;}return y*y*(3-2*y);}
