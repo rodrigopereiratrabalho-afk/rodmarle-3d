@@ -197,7 +197,7 @@
           n2+=1; if(n2<120){setTimeout(arrange,250);}
         })();
         /* produto maior no cartao */
-        var ob2=C.orbit.split(' '); home.orbit=ob2[0]+' '+ob2[1]+' '+(parseFloat(ob2[2])*0.78).toFixed(2)+'m'; mv.setAttribute('camera-orbit',home.orbit);
+        var ob2=C.orbit.split(' '); home.orbit=ob2[0]+' 70deg '+(parseFloat(ob2[2])*0.73).toFixed(2)+'m'; home.target='0m 0.2m 0m'; mv.setAttribute('camera-target',home.target); mv.setAttribute('camera-orbit',home.orbit);
       })();}
       document.addEventListener('click',function(ev){
         var opt=ev.target.closest ? ev.target.closest('.rfp-dynamic-option') : null; if(!opt){return;}
