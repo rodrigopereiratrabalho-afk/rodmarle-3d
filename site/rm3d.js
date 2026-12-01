@@ -222,7 +222,7 @@
         function addPerson(){var sc=scn(mv); if(!sc){return null;} var ex=sc.getObjectByName('Pessoa'); if(ex){return ex;}
           var ban=sc.getObjectByName('Banco'), src=null, bx=null; if(!ban){return null;} ban.updateMatrixWorld(true);
           ban.traverse(function(o){if(o.isMesh&&o.visible){if(!src){src=o;} o.geometry.computeBoundingBox(); var q=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); bx=bx?bx.union(q):q;}}); if(!src||!bx){return null;}
-          var par=ban.parent, lo=par.worldToLocal(bx.min.clone()), hi=par.worldToLocal(bx.max.clone());
+          var par=ban.parent, lo=bx.min, hi=bx.max;
           var X=Math.min(lo.x,hi.x)+0.3*Math.abs(hi.x-lo.x), Ys=Math.max(lo.y,hi.y), Yg=Math.min(lo.y,hi.y), Zc=(lo.z+hi.z)/2;
           var P=[],N=[],I=[];
           function sph(c,rx,ry,rz){var n0=P.length/3, A=18, B=12; for(var b=0;b<=B;b++){var th=Math.PI*b/B; for(var a=0;a<=A;a++){var ph=2*Math.PI*a/A; var nx=Math.sin(th)*Math.cos(ph), ny=Math.cos(th), nz=Math.sin(th)*Math.sin(ph);
@@ -245,7 +245,7 @@
           var g=new GeoC(); g.setAttribute('position',new AttC(new Float32Array(P),3)); g.setAttribute('normal',new AttC(new Float32Array(N),3)); g.setIndex(I); g.computeBoundingBox(); g.computeBoundingSphere();
           var m=src.material.clone(); ['map','normalMap','roughnessMap','metalnessMap','aoMap'].forEach(function(k){if(k in m){m[k]=null;}}); m.vertexColors=false; m.flatShading=false;
           if(m.color){m.color.setRGB(0.70,0.74,0.76);} m.roughness=0.75; m.metalness=0; m.transparent=false; m.opacity=1; m.needsUpdate=true;
-          var me=new MeshC(g,m); me.name='Pessoa'; me.visible=false; par.add(me); return me;}
+          var me=new MeshC(g,m); me.name='Pessoa'; me.visible=false; par.updateMatrixWorld(true); me.applyMatrix4(par.matrixWorld.clone().invert()); par.add(me); return me;}
         pb.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var p=addPerson(); if(!p){return;} pb.classList.toggle('on'); p.visible=pb.classList.contains('on'); var sc=scn(mv); if(sc){sc.queueRender();}});
         /* cubo de vistas: Frente, Topo, Lado (Rodrigo 2026-12-01) */
         var cube=el('div','rmx-cube'), cc=el('div','c'); cube.appendChild(cc); stage.appendChild(cube);
