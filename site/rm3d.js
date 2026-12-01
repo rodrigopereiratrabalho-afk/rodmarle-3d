@@ -242,7 +242,6 @@
             var moving=[det,mont].concat([].slice.call(info.querySelectorAll('.rfp-tech-access, .rfp-extra-info:not(.rm3d-mont):not(.rm3d-det)')));
             moving.forEach(function(m){if(m.parentNode!==gal){gal.appendChild(m);}});
             if(gal.firstElementChild!==det){gal.insertBefore(det,gal.firstChild);} if(det.nextElementSibling!==mont){det.insertAdjacentElement('afterend',mont);}
-            if(dims&&price&&dims.nextElementSibling!==price){dims.insertAdjacentElement('afterend',price);}
           }
           n2+=1; setTimeout(arrange,n2<120?250:1000);
         })();
