@@ -172,7 +172,7 @@ body.rm3d-v2{overflow-x:clip}
 .rmx-cube{right:calc(min(360px,30%) + 160px)}
 .rm3d-v2 .rm3d-det,.rm3d-v2 .rfp-ref-info{display:none!important}
 .rm3d-v2 .rfp-ref-grid{display:block!important;max-width:860px;margin-left:auto;margin-right:auto}
-.rfp-related.rmx-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.rfp-related.rmx-rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:14px}
 .rfp-related.rmx-rel .rfp-product-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink,#0B3039);border:2px solid var(--rfp-cat,#d3dddE);border-radius:16px;overflow:hidden;background:#fff;transition:transform .25s}
 .rfp-related.rmx-rel .rfp-product-card:hover{transform:translateY(-3px)}
 .rfp-related.rmx-rel .rfp-product-media{aspect-ratio:1/1;background:#fff;display:flex;align-items:center;justify-content:center}
