@@ -20,7 +20,7 @@
       [].slice.call(d.querySelectorAll('a.rfp-product-card')).filter(function(c){return (c.getAttribute('href')||'').split('?')[0]!==here;}).slice(0,8).forEach(function(c){
         var k=document.importNode(c,true), bd=k.querySelector('.rfp-product-badge'); if(bd){var col=bd.style.getPropertyValue('--rfp-color'); if(col){k.style.setProperty('--rfp-cat',col.trim());}}
         var im=k.querySelector('img'); if(im){im.loading='lazy';} box.appendChild(k); n2++;});
-      if(n2){box.classList.add('rmx-rel');}
+      if(n2){box.classList.add('rmx-rel');}else{/* categoria sem outros produtos: esconder a secao vazia */ var sec=box.closest('section'); if(sec&&!sec.querySelector('#product_detail,#rm3d')){sec.style.display='none';}}
     }).catch(function(){});
   })(0);
 })();
