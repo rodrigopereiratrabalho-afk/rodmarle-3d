@@ -338,10 +338,17 @@
         mv.setAttribute('camera-orbit',(parseFloat(ob2[0])-40)+'deg 62deg '+(parseFloat(ob2[2])*1.15).toFixed(2)+'m');
         mv.addEventListener('load',function(){setTimeout(function(){mv.cameraOrbit=home.orbit;},250);},{once:true});
       })();}
+      /* garantia por produto (Rodrigo 2026-12-01: Banco 2A, so plastico = 20 anos) */
+      if(C.garantia){(function gar(n){var ds=document.querySelectorAll('details.rfp-extra-info'), done=false;
+        [].forEach.call(ds,function(d){var sm=d.querySelector('summary'), ct=d.querySelector('.rfp-extra-info-content'); if(!sm||!ct||!/garantia/i.test(sm.textContent)){return;}
+          ct.innerHTML=''; ct.appendChild(el('p','','Garantia de '+C.garantia+' anos desde a entrega, contra defeitos de fabrico, em condições de bom uso. A reparação é assegurada pela Rodmarle ou por um parceiro. Em caso de substituição, a peça fica a cargo da Rodmarle; o transporte e a mão de obra de desmontagem e montagem ficam a cargo do cliente. Parafusos e elementos de fixação não estão abrangidos por esta garantia comercial. Mantêm-se os direitos legais de conformidade do consumidor.')); done=true;});
+        if(!done&&n<30){setTimeout(function(){gar(n+1);},300);}})(0);}
       function fixKey(tx){return /bucha|met[aá]lic/i.test(tx)?'b':(/chumb|ancor/i.test(tx)?'c':(/sem|remov|amov/i.test(tx)?'n':''));}
       /* ao abrir: a fixacao do 3D segue a opcao ja escolhida no formulario (auditoria 2026-12-01) */
       (function initFix(n){var gs=document.querySelectorAll('.rfp-dynamic-variant-group'), done=false;
         [].forEach.call(gs,function(g){var lab=g.querySelector('.rfp-config-label'); if(!lab||!/fixa|fissag/i.test(lab.textContent)){return;}
+          /* Rodrigo 2026-12-01: os nomes certos sao os do formulario (Odoo); a janela e o 3D usam os mesmos */
+          [].forEach.call(g.querySelectorAll('.rfp-dynamic-option'),function(o2){var t=(o2.textContent||'').replace(/\s+/g,' ').trim(), k2=fixKey(t), f2=FX.filter(function(x){return x.key===k2;})[0]; if(f2&&t){f2.label=t; var tb=tabsBox.querySelector('button[data-k="'+k2+'"]'); if(tb){tb.textContent=t;}}});
           var ck=g.querySelector('input:checked'); var o=ck?ck.closest('.rfp-dynamic-option'):g.querySelector('.rfp-dynamic-option.active,.rfp-dynamic-option.is-active'); if(!o){return;}
           var kk=fixKey(o.textContent||''); var f=FX.filter(function(x){return x.key===kk;})[0]; if(f){OPT=f; fillSteps(); setCams(); done=true;
             var fh=document.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();}}});
