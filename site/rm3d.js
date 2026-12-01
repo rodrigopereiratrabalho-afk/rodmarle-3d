@@ -286,7 +286,6 @@
         function goSlide(i){applyState(Math.max(0,Math.min(SL.length-1,i))); if(innerWidth<=900){var on=pan; if(on){var y=on.getBoundingClientRect().top+scrollY-(stage.getBoundingClientRect().height+64+8); if(Math.abs(y-scrollY)>40){scrollTo({top:y,behavior:'smooth'});}}}}
         mv.addEventListener('load',function(){var c=cur; cur=-1; applyState(c<0?0:c);});
         /* a roda do rato sobre o 3D faz andar a pagina (nao faz zoom); zoom com os botoes + e - ou Ctrl+roda */
-        stage.addEventListener('wheel',function(ev){if(!ev.ctrlKey){ev.stopPropagation();}},{capture:true,passive:true});
         var zb=el('div','rmx-zoom'); [['+','Aproximar',0.85],['−','Afastar',1.18]].forEach(function(z){var b=el('button','',z[0]); b.type='button'; b.title=z[1]; b.setAttribute('aria-label',z[1]);
           b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var o=mv.getCameraOrbit(); mv.cameraOrbit=(o.theta*180/Math.PI).toFixed(2)+'deg '+(o.phi*180/Math.PI).toFixed(2)+'deg '+(o.radius*z[2]).toFixed(2)+'m';}); zb.appendChild(b);}); stage.appendChild(zb);
         tl.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b){return;} ev.preventDefault(); ev.stopPropagation(); var g=b.getAttribute('data-g')||'p'; goSlide(['b','m','d','p'].indexOf(g));},true);
