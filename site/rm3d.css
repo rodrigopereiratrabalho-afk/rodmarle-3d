@@ -258,3 +258,8 @@ body.rm3d-v2{overflow-x:clip}
 @keyframes rmxSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.rmx-loading:before{animation:none}}
 @media (max-width:900px){.rm3d-v2 .rm3d-stage .hs.lab .lb small{display:none}.rm3d-v2 .rm3d-stage .hs.lab .lb{padding:3px 7px;margin-left:5px}.rm3d-v2 .rm3d-stage .hs.lab.l .lb{margin:0 5px 0 0}.rm3d-v2 .rm3d-stage .hs.lab .lb b{font-size:10.5px}.rm3d-v2 .rm3d-stage .hs.lab .d{width:10px;height:10px}}
+
+/* v2j: sem os 4 pontos, so as etiquetas de material (Rodrigo 2026-12-01) */
+.rm3d-v2 .rm3d-stage .hs.lab .d{display:none}
+.rm3d-v2 .rm3d-stage .hs.lab .lb{margin:0!important}
+.rm3d-v2 .rm3d-stage .hs.lab .lb:before{display:none}

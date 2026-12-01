@@ -225,7 +225,7 @@
         document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.rfp-dynamic-option')){setTimeout(syncColour,60);setTimeout(syncColour,400);}},true);
         function paintSwatches(){document.querySelectorAll('.rmx-panel .rfp-dynamic-option').forEach(function(o){if(o.querySelector('.rmx-sw')){return;} var k=corDe(o.textContent); var grp=o.closest('.rfp-dynamic-variant-group'), lb=grp?grp.querySelector('.rfp-config-label'):null; if(!k||!lb||!/cor|colo/i.test(lb.textContent)){return;} var c=CORES[k], sw=el('i','rmx-sw'); sw.style.background='rgb('+Math.round(Math.pow(c[0]/0.78,1/2.2)*255)+','+Math.round(Math.pow(c[1]/0.78,1/2.2)*255)+','+Math.round(Math.pow(c[2]/0.78,1/2.2)*255)+')'; o.insertBefore(sw,o.firstChild);});}
         /* escala humana: boneco sentado (1,75 m) que se liga e desliga */
-        var pb=el('button','','Pessoa'); pb.type='button'; pb.title='Mostrar uma pessoa sentada (1,75 m) para ver o tamanho'; tl.appendChild(pb);
+        var pb=el('button','','Pessoa'); pb.type='button'; pb.title='Mostrar uma pessoa sentada (1,75 m) para ver o tamanho'; /* Rodrigo 2026-12-01: sem pessoa no 3D (botao nao entra na barra) */
         /* pessoa sentada realista (manequim, 1,75 m), pose feita a partir de um modelo humano articulado; dados em glb/pessoa.bin */
         var PBIN=null, PLOAD=false, PWANT=false;
         function loadPerson(){if(PLOAD){return;} PLOAD=true; var u=CDN+'pessoa.bin';
