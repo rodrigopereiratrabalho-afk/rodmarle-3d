@@ -140,3 +140,29 @@
 body.rm3d-v2{overflow-x:clip}
 .rmx-fixing .rm3d-stage model-viewer.rm3d-main{visibility:hidden}
 .rmx-fixbar{gap:8px;padding:12px}.rmx-fixbar .rm3d-steps li{padding:6px 8px;font-size:12px}
+/* v2d: painel por passos com scroll, 3D fixo (2026-12-01) */
+.rmx-hero.rmx-scrolly{height:calc(100vh + 240vh)}
+.rmx-scrolly .rmx-stagewrap{position:sticky;top:calc(50vh - min(78vh,760px)/2)}
+.rmx-prog{display:flex;gap:6px;flex:none}
+.rmx-prog button{flex:1;min-width:0;border:0;border-bottom:3px solid var(--stone);background:none;padding:0 0 7px;margin:0;font:inherit;font-size:11.5px;font-weight:700;line-height:1.2;color:#8ea2a6;text-align:left;cursor:pointer;transition:color .3s,border-color .3s}
+.rmx-prog button.done{border-color:var(--pet);color:var(--pet)}
+.rmx-prog button.on{border-color:var(--ink);color:var(--ink)}
+.rmx-slides{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin}
+.rmx-slide{display:none;flex-direction:column;gap:14px}
+.rmx-slide.on{display:flex;animation:rmxIn .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes rmxIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.rmx-h{margin:0;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.rmx-next{margin:4px 0 0;font-size:12.5px;color:#5d7378}
+.rmx-next:after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);animation:rmxNudge 1.6s ease-in-out infinite}
+@keyframes rmxNudge{50%{transform:translateY(2px) rotate(45deg)}}
+.rmx-fixslot{display:flex;flex-direction:column;gap:12px}
+.rmx-panel .rm3d-req{margin:0;border:0;border-radius:14px;padding:12px 14px;background:var(--mist)}
+.rmx-panel .rm3d-steps{grid-template-columns:1fr;gap:6px;margin:0}
+.rmx-panel .rm3d-steps li{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(11,48,57,.12);border-radius:12px;padding:9px 12px;background:transparent;font-size:13px;line-height:1.35;transition:background .3s,color .3s}
+.rmx-panel .rm3d-steps li b{margin:0;min-width:14px;font-size:12px}
+.rmx-panel .rm3d-steps li.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rmx-panel .rm3d-steps li.on b{color:#9fd3df}
+.rmx-panel .rm3d-replay{align-self:flex-start;margin:0}
+.rmx-panel .rmx-buy{flex:none}
+@media (prefers-reduced-motion:reduce){.rmx-slide.on,.rmx-next:after{animation:none}}
+@media (max-width:900px){.rmx-hero.rmx-scrolly{height:auto}.rmx-scrolly .rmx-stagewrap{position:relative;top:auto}.rmx-prog,.rmx-next{display:none}.rmx-slide{display:flex!important;animation:none!important}.rmx-slides{overflow:visible;display:flex;flex-direction:column;gap:22px}}
