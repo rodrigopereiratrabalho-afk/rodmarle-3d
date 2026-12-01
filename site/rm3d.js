@@ -195,14 +195,14 @@
         fs.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); if(document.fullscreenElement){document.exitFullscreen();}else{(hero.requestFullscreen||hero.webkitRequestFullscreen).call(hero);}});
         /* bloco do titulo por cima do palco */
         var ttl=el('div','rmx-title'), nm=(C.name||'').split(/\s+(?=\d{3,4}\s*mm|\d{3,4}$)/);
-        ttl.appendChild(el('h2','rmx-name',nm[0]||C.name)); if(nm[1]){ttl.appendChild(el('span','rmx-size',nm[1].replace(/\s*mm$/,'')+' mm'));}
+        ttl.appendChild(el('h2','rmx-name',nm[0]||C.name)); if(nm[1]){ttl.appendChild(el('span','rmx-size',nm[1].replace(/\s*mm$/,'')+' mm'));}else if(C.size){ttl.appendChild(el('span','rmx-size',C.size));}
         /* Rodrigo 2026-12-01: as caracteristicas com o material ficam por baixo da medida (nada em cima do 3D) */
         function feats(){var ul=el('ul','rmx-feats'); if(C.mat){C.mat.forEach(function(t){var li=el('li'); li.appendChild(el('b','rmx-fm',t)); ul.appendChild(li);}); return ul;} C.hs.forEach(function(h){var li=el('li'); li.appendChild(el('span','rmx-fp',h.pt||h.t)); if(h.m){li.appendChild(el('b','rmx-fm',h.m));} ul.appendChild(li);}); return ul;}
         if(C.mat||(C.hs.length&&C.hs[0].m)){ttl.appendChild(feats()); ttl.classList.add('rmx-hasfeats');}
         wrapS.appendChild(ttl);
         /* pontos do produto como fichas em baixo */
         var chips=el('div','rmx-chips'); C.hs.forEach(function(h,i){var b=el('button','rmx-chip'); b.type='button'; b.setAttribute('data-i',String(i+1)); b.appendChild(el('span','n',String(i+1))); b.appendChild(el('span','',h.t)); chips.appendChild(b);
-          b.addEventListener('click',function(ev){ev.preventDefault(); var x=stage.querySelector('.hs[data-i="'+(i+1)+'"]'); if(x){x.click();}});}); if(!(C.hs[0]&&C.hs[0].m)){wrapS.appendChild(chips);} /* com etiquetas de material no 3D as fichas em baixo saem (Rodrigo 2026-12-01) */
+          b.addEventListener('click',function(ev){ev.preventDefault(); var x=stage.querySelector('.hs[data-i="'+(i+1)+'"]'); if(x){x.click();}});}); /* v2: sem fichas em cima do 3D (Rodrigo 2026-12-01) */ /* com etiquetas de material no 3D as fichas em baixo saem (Rodrigo 2026-12-01) */
         var cap=el('div','rmx-cap'); cap.hidden=true; wrapS.appendChild(cap);
         function showCap(i){var h=C.hs[parseInt(i,10)-1]; if(!h){return;} /* sem balao (Rodrigo 2026-12-01): so roda a camara e marca a ficha */
           chips.querySelectorAll('.rmx-chip').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-i')===i);});}

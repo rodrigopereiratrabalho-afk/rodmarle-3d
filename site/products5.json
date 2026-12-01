@@ -154,7 +154,8 @@
    "Plástico 100% reciclado e reciclável",
    "Cantoneiras em aço",
    "Parafusaria em aço"
-  ]
+  ],
+  "size": "1600 mm"
  },
  {
   "id": 54,
@@ -324,7 +325,8 @@
   "mat": [
    "Plástico 100% reciclado e reciclável",
    "Ligações metálicas"
-  ]
+  ],
+  "size": "1950 mm"
  },
  {
   "id": 17,
@@ -400,7 +402,8 @@
    "Plástico 100% reciclado e reciclável",
    "Parafusaria em inox A2"
   ],
-  "garantia": 20
+  "garantia": 20,
+  "size": "3 × 3 m"
  },
  {
   "id": 189,
@@ -522,7 +525,8 @@
    "Plástico 100% reciclado e reciclável",
    "Apoios em aço",
    "Parafusaria em aço"
-  ]
+  ],
+  "size": "3000 mm"
  },
  {
   "id": 63,
