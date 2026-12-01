@@ -263,3 +263,5 @@ body.rm3d-v2{overflow-x:clip}
 .rm3d-v2 .rm3d-stage .hs.lab .d{display:none}
 .rm3d-v2 .rm3d-stage .hs.lab .lb{margin:0!important}
 .rm3d-v2 .rm3d-stage .hs.lab .lb:before{display:none}
+
+.rm3d-v2 .rm3d-stage.rmx-nomat .hs.lab{display:none}

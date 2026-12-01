@@ -225,7 +225,7 @@
         document.addEventListener('click',function(ev){if(ev.target.closest&&ev.target.closest('.rfp-dynamic-option')){setTimeout(syncColour,60);setTimeout(syncColour,400);}},true);
         function paintSwatches(){document.querySelectorAll('.rmx-panel .rfp-dynamic-option').forEach(function(o){if(o.querySelector('.rmx-sw')){return;} var k=corDe(o.textContent); var grp=o.closest('.rfp-dynamic-variant-group'), lb=grp?grp.querySelector('.rfp-config-label'):null; if(!k||!lb||!/cor|colo/i.test(lb.textContent)){return;} var c=CORES[k], sw=el('i','rmx-sw'); sw.style.background='rgb('+Math.round(Math.pow(c[0]/0.78,1/2.2)*255)+','+Math.round(Math.pow(c[1]/0.78,1/2.2)*255)+','+Math.round(Math.pow(c[2]/0.78,1/2.2)*255)+')'; o.insertBefore(sw,o.firstChild);});}
         /* escala humana: boneco sentado (1,75 m) que se liga e desliga */
-        var pb=el('button','','Pessoa'); pb.type='button'; pb.title='Mostrar uma pessoa sentada (1,75 m) para ver o tamanho'; /* Rodrigo 2026-12-01: sem pessoa no 3D (botao nao entra na barra) */
+        var pb=el('button','','Pessoa'); pb.type='button'; pb.title='Mostrar uma pessoa sentada (1,75 m) para ver o tamanho'; /* Rodrigo 2026-12-01: sem pessoa no 3D; no lugar dela fica o botao Materiais (mostra/esconde as etiquetas de material) */ var MATON=true; if(C.hs[0]&&C.hs[0].m){var mb=el('button','on','Materiais'); mb.type='button'; mb.setAttribute('data-g','mat'); mb.title='Mostrar os materiais no 3D'; tl.appendChild(mb);}
         /* pessoa sentada realista (manequim, 1,75 m), pose feita a partir de um modelo humano articulado; dados em glb/pessoa.bin */
         var PBIN=null, PLOAD=false, PWANT=false;
         function loadPerson(){if(PLOAD){return;} PLOAD=true; var u=CDN+'pessoa.bin';
@@ -273,14 +273,14 @@
           var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();}
           setFix(i===1); syncTools();
           if(i===0){cap.hidden=true; zoomLim(); if(!PWANT){mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}}}
-        function syncTools(){[].forEach.call(tl.querySelectorAll('button'),function(x){var g=x.getAttribute('data-g')||'p'; x.classList.toggle('on',g==='b'?cur===0:g==='m'?cur===1:g==='d'?DIMON:PWANT);});
+        function syncTools(){[].forEach.call(tl.querySelectorAll('button'),function(x){var g=x.getAttribute('data-g')||'p'; x.classList.toggle('on',g==='b'?cur===0:g==='m'?cur===1:g==='d'?DIMON:g==='mat'?MATON:PWANT); x.setAttribute('aria-pressed',x.classList.contains('on')?'true':'false');});
           var sc=scn(mv); if(sc){vis(sc,'Banco',true); vis(sc,'Cotas',DIMON); vis(sc,'Macicos',false); vis(sc,'CotasMacicos',false); vis(sc,'Enterrado',false); sc.queueRender();} mv.classList.remove('rm3d-nob');}
         function goSlide(i){applyState(Math.max(0,Math.min(SL.length-1,i))); if(innerWidth<=900){var on=pan; if(on){var y=on.getBoundingClientRect().top+scrollY-(stage.getBoundingClientRect().height+64+8); if(Math.abs(y-scrollY)>40){scrollTo({top:y,behavior:'smooth'});}}}}
         mv.addEventListener('load',function(){var c=cur; cur=-1; applyState(c<0?0:c);});
         /* a roda do rato sobre o 3D faz andar a pagina (nao faz zoom); zoom com os botoes + e - ou Ctrl+roda */
         var zb=el('div','rmx-zoom'); [['+','Aproximar',0.85],['−','Afastar',1.18]].forEach(function(z){var b=el('button','',z[0]); b.type='button'; b.title=z[1]; b.setAttribute('aria-label',z[1]);
           b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var o=mv.getCameraOrbit(); mv.cameraOrbit=(o.theta*180/Math.PI).toFixed(2)+'deg '+(o.phi*180/Math.PI).toFixed(2)+'deg '+(o.radius*z[2]).toFixed(2)+'m';}); zb.appendChild(b);}); stage.appendChild(zb);
-        tl.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b){return;} ev.preventDefault(); ev.stopPropagation(); var g=b.getAttribute('data-g')||'p'; if(g==='b'){goSlide(0);}else if(g==='m'){goSlide(cur===1?0:1);}else if(g==='d'){if(cur===1){goSlide(0);} DIMON=!DIMON; syncTools();}else{if(cur===1){goSlide(0);} setPessoa(!PWANT); syncTools();}},true);
+        tl.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b){return;} ev.preventDefault(); ev.stopPropagation(); var g=b.getAttribute('data-g')||'p'; if(g==='b'){goSlide(0);}else if(g==='m'){goSlide(cur===1?0:1);}else if(g==='d'){if(cur===1){goSlide(0);} DIMON=!DIMON; syncTools();}else if(g==='mat'){if(cur===1){goSlide(0);} MATON=!MATON; stage.classList.toggle('rmx-nomat',!MATON); syncTools();}else{if(cur===1){goSlide(0);} setPessoa(!PWANT); syncTools();}},true);
         FIXV2=function(){var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();} if(cur===1){playFrom(0);}else{goSlide(1);}};
         fixBtn.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation(); setFix(!fixOn);},true);
         [].forEach.call(tl.querySelectorAll('button'),function(b){if(b!==fixBtn){b.addEventListener('click',function(ev){if(fixOn){setFix(false); if(b.getAttribute('data-g')==='b'){ev.preventDefault();ev.stopImmediatePropagation();}}},true);}});
