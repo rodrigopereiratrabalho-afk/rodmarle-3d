@@ -139,3 +139,4 @@
 @media (max-width:900px){.rmx-fixbar{left:12px;right:12px;bottom:12px;padding:10px}.rmx-fixbar .rm3d-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.rmx-cube{right:16px;top:70px;width:50px;height:50px}.rmx-cube .f{font-size:8px}.rmx-cube .f.f{transform:translateZ(25px)}.rmx-cube .f.k{transform:rotateY(180deg) translateZ(25px)}.rmx-cube .f.r{transform:rotateY(90deg) translateZ(25px)}.rmx-cube .f.l{transform:rotateY(-90deg) translateZ(25px)}.rmx-cube .f.t{transform:rotateX(90deg) translateZ(25px)}.rmx-cube .f.u{transform:rotateX(-90deg) translateZ(25px)}.rmx-fix .rm3d-req{display:none}}
 body.rm3d-v2{overflow-x:clip}
 .rmx-fixing .rm3d-stage model-viewer.rm3d-main{visibility:hidden}
+.rmx-fixbar{gap:8px;padding:12px}.rmx-fixbar .rm3d-steps li{padding:6px 8px;font-size:12px}
