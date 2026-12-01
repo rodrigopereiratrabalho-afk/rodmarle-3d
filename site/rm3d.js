@@ -343,7 +343,8 @@
           HOMER=R; zoomLim();
           mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;
           /* camara da fixacao: produto inteiro + parte enterrada, ao lado do painel */
-          var Rf=Math.max(D/(0.8*2*th), (g.y+0.55)/(0.72*2*tv)); FIXC={r:Rf, t:(desk?(0.3*Rf/6).toFixed(2):'0')+'m '+(g.y/2-0.25).toFixed(2)+'m 0m'};
+          var Rf=Math.max(D/(0.66*2*th), (g.y+0.55)/(0.7*2*tv)), pw=desk&&pn?(pn.offsetWidth+24)/2:0, sh=pw*2*Rf*tv/H, ang=(parseFloat(ob2[0])+2)*Math.PI/180;
+          FIXC={r:Rf, t:(sh*Math.cos(ang)).toFixed(2)+'m '+(g.y/2-0.25).toFixed(2)+'m '+(-sh*Math.sin(ang)).toFixed(2)+'m'};
           mv2.setAttribute('min-camera-orbit','auto 0deg '+(Rf*0.9).toFixed(2)+'m'); setCams(); camStep=-2;}
         mv.addEventListener('load',function(){setTimeout(fitHome,250);},{once:true});
       })();}
