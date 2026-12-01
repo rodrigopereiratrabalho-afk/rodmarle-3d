@@ -240,16 +240,16 @@
         function addPerson(){var sc=scn(mv); if(!sc){return null;} var ex=sc.getObjectByName('Pessoa'); if(ex){return ex;} if(!PBIN){loadPerson(); return null;}
           var ban=sc.getObjectByName('Banco'), src=null, bx=null; if(!ban){return null;} ban.updateMatrixWorld(true);
           ban.traverse(function(o){if(o.isMesh&&o.visible){if(!src){src=o;} o.geometry.computeBoundingBox(); var q=o.geometry.boundingBox.clone().applyMatrix4(o.matrixWorld); bx=bx?bx.union(q):q;}}); if(!src||!bx){return null;}
-          var par=ban.parent, X=bx.min.x+0.3*(bx.max.x-bx.min.x), Ys=bx.max.y, Zc=(bx.min.z+bx.max.z)/2-0.03;
+          var par=ban.parent, X=bx.min.x+0.3*(bx.max.x-bx.min.x), Ys=Math.max(bx.max.y,bx.min.y+0.465), Zc=(bx.min.z+bx.max.z)/2-0.03;
           var GeoC=src.geometry.constructor, AttC=src.geometry.attributes.position.constructor, MeshC=src.constructor;
-          var grp=new par.constructor(); grp.name='Pessoa'; var dv=new DataView(PBIN), off=0, np=dv.getUint32(0,true); off=4;
+          var grp=new par.constructor(); grp.name='Pessoa'; var dv=new DataView(PBIN), off=0, hd=dv.getUint32(0,true), np=hd&255, hasC=!!(hd&256); off=4;
           for(var k=0;k<np;k++){var nv=dv.getUint32(off,true), ni=dv.getUint32(off+4,true); off+=8;
-            var p16=new Int16Array(PBIN,off,nv*3); off+=nv*6; var n8=new Int8Array(PBIN,off,nv*3); off+=nv*3; off+=(4-((nv*3)%4))%4;
+            var p16=new Int16Array(PBIN,off,nv*3); off+=nv*6; var n8=new Int8Array(PBIN,off,nv*3); off+=nv*3; off+=(4-((nv*3)%4))%4; var c8=null; if(hasC){c8=new Uint8Array(PBIN,off,nv*3); off+=nv*3; off+=(4-((nv*3)%4))%4;}
             var i16=new Uint16Array(PBIN,off,ni); off+=ni*2; if((ni*2)%4){off+=2;}
             var P=new Float32Array(nv*3), N=new Float32Array(nv*3); for(var t=0;t<nv;t++){P[t*3]=X+p16[t*3]/1000; P[t*3+1]=Ys+p16[t*3+1]/1000; P[t*3+2]=Zc+p16[t*3+2]/1000; N[t*3]=n8[t*3]/127; N[t*3+1]=n8[t*3+1]/127; N[t*3+2]=n8[t*3+2]/127;}
-            var g=new GeoC(); g.setAttribute('position',new AttC(P,3)); g.setAttribute('normal',new AttC(N,3)); g.setIndex(new AttC(new Uint16Array(i16),1)); g.computeBoundingBox(); g.computeBoundingSphere();
+            var g=new GeoC(); g.setAttribute('position',new AttC(P,3)); g.setAttribute('normal',new AttC(N,3)); if(c8){var CL=new Float32Array(nv*3); for(var q=0;q<nv*3;q++){CL[q]=Math.pow(c8[q]/255,2.2);} g.setAttribute('color',new AttC(CL,3));} g.setIndex(new AttC(new Uint16Array(i16),1)); g.computeBoundingBox(); g.computeBoundingSphere();
             var m=src.material.clone(); ['map','normalMap','roughnessMap','metalnessMap','aoMap'].forEach(function(kk){if(kk in m){m[kk]=null;}}); m.vertexColors=false; m.flatShading=false;
-            var c=k===0?[0.50,0.54,0.57]:[0.86,0.88,0.89]; if(m.color){m.color.setRGB(c[0],c[1],c[2]);} m.roughness=0.55; m.metalness=0; m.transparent=false; m.opacity=1; m.needsUpdate=true;
+            var c=c8?[1,1,1]:(k===0?[0.50,0.54,0.57]:[0.86,0.88,0.89]); if(m.color){m.color.setRGB(c[0],c[1],c[2]);} if(c8){m.vertexColors=true;} m.roughness=0.7; m.metalness=0; m.transparent=false; m.opacity=1; m.needsUpdate=true;
             grp.add(new MeshC(g,m));}
           grp.visible=false; par.updateMatrixWorld(true); grp.applyMatrix4(par.matrixWorld.clone().invert()); par.add(grp); return grp;}
         function setPessoa(on){PWANT=on; pb.classList.toggle('on',on); var p=addPerson(); if(!p){return;} pb.classList.toggle('on',on); if(p.visible===on){return;} p.visible=on; var sc=scn(mv); if(sc){sc.queueRender();}
@@ -270,29 +270,27 @@
         function setFix(on){fixOn=on; fl.hidden=!on; fbar.hidden=!on; wrapS.classList.toggle('rmx-fixing',on); fixBtn.classList.toggle('on',on); if(on){cap.hidden=true; playFrom(0);}}
         /* painel por passos ao fazer scroll (Rodrigo 2026-12-01): o 3D fica fixo e o painel muda */
         var SL=['Cor e fixação','Como se fixa','Medidas','Tamanho real'], cur=-1, SCR=function(){return innerWidth>900;};
-        hero.classList.add('rmx-scrolly'); fbar.style.display='none';
+        /* passos claros com botoes Seguinte/Anterior (Rodrigo 2026-12-01: o scroll nao era intuitivo; tem de funcionar no telemovel) */
+        fbar.style.display='none';
+        var CAPS=['Escolha a cor: o 3D muda logo de cor.','O 3D mostra a montagem da fixação escolhida.','Medidas reais, em milímetros.','Pessoa sentada com 1,75 m, para ver o tamanho.'];
+        var scap=el('div','rmx-stepcap'); scap.setAttribute('aria-live','polite'); wrapS.appendChild(scap);
         function applyState(i){if(i===cur){return;} cur=i;
           [].forEach.call(pan.querySelectorAll('.rmx-slide'),function(x,k){x.classList.toggle('on',k===i);});
-          [].forEach.call(pan.querySelectorAll('.rmx-prog button'),function(x,k){x.classList.toggle('on',k===i); x.classList.toggle('done',k<i);});
+          [].forEach.call(pan.querySelectorAll('.rmx-prog button'),function(x,k){x.classList.toggle('on',k===i); x.classList.toggle('done',k<i); x.setAttribute('aria-current',k===i?'step':'false');});
           var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();}
           setFix(i===1); setPessoa(i===3);
           var map=['b','m','d','p']; [].forEach.call(tl.querySelectorAll('button'),function(x){x.classList.toggle('on',(x.getAttribute('data-g')||'p')===map[i]);});
           var sc=scn(mv); if(sc){vis(sc,'Banco',true); vis(sc,'Cotas',i===2); vis(sc,'Macicos',false); vis(sc,'CotasMacicos',false); vis(sc,'Enterrado',false); sc.queueRender();} mv.classList.remove('rm3d-nob');
-          if(i===0||i===2){cap.hidden=true; zoomLim(); mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}}
-        function onScroll(){if(!SCR()){return;} var r=hero.getBoundingClientRect(), tot=hero.offsetHeight-innerHeight; var p=tot>0?Math.min(0.999,Math.max(0,-r.top/tot)):0; applyState(Math.floor(p*SL.length));}
-        function goSlide(i){if(!SCR()){applyState(i);return;} var t=hero.getBoundingClientRect().top+scrollY, tot=hero.offsetHeight-innerHeight; scrollTo({top:t+tot*(i+0.5)/SL.length,behavior:'smooth'});}
-        addEventListener('scroll',onScroll,{passive:true});
-        /* a roda do rato sobre o 3D faz andar os passos (nao faz zoom); zoom com os botoes + e - ou Ctrl+roda */
-        stage.addEventListener('wheel',function(ev){if(SCR()&&!ev.ctrlKey){ev.stopPropagation();}},{capture:true,passive:true});
+          if(i===0||i===2){cap.hidden=true; zoomLim(); mv.cameraTarget=home.target; mv.cameraOrbit=home.orbit;}
+          scap.innerHTML=''; scap.appendChild(el('b','','Passo '+(i+1)+' de '+SL.length+' · '+SL[i])); scap.appendChild(el('span','',CAPS[i])); scap.classList.remove('pop'); void scap.offsetWidth; scap.classList.add('pop');}
+        function goSlide(i){applyState(Math.max(0,Math.min(SL.length-1,i))); if(innerWidth<=900){var on=pan.querySelector('.rmx-slide.on'); if(on){var y=on.getBoundingClientRect().top+scrollY-(stage.getBoundingClientRect().height+24); if(Math.abs(y-scrollY)>40){scrollTo({top:y,behavior:'smooth'});}}}}
+        mv.addEventListener('load',function(){var c=cur; cur=-1; applyState(c<0?0:c);});
+        /* a roda do rato sobre o 3D faz andar a pagina (nao faz zoom); zoom com os botoes + e - ou Ctrl+roda */
+        stage.addEventListener('wheel',function(ev){if(!ev.ctrlKey){ev.stopPropagation();}},{capture:true,passive:true});
         var zb=el('div','rmx-zoom'); [['+','Aproximar',0.85],['−','Afastar',1.18]].forEach(function(z){var b=el('button','',z[0]); b.type='button'; b.title=z[1]; b.setAttribute('aria-label',z[1]);
           b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var o=mv.getCameraOrbit(); mv.cameraOrbit=(o.theta*180/Math.PI).toFixed(2)+'deg '+(o.phi*180/Math.PI).toFixed(2)+'deg '+(o.radius*z[2]).toFixed(2)+'m';}); zb.appendChild(b);}); stage.appendChild(zb);
-        /* encaixe suave em cada passo quando o scroll para */
-        var snapT=0; addEventListener('scroll',function(){if(!SCR()){return;} clearTimeout(snapT); snapT=setTimeout(function(){var r=hero.getBoundingClientRect(), tot=hero.offsetHeight-innerHeight, y=-r.top; if(y<=2||y>=tot-2){return;}
-          var k=Math.min(SL.length-1,Math.floor(y/tot*SL.length)), tg=r.top+scrollY+(k===0?0:tot*(k+0.5)/SL.length); if(Math.abs(tg-scrollY)>6){scrollTo({top:tg,behavior:'smooth'});}},180);},{passive:true});
-        addEventListener('scroll',function(){var r=hero.getBoundingClientRect(), tot=hero.offsetHeight-innerHeight, f=tot>0?Math.max(0,Math.min(1,-r.top/tot))*SL.length:0;
-          [].forEach.call(pan.querySelectorAll('.rmx-prog button'),function(x,k){x.style.setProperty('--f',Math.max(0,Math.min(1,f-k)).toFixed(3));});},{passive:true}); mv.addEventListener('load',function(){var c=cur; cur=-1; applyState(c<0?0:c);});
-        tl.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b||!SCR()){return;} ev.preventDefault(); ev.stopPropagation(); var g=b.getAttribute('data-g')||'p'; goSlide(['b','m','d','p'].indexOf(g));},true);
-        FIXV2=function(){var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();} if(!SCR()){setFix(true);}else if(cur===1){playFrom(0);}};
+        tl.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b){return;} ev.preventDefault(); ev.stopPropagation(); var g=b.getAttribute('data-g')||'p'; goSlide(['b','m','d','p'].indexOf(g));},true);
+        FIXV2=function(){var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();} if(cur===1){playFrom(0);}};
         fixBtn.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation(); setFix(!fixOn);},true);
         [].forEach.call(tl.querySelectorAll('button'),function(b){if(b!==fixBtn){b.addEventListener('click',function(ev){if(fixOn){setFix(false); if(b.getAttribute('data-g')==='b'){ev.preventDefault();ev.stopImmediatePropagation();}}},true);}});
         rs.addEventListener('click',function(){setFix(false);},true); chips.addEventListener('click',function(){setFix(false);},true);
@@ -302,17 +300,18 @@
           if(top&&grid&&info&&gal&&price){
             if(hero.parentNode!==top){grid.insertAdjacentElement('beforebegin',hero);}
             if(!pan.firstChild){
-              var prog=el('div','rmx-prog'); SL.forEach(function(t,k){var x=el('button','',t); x.type='button'; x.addEventListener('click',function(ev){ev.preventDefault(); goSlide(k);}); prog.appendChild(x);}); pan.appendChild(prog);
+              var prog=el('div','rmx-prog'); SL.forEach(function(t,k){var x=el('button',''); x.type='button'; x.appendChild(el('i','',String(k+1))); x.appendChild(el('span','',t)); x.addEventListener('click',function(ev){ev.preventDefault(); goSlide(k);}); prog.appendChild(x);}); pan.appendChild(prog);
               var sl=el('div','rmx-slides'); pan.appendChild(sl);
-              var s1=el('div','rmx-slide'); if(tag){s1.appendChild(tag.cloneNode(true));} s1.appendChild(el('h3','rmx-h','Escolha a cor e a fixação')); s1.appendChild(el('div','rmx-cfgslot')); s1.appendChild(el('p','rmx-next','Continue a descer para ver como se fixa.'));
+              var s1=el('div','rmx-slide'); if(tag){s1.appendChild(tag.cloneNode(true));} s1.appendChild(el('h3','rmx-h','Escolha a cor e a fixação')); s1.appendChild(el('div','rmx-cfgslot')); 
               var s2=el('div','rmx-slide'); s2.appendChild(el('h3','rmx-h rmx-fixh','Como se fixa')); s2.appendChild(el('div','rmx-fixslot'));
               var s3=el('div','rmx-slide'); s3.appendChild(el('h3','rmx-h','Medidas'));
               if(dims){var d2=el('div','rmx-dims'); d2.appendChild(el('span','',(dims.querySelector('strong')||dims).textContent.trim())); s3.appendChild(d2);}
               var ds=document.querySelector('.rfp-ref-desc'); if(ds){var t1=ds.textContent.trim().replace(/,?\s*parafusaria em inox a2/i,''); s3.appendChild(el('p','rmx-desc',t1));}
               var s4=el('div','rmx-slide'); s4.appendChild(el('h3','rmx-h','Veja o tamanho real')); s4.appendChild(el('p','rmx-desc','A pessoa sentada tem 1,75 m. No telemóvel pode pôr o banco no seu chão, em tamanho real.')); s4.appendChild(el('div','rmx-arslot'));
-              [s1,s2,s3,s4].forEach(function(x){sl.appendChild(x);}); pan.appendChild(el('div','rmx-buy'));
+              [s1,s2,s3,s4].forEach(function(x,k){var nv=el('div','rmx-nav'); if(k>0){var bk=el('button','rmx-back','← Anterior'); bk.type='button'; bk.addEventListener('click',function(ev){ev.preventDefault(); goSlide(k-1);}); nv.appendChild(bk);}
+                if(k<SL.length-1){var nx=el('button','rmx-nextb','Seguinte: '+SL[k+1]+' →'); nx.type='button'; nx.addEventListener('click',function(ev){ev.preventDefault(); goSlide(k+1);}); nv.appendChild(nx);} x.appendChild(nv); sl.appendChild(x);}); pan.appendChild(el('div','rmx-buy'));
               var fs2=s2.querySelector('.rmx-fixslot'); fs2.appendChild(reqBox); fs2.appendChild(stepsBox); fs2.appendChild(rp);
-              cur=-1; if(SCR()){onScroll(); if(cur<0){applyState(0);}}else{applyState(0);}
+              cur=-1; applyState(0);
             }
             var slot=pan.querySelector('.rmx-cfgslot'), buy=pan.querySelector('.rmx-buy'), arslot=pan.querySelector('.rmx-arslot');
             if(cfg&&cfg.parentNode!==slot){slot.appendChild(cfg);}
