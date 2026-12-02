@@ -1,16 +1,18 @@
 {
  "slug": "conjunto-2a",
  "doc": "CONJUNTO 2",
- "version": 2,
+ "version": 3,
  "folder": "CONJUNTO 2A",
  "bbox_mm": [
   1700,
   1700,
   700
  ],
- "root_mass_kg": 240.447,
+ "root_mass_kg": 179.407,
  "root_vol_cm3": 173608.7,
  "hidden_bodies": 0,
+ "mesh_failed": [],
+ "boxed": [],
  "hidden_occ": [],
  "config": null,
  "bodies": [
@@ -213,8 +215,8 @@
    "comp": "100*100*100",
    "occ": "BANCO:1+100*100*100:1",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,
@@ -226,8 +228,8 @@
    "comp": "100*100*100",
    "occ": "BANCO:1+100*100*100:2",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,
@@ -915,8 +917,8 @@
    "comp": "100*100*100",
    "occ": "BANCO:2+100*100*100:1",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,
@@ -928,8 +930,8 @@
    "comp": "100*100*100",
    "occ": "BANCO:2+100*100*100:2",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,
@@ -1136,8 +1138,8 @@
    "comp": "100*100*100",
    "occ": "BANCO:3+100*100*100:1",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,
@@ -1149,8 +1151,8 @@
    "comp": "100*100*100",
    "occ": "BANCO:3+100*100*100:2",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,
@@ -1357,8 +1359,8 @@
    "comp": "100*100*100",
    "occ": "BANCO:4+100*100*100:1",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,
@@ -1370,8 +1372,8 @@
    "comp": "100*100*100",
    "occ": "BANCO:4+100*100*100:2",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,

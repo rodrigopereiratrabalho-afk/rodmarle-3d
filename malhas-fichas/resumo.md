@@ -1,6 +1,8 @@
 # Malhas das fichas técnicas — resumo da leitura no Fusion 360
 
-Lido a 2026-12-02, só leitura: nenhum documento foi alterado nem gravado; cada documento aberto para ler foi fechado sem gravar. Os documentos que já estavam abertos (BANCO 2A, CONJUNTO 9A 100x50, RESGUARDO 10 Desenho) ficaram como estavam. O documento «TESTE 1» de LETRAS não estava aberto nesta sessão do Fusion e não lhe toquei.
+Primeira leitura a 2026-12-02, só leitura: nenhum documento foi alterado nem gravado; cada documento aberto para ler foi fechado sem gravar. Os documentos que já estavam abertos (BANCO 2A, CONJUNTO 9A 100x50, RESGUARDO 10 Desenho) ficaram como estavam. O documento «TESTE 1» de LETRAS não estava aberto nesta sessão do Fusion e não lhe toquei.
+
+**Correção de materiais (2026-12-02, aprovada pelo Rodrigo):** Conjunto 2A — peça 100\*100\*100 passou de 60Sn40Pb a PERFIL PLÁSTICO RECICLADO 23º (peça v2, sub-montagem BANCO v3, montagem v3); os 2 cubos dentro da sub-montagem MESA continuam em 60Sn40Pb porque a MESA ainda aponta para a peça v1 (falta gravar a MESA). Floreira 5A — peça 70X20X490 passou de Aço a PERFIL PLÁSTICO RECICLADO 23º (peça v4, montagem v4). Vedação 7A — o corpo raiz de 7886×1530×300 é o maciço de fundação onde os postes entram 350 mm; passou de Aço a BETÃO C37 / C45 (v15). Estas três malhas foram reexportadas depois da correção; os restantes documentos não foram alterados.
 
 Malhas: `<slug>.json`, no formato de `banco-2a-1900-ar.json` (lista de `{name, occ, mat, v, n, i}`, vértices em mm no referencial do documento, só corpos visíveis). Dados brutos de cada documento em `_dados/<slug>.summary.json`.
 
@@ -17,12 +19,11 @@ Como ler: **massa total do Fusion** = massa do componente raiz (inclui corpos oc
 
 ## Materiais a verificar — visão geral
 
-- **Conjunto 2A**: 100*100*100 (100×100×100) ×10 em 60Sn40Pb (liga de soldar) — material errado
+- **Conjunto 2A**: 100*100*100 (100×100×100) ×2 em 60Sn40Pb (liga de soldar) — material errado
 - **Pérgula 3A**: PÉRGULA 3A (500×300×250) em BETÃO C37 / C45 — maciço de fundação modelado; entra na massa total
-- **Vedação 7A (2,0 m — 7,5 ml)**: vedação 7A 2.0mt - 7,5ml (7886×1530×300) em Aço com 3 611 dm³ (28 345 kg) — bloco maciço de aço (base/terreno modelado?); domina a massa total
+- **Vedação 7A (2,0 m — 7,5 ml)**: vedação 7A 2.0mt - 7,5ml (7886×1530×300) em BETÃO C37 / C45 — maciço de fundação modelado; entra na massa total
 - **Vedação 12A**: VEDAÇÃO 12A (10042×400×200) em BETÃO C37 / C45 — maciço de fundação modelado; entra na massa total · 84 corpos (Componente2) com massa 0 kg no Fusion — não contam para a massa
 - **Vedação 13A (1500 mm)**: VEDAÇÃO 13 A 1500 / Corpo1 (8141×761×0) em PERFIL PRETO — corpo sem espessura (provavelmente auxiliar de desenho)
-- **Floreira 5A**: 70X20X490 (490×68×19) ×34 em Aço — nome de perfil, material metálico (devia ser plástico?)
 - **Papeleira 4A**: a maior parte do modelo está oculta (45 corpos ocultos vs 7 visíveis) — a malha e a caixa envolvente só mostram uma parte do produto
 - **Compostor 1A 3×1000 L — poste centro (montagem vazia)**: Poste Centro 100x100x1000mm (1000×100×100) ×1 em Aço — nome de perfil, material metálico (devia ser plástico?)
 - **Compostor 1A 3×1000 L — poste lateral (montagem vazia)**: Poste Lateral 100x100x1000mm (1000×100×100) ×1 em Aço — nome de perfil, material metálico (devia ser plástico?)
@@ -199,18 +200,20 @@ Como ler: **massa total do Fusion** = massa do componente raiz (inclui corpos oc
 
 ## Conjunto 2A
 
-- Documento: **CONJUNTO 2** v2 (pasta CONJUNTO 2A) → `conjunto-2a.json`
+- Documento: **CONJUNTO 2** v3 (pasta CONJUNTO 2A) → `conjunto-2a.json`
 - Caixa envolvente (corpos visíveis): **1700×1700×700 mm** (X×Y×Z)
-- Massa total do Fusion: **240,4 kg** (corpos visíveis: 240,4 kg)
+- Massa total do Fusion: **179,4 kg** (corpos visíveis: 179,4 kg)
 
 | Material físico | Corpos | Massa (kg) | Volume (dm³) |
 |---|---:|---:|---:|
 | perfis reciclados | 95 | 154,45 | 163,61 |
-| 60Sn40Pb | 10 | 86,00 | 10,00 |
+| 60Sn40Pb | 2 | 17,20 | 2,00 |
+| PERFIL PLÁSTICO RECICLADO 23º | 8 | 7,76 | 8,00 |
 
 | Componente | Medidas do corpo (mm) | Material | Qtd. |
 |---|---|---|---:|
-| 100*100*100 | 100×100×100 | 60Sn40Pb | 10 |
+| 100*100*100 | 100×100×100 | 60Sn40Pb | 2 |
+| 100*100*100 | 100×100×100 | PERFIL PLÁSTICO RECICLADO 23º | 8 |
 | 100X50X300 | 300×100×50 | perfis reciclados | 28 |
 | 100X50X400 | 400×100×50 | perfis reciclados | 16 |
 | 100X50X600 | 600×100×50 | perfis reciclados | 4 |
@@ -225,7 +228,7 @@ Como ler: **massa total do Fusion** = massa do componente raiz (inclui corpos oc
 | 70X40X340 | 340×70×40 | perfis reciclados | 8 |
 
 **Materiais a verificar (não corrigidos):**
-- 100*100*100 (100×100×100) ×10 em **60Sn40Pb** (liga de soldar) — material errado
+- 100*100*100 (100×100×100) ×2 em **60Sn40Pb** (liga de soldar) — material errado
 
 ## Conjunto 5A
 
@@ -347,25 +350,23 @@ Como ler: **massa total do Fusion** = massa do componente raiz (inclui corpos oc
 
 ## Vedação 7A (2,0 m — 7,5 ml)
 
-- Documento: **vedação 7A 2.0mt - 7,5ml** v14 (pasta VEDAÇÃO 7A) → `vedacao-7a.json`
+- Documento: **vedação 7A 2.0mt - 7,5ml** v15 (pasta VEDAÇÃO 7A) → `vedacao-7a.json`
 - Caixa envolvente (corpos visíveis): **300×7886×3558 mm** (X×Y×Z)
-- Massa total do Fusion: **28 873,4 kg** (corpos visíveis: 28 873,4 kg)
+- Massa total do Fusion: **9 194,7 kg** (corpos visíveis: 9 194,7 kg)
 
 | Material físico | Corpos | Massa (kg) | Volume (dm³) |
 |---|---:|---:|---:|
-| Aço | 1 | 28 344,57 | 3 610,77 |
+| BETÃO C37 / C45 | 1 | 8 665,86 | 3 610,77 |
 | PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º | 35 | 528,81 | 545,17 |
 
 | Componente | Medidas do corpo (mm) | Material | Qtd. |
 |---|---|---|---:|
-| vedação 7A 2.0mt - 7,5ml | 7886×1530×300 | Aço | 1 |
+| vedação 7A 2.0mt - 7,5ml | 7886×1530×300 | BETÃO C37 / C45 | 1 |
 | 100*50*3800 | 3800×97×48 | PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º | 24 |
 | 120x50x2020+350 -25º 12 CAIXAS 2.0mt livre | 2378×118×50 | PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º | 11 |
 
-**Peças em aço/inox:** vedação 7A 2.0mt - 7,5ml (7886×1530×300 mm) ×1 — Aço
-
 **Materiais a verificar (não corrigidos):**
-- vedação 7A 2.0mt - 7,5ml (7886×1530×300) em **Aço** com 3 611 dm³ (28 345 kg) — bloco maciço de aço (base/terreno modelado?); domina a massa total
+- vedação 7A 2.0mt - 7,5ml (7886×1530×300) em **BETÃO C37 / C45** — maciço de fundação modelado; entra na massa total
 
 ## Vedação 12A
 
@@ -470,26 +471,20 @@ Como ler: **massa total do Fusion** = massa do componente raiz (inclui corpos oc
 
 ## Floreira 5A
 
-- Documento: **FLOREIRA 50X50X50** v3 (pasta FLOREIRA 5A) → `floreira-5a.json`
+- Documento: **FLOREIRA 50X50X50** v4 (pasta FLOREIRA 5A) → `floreira-5a.json`
 - Caixa envolvente (corpos visíveis): **528×491×506 mm** (X×Y×Z)
-- Massa total do Fusion: **175,4 kg** (corpos visíveis: 175,4 kg)
+- Massa total do Fusion: **27,4 kg** (corpos visíveis: 27,4 kg)
 
 | Material físico | Corpos | Massa (kg) | Volume (dm³) |
 |---|---:|---:|---:|
-| Aço | 34 | 168,97 | 21,52 |
+| PERFIL PLÁSTICO RECICLADO 23º | 37 | 23,02 | 23,73 |
 | PERFIL PLÁSTICO RECICLADO 23º 10% fibras | 8 | 4,33 | 4,56 |
-| PERFIL PLÁSTICO RECICLADO 23º | 3 | 2,14 | 2,21 |
 
 | Componente | Medidas do corpo (mm) | Material | Qtd. |
 |---|---|---|---:|
-| 70X20X490 | 490×68×19 | Aço | 34 |
 | 50X30X490 | 490×50×30 | PERFIL PLÁSTICO RECICLADO 23º | 3 |
+| 70X20X490 | 490×68×19 | PERFIL PLÁSTICO RECICLADO 23º | 34 |
 | 70X20X435 | 435×69×19 | PERFIL PLÁSTICO RECICLADO 23º 10% fibras | 8 |
-
-**Peças em aço/inox:** 70X20X490 (490×68×19 mm) ×34 — Aço
-
-**Materiais a verificar (não corrigidos):**
-- 70X20X490 (490×68×19) ×34 em **Aço** — nome de perfil, material metálico (devia ser plástico?)
 
 ## Horta acessível 1380×800
 

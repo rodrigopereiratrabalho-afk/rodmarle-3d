@@ -1,16 +1,18 @@
 {
  "slug": "vedacao-7a",
  "doc": "vedação 7A 2.0mt - 7,5ml",
- "version": 14,
+ "version": 15,
  "folder": "VEDAÇÃO 7A",
  "bbox_mm": [
   300,
   7886,
   3558
  ],
- "root_mass_kg": 28873.38,
+ "root_mass_kg": 9194.667,
  "root_vol_cm3": 4155939.8,
  "hidden_bodies": 0,
+ "mesh_failed": [],
+ "boxed": [],
  "hidden_occ": [],
  "config": null,
  "bodies": [
@@ -18,8 +20,8 @@
    "comp": "vedação 7A 2.0mt - 7,5ml",
    "occ": "vedação 7A 2.0mt - 7,5ml",
    "body": "Corpo1",
-   "mat": "Aço",
-   "kg": 28344.5687,
+   "mat": "BETÃO C37 / C45",
+   "kg": 8665.8554,
    "cm3": 3610773.08,
    "dims": [
     300,
