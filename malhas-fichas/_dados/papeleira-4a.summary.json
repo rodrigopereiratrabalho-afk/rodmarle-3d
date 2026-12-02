@@ -1,0 +1,130 @@
+{
+ "slug": "papeleira-4a",
+ "doc": "PAPELEIRA 4",
+ "version": 3,
+ "folder": "PAPELEIRA 4A",
+ "bbox_mm": [
+  60,
+  565,
+  730
+ ],
+ "root_mass_kg": 70.791,
+ "root_vol_cm3": 78744.2,
+ "hidden_bodies": 45,
+ "hidden_occ": [
+  "135*28*660 FÉMEA",
+  "135*28*660 MACHO",
+  "135*28*730 FEMEA",
+  "135*28*730 MACHO",
+  "150*28*205",
+  "150*28*730",
+  "70*20*415",
+  "70*20*509",
+  "85*32*287",
+  "85*32*415",
+  "85*32*445",
+  "85*32*50",
+  "85*32*535mm",
+  "85*32*565mm",
+  "BASE",
+  "LATERAL GRANDE",
+  "LATERAL PEQUENA",
+  "SUPORTE INTERIOR",
+  "TAMPA"
+ ],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "135*28*730 FEMEA",
+   "occ": "LATERAL GRANDE:1+135*28*730 FEMEA:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.413,
+   "cm3": 2684.06,
+   "dims": [
+    28,
+    135,
+    730
+   ]
+  },
+  {
+   "comp": "150*28*730",
+   "occ": "LATERAL GRANDE:1+150*28*730:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.7184,
+   "cm3": 3023.86,
+   "dims": [
+    28,
+    155,
+    730
+   ]
+  },
+  {
+   "comp": "150*28*730",
+   "occ": "LATERAL GRANDE:1+150*28*730:5",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.7184,
+   "cm3": 3023.86,
+   "dims": [
+    28,
+    155,
+    730
+   ]
+  },
+  {
+   "comp": "135*28*730 MACHO",
+   "occ": "LATERAL GRANDE:1+135*28*730 MACHO:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4187,
+   "cm3": 2690.4,
+   "dims": [
+    28,
+    135,
+    730
+   ]
+  },
+  {
+   "comp": "85*32*565mm",
+   "occ": "LATERAL GRANDE:1+85*32*565mm:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.3816,
+   "cm3": 1536.8,
+   "dims": [
+    32,
+    85,
+    565
+   ]
+  },
+  {
+   "comp": "85*32*565mm",
+   "occ": "LATERAL GRANDE:1+85*32*565mm:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.3816,
+   "cm3": 1536.8,
+   "dims": [
+    32,
+    85,
+    565
+   ]
+  },
+  {
+   "comp": "85*32*565mm",
+   "occ": "LATERAL GRANDE:1+85*32*565mm:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.3816,
+   "cm3": 1536.8,
+   "dims": [
+    32,
+    85,
+    565
+   ]
+  }
+ ],
+ "units": "mm"
+}

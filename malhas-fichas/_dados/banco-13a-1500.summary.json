@@ -1,0 +1,253 @@
+{
+ "slug": "banco-13a-1500",
+ "doc": "BANCO 13.1A  COM COSTAS - 1500",
+ "version": 13,
+ "folder": "BANCO 13.1A COM COSTAS 1500MM",
+ "bbox_mm": [
+  1500,
+  524,
+  1150
+ ],
+ "root_mass_kg": 68.868,
+ "root_vol_cm3": 73442.7,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "120*50*1150 PRO10 - CNC",
+   "occ": "PES :1+120*50*1150 PRO10 - CNC:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 5.7312,
+   "cm3": 6375.09,
+   "dims": [
+    50,
+    119,
+    1150
+   ]
+  },
+  {
+   "comp": "120*50*364 PRO10",
+   "occ": "PES :1+120*50*364 PRO10:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.7714,
+   "cm3": 1970.39,
+   "dims": [
+    47,
+    117,
+    364
+   ]
+  },
+  {
+   "comp": "120*50*518 PRO10",
+   "occ": "PES :1+120*50*518 PRO10:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4606,
+   "cm3": 2737.09,
+   "dims": [
+    47,
+    117,
+    518
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :1+50*30*390:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "120*50*703 PRO10 - CNC",
+   "occ": "PES :1+120*50*703 PRO10 - CNC:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 3.3487,
+   "cm3": 3724.97,
+   "dims": [
+    50,
+    119,
+    703
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :1+50*30*390:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "100*50*1500 PRO10",
+   "occ": "100*50*1500 PRO10:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 7.1254,
+   "cm3": 7345.81,
+   "dims": [
+    50,
+    98,
+    1500
+   ]
+  },
+  {
+   "comp": "100*50*1500 PRO10",
+   "occ": "100*50*1500 PRO10:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 7.1254,
+   "cm3": 7345.81,
+   "dims": [
+    50,
+    98,
+    1500
+   ]
+  },
+  {
+   "comp": "120*50*1150 PRO10 - CNC",
+   "occ": "PES :7+120*50*1150 PRO10 - CNC:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 5.7312,
+   "cm3": 6375.09,
+   "dims": [
+    50,
+    119,
+    1150
+   ]
+  },
+  {
+   "comp": "120*50*364 PRO10",
+   "occ": "PES :7+120*50*364 PRO10:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.7714,
+   "cm3": 1970.39,
+   "dims": [
+    47,
+    117,
+    364
+   ]
+  },
+  {
+   "comp": "120*50*518 PRO10",
+   "occ": "PES :7+120*50*518 PRO10:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4606,
+   "cm3": 2737.09,
+   "dims": [
+    47,
+    117,
+    518
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :7+50*30*390:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "120*50*703 PRO10 - CNC",
+   "occ": "PES :7+120*50*703 PRO10 - CNC:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 3.3487,
+   "cm3": 3724.97,
+   "dims": [
+    50,
+    119,
+    703
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :7+50*30*390:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "100*50*1500 PRO10 v3",
+   "occ": "100*50*1500 PRO10 v3:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 7.1236,
+   "cm3": 7343.89,
+   "dims": [
+    50,
+    98,
+    1500
+   ]
+  },
+  {
+   "comp": "120*50*1500 PRO10",
+   "occ": "120*50*1500 PRO10:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 8.7241,
+   "cm3": 8993.89,
+   "dims": [
+    50,
+    120,
+    1500
+   ]
+  },
+  {
+   "comp": "120*50*1500 PRO10",
+   "occ": "120*50*1500 PRO10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 8.7241,
+   "cm3": 8993.89,
+   "dims": [
+    50,
+    120,
+    1500
+   ]
+  },
+  {
+   "comp": "100*50*368",
+   "occ": "100*50*368:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 1.5297,
+   "cm3": 1699.72,
+   "dims": [
+    49,
+    98,
+    368
+   ]
+  }
+ ],
+ "units": "mm"
+}

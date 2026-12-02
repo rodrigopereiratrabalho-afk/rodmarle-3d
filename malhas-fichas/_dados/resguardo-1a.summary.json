@@ -1,0 +1,475 @@
+{
+ "slug": "resguardo-1a",
+ "doc": "RESGUARDO 1A CHUMBADA",
+ "version": 11,
+ "folder": "CHUMBADA",
+ "bbox_mm": [
+  1350,
+  1664,
+  1750
+ ],
+ "root_mass_kg": 182.137,
+ "root_vol_cm3": 187769.6,
+ "hidden_bodies": 0,
+ "mesh_failed": [],
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "90*90*1400+350",
+   "occ": "90*90*1400+350:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 13.7498,
+   "cm3": 14175.0,
+   "dims": [
+    90,
+    90,
+    1750
+   ]
+  },
+  {
+   "comp": "90*90*1400+350",
+   "occ": "90*90*1400+350:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 13.7498,
+   "cm3": 14175.0,
+   "dims": [
+    90,
+    90,
+    1750
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:8",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:10",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "85*32*1600",
+   "occ": "fachada longa:1+85*32*1600:9",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 4.2187,
+   "cm3": 4349.2,
+   "dims": [
+    32,
+    85,
+    1600
+   ]
+  },
+  {
+   "comp": "90*90*1400+350",
+   "occ": "90*90*1400+350:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 13.7498,
+   "cm3": 14175.0,
+   "dims": [
+    90,
+    90,
+    1750
+   ]
+  },
+  {
+   "comp": "90*90*1400+350",
+   "occ": "90*90*1400+350:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 13.7498,
+   "cm3": 14175.0,
+   "dims": [
+    90,
+    90,
+    1750
+   ]
+  },
+  {
+   "comp": "90*90*1400+350",
+   "occ": "90*90*1400+350:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 13.7498,
+   "cm3": 14175.0,
+   "dims": [
+    90,
+    90,
+    1750
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:1",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:10",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:7",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:5",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:3",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:4",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:6",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:2",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:8",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:1+85*32*1350:9",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:1",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:10",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:7",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:5",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:3",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:4",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:6",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:2",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:8",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  },
+  {
+   "comp": "85*32*1350",
+   "occ": "Fachada curta:2+85*32*1350:9",
+   "body": "Corpo2",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.56,
+   "cm3": 3670.13,
+   "dims": [
+    32,
+    85,
+    1350
+   ]
+  }
+ ],
+ "units": "mm"
+}

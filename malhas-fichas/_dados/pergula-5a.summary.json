@@ -1,0 +1,669 @@
+{
+ "slug": "pergula-5a",
+ "doc": "PÉRGULA 5A - 9000X3000X2500",
+ "version": 1,
+ "folder": "PÉRGULA 5A",
+ "bbox_mm": [
+  9300,
+  3100,
+  3150
+ ],
+ "root_mass_kg": 956.536,
+ "root_vol_cm3": 1064000.0,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "100X100X2500 +400",
+   "occ": "SUPORTE U:1+100X100X2500 +400:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 26.071,
+   "cm3": 29000.0,
+   "dims": [
+    100,
+    100,
+    2900
+   ]
+  },
+  {
+   "comp": "100X100X2500 +400",
+   "occ": "SUPORTE U:1+100X100X2500 +400:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 26.071,
+   "cm3": 29000.0,
+   "dims": [
+    100,
+    100,
+    2900
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "SUPORTE U:1+100x100x3100:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100X100X2500 +400",
+   "occ": "SUPORTE U:2+100X100X2500 +400:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 26.071,
+   "cm3": 29000.0,
+   "dims": [
+    100,
+    100,
+    2900
+   ]
+  },
+  {
+   "comp": "100X100X2500 +400",
+   "occ": "SUPORTE U:2+100X100X2500 +400:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 26.071,
+   "cm3": 29000.0,
+   "dims": [
+    100,
+    100,
+    2900
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "SUPORTE U:2+100x100x3100:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100X100X2500 +400",
+   "occ": "SUPORTE U:3+100X100X2500 +400:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 26.071,
+   "cm3": 29000.0,
+   "dims": [
+    100,
+    100,
+    2900
+   ]
+  },
+  {
+   "comp": "100X100X2500 +400",
+   "occ": "SUPORTE U:3+100X100X2500 +400:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 26.071,
+   "cm3": 29000.0,
+   "dims": [
+    100,
+    100,
+    2900
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "SUPORTE U:3+100x100x3100:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100X100X2500 +400",
+   "occ": "SUPORTE U:4+100X100X2500 +400:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 26.071,
+   "cm3": 29000.0,
+   "dims": [
+    100,
+    100,
+    2900
+   ]
+  },
+  {
+   "comp": "100X100X2500 +400",
+   "occ": "SUPORTE U:4+100X100X2500 +400:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 26.071,
+   "cm3": 29000.0,
+   "dims": [
+    100,
+    100,
+    2900
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "SUPORTE U:4+100x100x3100:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:1+100x100x3100:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:1+100x100x3100:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:1+100x100x3100:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:2+100x100x3100:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:2+100x100x3100:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:2+100x100x3100:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:3+100x100x3100:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:3+100x100x3100:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:3+100x100x3100:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:4+100x100x3100:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:4+100x100x3100:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:4+100x100x3100:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:5+100x100x3100:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:5+100x100x3100:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:5+100x100x3100:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:6+100x100x3100:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:6+100x100x3100:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "100x100x3100",
+   "occ": "VÃO SUPORTE:6+100x100x3100:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 27.869,
+   "cm3": 31000.0,
+   "dims": [
+    100,
+    100,
+    3100
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:5",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:6",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:7",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:8",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:9",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:10",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:11",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:12",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:13",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:14",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:15",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:16",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:17",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:18",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:19",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  },
+  {
+   "comp": "50X50X3000",
+   "occ": "RIPADO:1+50X50X3000:20",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 6.7425,
+   "cm3": 7500.0,
+   "dims": [
+    50,
+    50,
+    3000
+   ]
+  }
+ ],
+ "units": "mm"
+}

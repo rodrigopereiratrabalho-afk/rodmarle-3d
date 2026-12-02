@@ -1,0 +1,461 @@
+{
+ "slug": "vedacao-14a",
+ "doc": "VEDAÇÃO 14A",
+ "version": 9,
+ "folder": "VEDAÇÃO 14 A",
+ "bbox_mm": [
+  3220,
+  101,
+  1000
+ ],
+ "root_mass_kg": 123.667,
+ "root_vol_cm3": 128274.7,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "POSTE FINAL 100X100 - 1000mm",
+   "occ": "POSTE FINAL 100X100 - 1000mm:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 9.158,
+   "cm3": 9640.01,
+   "dims": [
+    100,
+    100,
+    1000
+   ]
+  },
+  {
+   "comp": "80X40 990mm",
+   "occ": "80X40 990mm:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.104,
+   "cm3": 3200.0,
+   "dims": [
+    40,
+    80,
+    1000
+   ]
+  },
+  {
+   "comp": "80X40 990mm",
+   "occ": "80X40 990mm:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.104,
+   "cm3": 3200.0,
+   "dims": [
+    40,
+    80,
+    1000
+   ]
+  },
+  {
+   "comp": "POSTE CONTÍNUO 100X100 - 1000mm",
+   "occ": "POSTE CONTÍNUO 100X100 - 1000mm:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 8.9663,
+   "cm3": 9438.23,
+   "dims": [
+    100,
+    100,
+    1000
+   ]
+  },
+  {
+   "comp": "80X40 990mm",
+   "occ": "80X40 990mm:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.104,
+   "cm3": 3200.0,
+   "dims": [
+    40,
+    80,
+    1000
+   ]
+  },
+  {
+   "comp": "POSTE CONTÍNUO 100X100 - 1000mm",
+   "occ": "POSTE CONTÍNUO 100X100 - 1000mm:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 8.9663,
+   "cm3": 9438.23,
+   "dims": [
+    100,
+    100,
+    1000
+   ]
+  },
+  {
+   "comp": "80X40 990mm",
+   "occ": "80X40 990mm:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.104,
+   "cm3": 3200.0,
+   "dims": [
+    40,
+    80,
+    1000
+   ]
+  },
+  {
+   "comp": "80X40 990mm",
+   "occ": "80X40 990mm:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.104,
+   "cm3": 3200.0,
+   "dims": [
+    40,
+    80,
+    1000
+   ]
+  },
+  {
+   "comp": "80X40 990mm",
+   "occ": "80X40 990mm:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 3.104,
+   "cm3": 3200.0,
+   "dims": [
+    40,
+    80,
+    1000
+   ]
+  },
+  {
+   "comp": "POSTE 90º 100X100 - 1000mm",
+   "occ": "POSTE 90º 100X100 - 1000mm:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 8.9662,
+   "cm3": 9438.11,
+   "dims": [
+    100,
+    100,
+    1000
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:1+100X30 990mm:8",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:1+100X30 990mm:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:1+100X30 990mm:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:1+100X30 990mm:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:1+100X30 990mm:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:1+100X30 990mm:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:1+100X30 990mm:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:1+100X30 990mm:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:2+100X30 990mm:8",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:2+100X30 990mm:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:2+100X30 990mm:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:2+100X30 990mm:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:2+100X30 990mm:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:2+100X30 990mm:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:2+100X30 990mm:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:2+100X30 990mm:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:3+100X30 990mm:8",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:3+100X30 990mm:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:3+100X30 990mm:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:3+100X30 990mm:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:3+100X30 990mm:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:3+100X30 990mm:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:3+100X30 990mm:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  },
+  {
+   "comp": "100X30 990mm",
+   "occ": "FACHADA VEDAÇÃO:3+100X30 990mm:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.8744,
+   "cm3": 2963.34,
+   "dims": [
+    30,
+    100,
+    990
+   ]
+  }
+ ],
+ "units": "mm"
+}

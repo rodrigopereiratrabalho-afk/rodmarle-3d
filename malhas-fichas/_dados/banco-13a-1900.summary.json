@@ -1,0 +1,318 @@
+{
+ "slug": "banco-13a-1900",
+ "doc": "BANCO 13.1A  COM COSTAS - 1900",
+ "version": 8,
+ "folder": "BANCO 13A",
+ "bbox_mm": [
+  1914,
+  524,
+  1150
+ ],
+ "root_mass_kg": 91.926,
+ "root_vol_cm3": 98247.0,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "120*50*850+300 CHUMBADA MAQ QD",
+   "occ": "PES :1+120*50*850+300 CHUMBADA MAQ QD:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 5.7392,
+   "cm3": 6384.04,
+   "dims": [
+    50,
+    118,
+    1150
+   ]
+  },
+  {
+   "comp": "120*50*364",
+   "occ": "PES :1+120*50*364:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.7714,
+   "cm3": 1970.39,
+   "dims": [
+    47,
+    117,
+    364
+   ]
+  },
+  {
+   "comp": "120*50*518",
+   "occ": "PES :1+120*50*518:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4407,
+   "cm3": 2714.85,
+   "dims": [
+    47,
+    117,
+    518
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :1+50*30*390:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "120*50*403+300 CHUMBADA MAQ QD",
+   "occ": "PES :1+120*50*403+300 CHUMBADA MAQ QD:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 3.342,
+   "cm3": 3717.43,
+   "dims": [
+    50,
+    118,
+    700
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :1+50*30*390:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "120*50*850+300 CHUMBADA MAQ QD",
+   "occ": "PES :5+120*50*850+300 CHUMBADA MAQ QD:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 5.7392,
+   "cm3": 6384.04,
+   "dims": [
+    50,
+    118,
+    1150
+   ]
+  },
+  {
+   "comp": "120*50*364",
+   "occ": "PES :5+120*50*364:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.7714,
+   "cm3": 1970.39,
+   "dims": [
+    47,
+    117,
+    364
+   ]
+  },
+  {
+   "comp": "120*50*518",
+   "occ": "PES :5+120*50*518:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4407,
+   "cm3": 2714.85,
+   "dims": [
+    47,
+    117,
+    518
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :5+50*30*390:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "120*50*403+300 CHUMBADA MAQ QD",
+   "occ": "PES :5+120*50*403+300 CHUMBADA MAQ QD:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 3.342,
+   "cm3": 3717.43,
+   "dims": [
+    50,
+    119,
+    700
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :5+50*30*390:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "120*50*850+300 CHUMBADA MAQ QD",
+   "occ": "PES :6+120*50*850+300 CHUMBADA MAQ QD:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 5.7392,
+   "cm3": 6384.04,
+   "dims": [
+    50,
+    118,
+    1150
+   ]
+  },
+  {
+   "comp": "120*50*364",
+   "occ": "PES :6+120*50*364:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.7714,
+   "cm3": 1970.39,
+   "dims": [
+    47,
+    117,
+    364
+   ]
+  },
+  {
+   "comp": "120*50*518",
+   "occ": "PES :6+120*50*518:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4407,
+   "cm3": 2714.85,
+   "dims": [
+    47,
+    117,
+    518
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :6+50*30*390:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "120*50*403+300 CHUMBADA MAQ QD",
+   "occ": "PES :6+120*50*403+300 CHUMBADA MAQ QD:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 3.342,
+   "cm3": 3717.43,
+   "dims": [
+    50,
+    119,
+    700
+   ]
+  },
+  {
+   "comp": "50*30*390",
+   "occ": "PES :6+50*30*390:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 0.473,
+   "cm3": 526.14,
+   "dims": [
+    29,
+    48,
+    390
+   ]
+  },
+  {
+   "comp": "100*50*1900",
+   "occ": "100*50*1900:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 9.0307,
+   "cm3": 9310.0,
+   "dims": [
+    50,
+    98,
+    1900
+   ]
+  },
+  {
+   "comp": "100*50*1900",
+   "occ": "100*50*1900:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 9.0307,
+   "cm3": 9310.0,
+   "dims": [
+    50,
+    98,
+    1900
+   ]
+  },
+  {
+   "comp": "100*50*1900",
+   "occ": "100*50*1900:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 9.0307,
+   "cm3": 9310.0,
+   "dims": [
+    50,
+    98,
+    1900
+   ]
+  },
+  {
+   "comp": "120x50x1900",
+   "occ": "120x50x1900:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 11.058,
+   "cm3": 11400.0,
+   "dims": [
+    50,
+    120,
+    1900
+   ]
+  },
+  {
+   "comp": "120x50x1900",
+   "occ": "120x50x1900:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 11.058,
+   "cm3": 11400.0,
+   "dims": [
+    50,
+    120,
+    1900
+   ]
+  }
+ ],
+ "units": "mm"
+}

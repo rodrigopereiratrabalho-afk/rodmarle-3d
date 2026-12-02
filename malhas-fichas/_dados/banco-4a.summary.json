@@ -1,0 +1,253 @@
+{
+ "slug": "banco-4a",
+ "doc": "BANCO 4",
+ "version": 1,
+ "folder": "BANCO 4A",
+ "bbox_mm": [
+  2000,
+  340,
+  440
+ ],
+ "root_mass_kg": 49.136,
+ "root_vol_cm3": 54656.0,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "70*40*2000",
+   "occ": "TAMPA:1+70*40*2000:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 5.0344,
+   "cm3": 5600.0,
+   "dims": [
+    40,
+    70,
+    2000
+   ]
+  },
+  {
+   "comp": "70*40*2000",
+   "occ": "TAMPA:1+70*40*2000:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 5.0344,
+   "cm3": 5600.0,
+   "dims": [
+    40,
+    70,
+    2000
+   ]
+  },
+  {
+   "comp": "70*40*2000",
+   "occ": "TAMPA:1+70*40*2000:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 5.0344,
+   "cm3": 5600.0,
+   "dims": [
+    40,
+    70,
+    2000
+   ]
+  },
+  {
+   "comp": "70*40*2000",
+   "occ": "TAMPA:1+70*40*2000:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 5.0344,
+   "cm3": 5600.0,
+   "dims": [
+    40,
+    70,
+    2000
+   ]
+  },
+  {
+   "comp": "90*90*220",
+   "occ": "PES:1+90*90*220:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.602,
+   "cm3": 1782.0,
+   "dims": [
+    90,
+    90,
+    220
+   ]
+  },
+  {
+   "comp": "90*90*220",
+   "occ": "PES:1+90*90*220:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.602,
+   "cm3": 1782.0,
+   "dims": [
+    90,
+    90,
+    220
+   ]
+  },
+  {
+   "comp": "90*90*340",
+   "occ": "PES:1+90*90*340:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4758,
+   "cm3": 2754.0,
+   "dims": [
+    90,
+    90,
+    340
+   ]
+  },
+  {
+   "comp": "90*90*340",
+   "occ": "PES:1+90*90*340:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4758,
+   "cm3": 2754.0,
+   "dims": [
+    90,
+    90,
+    340
+   ]
+  },
+  {
+   "comp": "90*90*220",
+   "occ": "PES:2+90*90*220:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.602,
+   "cm3": 1782.0,
+   "dims": [
+    90,
+    90,
+    220
+   ]
+  },
+  {
+   "comp": "90*90*220",
+   "occ": "PES:2+90*90*220:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.602,
+   "cm3": 1782.0,
+   "dims": [
+    90,
+    90,
+    220
+   ]
+  },
+  {
+   "comp": "90*90*340",
+   "occ": "PES:2+90*90*340:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4758,
+   "cm3": 2754.0,
+   "dims": [
+    90,
+    90,
+    340
+   ]
+  },
+  {
+   "comp": "90*90*340",
+   "occ": "PES:2+90*90*340:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4758,
+   "cm3": 2754.0,
+   "dims": [
+    90,
+    90,
+    340
+   ]
+  },
+  {
+   "comp": "90*90*220",
+   "occ": "PES:3+90*90*220:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.602,
+   "cm3": 1782.0,
+   "dims": [
+    90,
+    90,
+    220
+   ]
+  },
+  {
+   "comp": "90*90*220",
+   "occ": "PES:3+90*90*220:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 1.602,
+   "cm3": 1782.0,
+   "dims": [
+    90,
+    90,
+    220
+   ]
+  },
+  {
+   "comp": "90*90*340",
+   "occ": "PES:3+90*90*340:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4758,
+   "cm3": 2754.0,
+   "dims": [
+    90,
+    90,
+    340
+   ]
+  },
+  {
+   "comp": "90*90*340",
+   "occ": "PES:3+90*90*340:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.4758,
+   "cm3": 2754.0,
+   "dims": [
+    90,
+    90,
+    340
+   ]
+  },
+  {
+   "comp": "70*40*900",
+   "occ": "70*40*900:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.2655,
+   "cm3": 2520.0,
+   "dims": [
+    40,
+    70,
+    900
+   ]
+  },
+  {
+   "comp": "70*40*900",
+   "occ": "70*40*900:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.2655,
+   "cm3": 2520.0,
+   "dims": [
+    40,
+    70,
+    900
+   ]
+  }
+ ],
+ "units": "mm"
+}

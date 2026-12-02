@@ -1,0 +1,33 @@
+{
+ "slug": "compostor-1a-peca-poste-lateral",
+ "doc": "Poste Lateral 100x100x1000mm",
+ "version": 3,
+ "folder": "COMPOSTOR 1A 3X1000L PLÁSTICO",
+ "bbox_mm": [
+  100,
+  100,
+  1000
+ ],
+ "root_mass_kg": 67.51,
+ "root_vol_cm3": 8600.0,
+ "hidden_bodies": 0,
+ "mesh_failed": [],
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "Poste Lateral 100x100x1000mm",
+   "occ": "Poste Lateral 100x100x1000mm",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 67.51,
+   "cm3": 8600.0,
+   "dims": [
+    100,
+    100,
+    1000
+   ]
+  }
+ ],
+ "units": "mm"
+}

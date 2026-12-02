@@ -1,0 +1,604 @@
+{
+ "slug": "floreira-5a",
+ "doc": "FLOREIRA 50X50X50",
+ "version": 3,
+ "folder": "FLOREIRA 5A",
+ "bbox_mm": [
+  528,
+  491,
+  506
+ ],
+ "root_mass_kg": 175.442,
+ "root_vol_cm3": 28292.0,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:2",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:3",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:4",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:5",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:6",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:7",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:8",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:9",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:10",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:11",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:12",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:13",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:14",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:15",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:16",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:17",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:18",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:19",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:20",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:21",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:22",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:23",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:24",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:25",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:26",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:27",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "70X20X490:28",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "BASE:1+70X20X490:34",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "BASE:1+70X20X490:32",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "BASE:1+70X20X490:30",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "BASE:1+70X20X490:31",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "BASE:1+70X20X490:33",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X490",
+   "occ": "BASE:1+70X20X490:29",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 4.9697,
+   "cm3": 633.08,
+   "dims": [
+    19,
+    68,
+    490
+   ]
+  },
+  {
+   "comp": "50X30X490",
+   "occ": "BASE:1+50X30X490:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.713,
+   "cm3": 735.0,
+   "dims": [
+    30,
+    50,
+    490
+   ]
+  },
+  {
+   "comp": "50X30X490",
+   "occ": "BASE:1+50X30X490:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.713,
+   "cm3": 735.0,
+   "dims": [
+    30,
+    50,
+    490
+   ]
+  },
+  {
+   "comp": "50X30X490",
+   "occ": "BASE:1+50X30X490:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.713,
+   "cm3": 735.0,
+   "dims": [
+    30,
+    50,
+    490
+   ]
+  },
+  {
+   "comp": "70X20X435",
+   "occ": "70X20X435:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 0.5418,
+   "cm3": 570.29,
+   "dims": [
+    19,
+    69,
+    435
+   ]
+  },
+  {
+   "comp": "70X20X435",
+   "occ": "70X20X435:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 0.5418,
+   "cm3": 570.29,
+   "dims": [
+    19,
+    69,
+    435
+   ]
+  },
+  {
+   "comp": "70X20X435",
+   "occ": "70X20X435:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 0.5418,
+   "cm3": 570.29,
+   "dims": [
+    19,
+    69,
+    435
+   ]
+  },
+  {
+   "comp": "70X20X435",
+   "occ": "70X20X435:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 0.5418,
+   "cm3": 570.29,
+   "dims": [
+    19,
+    69,
+    435
+   ]
+  },
+  {
+   "comp": "70X20X435",
+   "occ": "70X20X435:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 0.5418,
+   "cm3": 570.29,
+   "dims": [
+    19,
+    69,
+    435
+   ]
+  },
+  {
+   "comp": "70X20X435",
+   "occ": "70X20X435:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 0.5418,
+   "cm3": 570.29,
+   "dims": [
+    19,
+    69,
+    435
+   ]
+  },
+  {
+   "comp": "70X20X435",
+   "occ": "70X20X435:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 0.5418,
+   "cm3": 570.29,
+   "dims": [
+    19,
+    69,
+    435
+   ]
+  },
+  {
+   "comp": "70X20X435",
+   "occ": "70X20X435:8",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 0.5418,
+   "cm3": 570.29,
+   "dims": [
+    19,
+    69,
+    435
+   ]
+  }
+ ],
+ "units": "mm"
+}

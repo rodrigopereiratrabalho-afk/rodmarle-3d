@@ -1,0 +1,188 @@
+{
+ "slug": "pergula-2a",
+ "doc": "PÉRGULA 2A",
+ "version": 6,
+ "folder": "PÉRGULA 2A",
+ "bbox_mm": [
+  3640,
+  3202,
+  3020
+ ],
+ "root_mass_kg": 515.016,
+ "root_vol_cm3": 533646.1,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "160*80*3200",
+   "occ": "SUPORTE :1+160*80*3200:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 37.7181,
+   "cm3": 38884.67,
+   "dims": [
+    78,
+    156,
+    3200
+   ]
+  },
+  {
+   "comp": "15X15X2400+500 PRO10",
+   "occ": "SUPORTE :1+15X15X2400+500 PRO10:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 59.9139,
+   "cm3": 61766.86,
+   "dims": [
+    146,
+    146,
+    2900
+   ]
+  },
+  {
+   "comp": "160*80*3200",
+   "occ": "SUPORTE :1+160*80*3200:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 37.7181,
+   "cm3": 38884.67,
+   "dims": [
+    78,
+    156,
+    3200
+   ]
+  },
+  {
+   "comp": "15X15X2400+500 PRO10",
+   "occ": "SUPORTE :1+15X15X2400+500 PRO10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 59.9139,
+   "cm3": 61766.86,
+   "dims": [
+    146,
+    146,
+    2900
+   ]
+  },
+  {
+   "comp": "160*80*3200",
+   "occ": "SUPORTE :2+160*80*3200:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 37.7181,
+   "cm3": 38884.67,
+   "dims": [
+    78,
+    156,
+    3200
+   ]
+  },
+  {
+   "comp": "15X15X2400+500 PRO10",
+   "occ": "SUPORTE :2+15X15X2400+500 PRO10:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 59.9139,
+   "cm3": 61766.86,
+   "dims": [
+    146,
+    146,
+    2900
+   ]
+  },
+  {
+   "comp": "160*80*3200",
+   "occ": "SUPORTE :2+160*80*3200:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 37.7181,
+   "cm3": 38884.67,
+   "dims": [
+    78,
+    156,
+    3200
+   ]
+  },
+  {
+   "comp": "15X15X2400+500 PRO10",
+   "occ": "SUPORTE :2+15X15X2400+500 PRO10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 59.9139,
+   "cm3": 61766.86,
+   "dims": [
+    146,
+    146,
+    2900
+   ]
+  },
+  {
+   "comp": "120X60X3640",
+   "occ": "120X60X3640:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.8976,
+   "cm3": 26208.0,
+   "dims": [
+    60,
+    120,
+    3640
+   ]
+  },
+  {
+   "comp": "120X60X3640",
+   "occ": "120X60X3640:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.8976,
+   "cm3": 26208.0,
+   "dims": [
+    60,
+    120,
+    3640
+   ]
+  },
+  {
+   "comp": "120X60X3640",
+   "occ": "120X60X3640:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.8976,
+   "cm3": 26208.0,
+   "dims": [
+    60,
+    120,
+    3640
+   ]
+  },
+  {
+   "comp": "120X60X3640",
+   "occ": "120X60X3640:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.8976,
+   "cm3": 26208.0,
+   "dims": [
+    60,
+    120,
+    3640
+   ]
+  },
+  {
+   "comp": "120X60X3640",
+   "occ": "120X60X3640:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.8976,
+   "cm3": 26208.0,
+   "dims": [
+    60,
+    120,
+    3640
+   ]
+  }
+ ],
+ "units": "mm"
+}

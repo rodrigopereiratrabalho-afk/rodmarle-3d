@@ -1,0 +1,1384 @@
+{
+ "slug": "conjunto-2a",
+ "doc": "CONJUNTO 2",
+ "version": 2,
+ "folder": "CONJUNTO 2A",
+ "bbox_mm": [
+  1700,
+  1700,
+  700
+ ],
+ "root_mass_kg": 240.447,
+ "root_vol_cm3": 173608.7,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:1+100X50X400:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:1+100X50X400:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:1+100X50X400:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:1+100X50X400:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:1+100X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:1+100X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:1+100X50X300:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:1+100X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:1+100X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:1+100X50X300:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:1+100X50X300:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "70X40X340",
+   "occ": "BANCO:1+70X40X340:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.8987,
+   "cm3": 952.0,
+   "dims": [
+    40,
+    70,
+    340
+   ]
+  },
+  {
+   "comp": "70X40X340",
+   "occ": "BANCO:1+70X40X340:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.8987,
+   "cm3": 952.0,
+   "dims": [
+    40,
+    70,
+    340
+   ]
+  },
+  {
+   "comp": "50X50X300",
+   "occ": "BANCO:1+50X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.6481,
+   "cm3": 686.59,
+   "dims": [
+    50,
+    50,
+    280
+   ]
+  },
+  {
+   "comp": "50X50X300",
+   "occ": "BANCO:1+50X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.6481,
+   "cm3": 686.59,
+   "dims": [
+    50,
+    50,
+    280
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "BANCO:1+100*100*100:1",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "BANCO:1+100*100*100:2",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "comp": "100X50X800",
+   "occ": "MESA:1+100X50X800:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.776,
+   "cm3": 4000.0,
+   "dims": [
+    50,
+    100,
+    800
+   ]
+  },
+  {
+   "comp": "100X50X800",
+   "occ": "MESA:1+100X50X800:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.776,
+   "cm3": 4000.0,
+   "dims": [
+    50,
+    100,
+    800
+   ]
+  },
+  {
+   "comp": "100X50X800",
+   "occ": "MESA:1+100X50X800:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.776,
+   "cm3": 4000.0,
+   "dims": [
+    50,
+    100,
+    800
+   ]
+  },
+  {
+   "comp": "100X50X800",
+   "occ": "MESA:1+100X50X800:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.776,
+   "cm3": 4000.0,
+   "dims": [
+    50,
+    100,
+    800
+   ]
+  },
+  {
+   "comp": "100X50X800",
+   "occ": "MESA:1+100X50X800:5",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.776,
+   "cm3": 4000.0,
+   "dims": [
+    50,
+    100,
+    800
+   ]
+  },
+  {
+   "comp": "100X50X800",
+   "occ": "MESA:1+100X50X800:6",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.776,
+   "cm3": 4000.0,
+   "dims": [
+    50,
+    100,
+    800
+   ]
+  },
+  {
+   "comp": "100X50X800",
+   "occ": "MESA:1+100X50X800:7",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.776,
+   "cm3": 4000.0,
+   "dims": [
+    50,
+    100,
+    800
+   ]
+  },
+  {
+   "comp": "100X50X800",
+   "occ": "MESA:1+100X50X800:8",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.776,
+   "cm3": 4000.0,
+   "dims": [
+    50,
+    100,
+    800
+   ]
+  },
+  {
+   "comp": "100X50X600",
+   "occ": "MESA:1+100X50X600:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 2.832,
+   "cm3": 3000.0,
+   "dims": [
+    50,
+    100,
+    600
+   ]
+  },
+  {
+   "comp": "100X50X600",
+   "occ": "MESA:1+100X50X600:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 2.832,
+   "cm3": 3000.0,
+   "dims": [
+    50,
+    100,
+    600
+   ]
+  },
+  {
+   "comp": "100X50X600",
+   "occ": "MESA:1+100X50X600:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 2.832,
+   "cm3": 3000.0,
+   "dims": [
+    50,
+    100,
+    600
+   ]
+  },
+  {
+   "comp": "100X50X600",
+   "occ": "MESA:1+100X50X600:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 2.832,
+   "cm3": 3000.0,
+   "dims": [
+    50,
+    100,
+    600
+   ]
+  },
+  {
+   "comp": "100X50X700",
+   "occ": "MESA:1+100X50X700:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.304,
+   "cm3": 3500.0,
+   "dims": [
+    50,
+    100,
+    700
+   ]
+  },
+  {
+   "comp": "100X50X700",
+   "occ": "MESA:1+100X50X700:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 3.304,
+   "cm3": 3500.0,
+   "dims": [
+    50,
+    100,
+    700
+   ]
+  },
+  {
+   "comp": "100x50x400",
+   "occ": "MESA:1+100x50x400:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100x50x400",
+   "occ": "MESA:1+100x50x400:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100x50x200",
+   "occ": "MESA:1+100x50x200:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.944,
+   "cm3": 1000.0,
+   "dims": [
+    50,
+    100,
+    200
+   ]
+  },
+  {
+   "comp": "100x50x200",
+   "occ": "MESA:1+100x50x200:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.944,
+   "cm3": 1000.0,
+   "dims": [
+    50,
+    100,
+    200
+   ]
+  },
+  {
+   "comp": "50x50x50",
+   "occ": "MESA:1+50x50x50:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.118,
+   "cm3": 125.0,
+   "dims": [
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "comp": "50x50x50",
+   "occ": "MESA:1+50x50x50:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.118,
+   "cm3": 125.0,
+   "dims": [
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "comp": "50x50x50",
+   "occ": "MESA:1+50x50x50:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.118,
+   "cm3": 125.0,
+   "dims": [
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "comp": "50x50x50",
+   "occ": "MESA:1+50x50x50:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.118,
+   "cm3": 125.0,
+   "dims": [
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "comp": "100x50x500",
+   "occ": "MESA:1+100x50x500:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 2.36,
+   "cm3": 2500.0,
+   "dims": [
+    50,
+    100,
+    500
+   ]
+  },
+  {
+   "comp": "100x50x500",
+   "occ": "MESA:1+100x50x500:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 2.36,
+   "cm3": 2500.0,
+   "dims": [
+    50,
+    100,
+    500
+   ]
+  },
+  {
+   "comp": "100x50x500",
+   "occ": "MESA:1+100x50x500:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 2.36,
+   "cm3": 2500.0,
+   "dims": [
+    50,
+    100,
+    500
+   ]
+  },
+  {
+   "comp": "100x50x500",
+   "occ": "MESA:1+100x50x500:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 2.36,
+   "cm3": 2500.0,
+   "dims": [
+    50,
+    100,
+    500
+   ]
+  },
+  {
+   "comp": "100x50x500",
+   "occ": "MESA:1+100x50x500:5",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 2.36,
+   "cm3": 2500.0,
+   "dims": [
+    50,
+    100,
+    500
+   ]
+  },
+  {
+   "comp": "100x50x200",
+   "occ": "MESA:1+100x50x200:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.944,
+   "cm3": 1000.0,
+   "dims": [
+    50,
+    100,
+    200
+   ]
+  },
+  {
+   "comp": "100x50x200",
+   "occ": "MESA:1+100x50x200:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.944,
+   "cm3": 1000.0,
+   "dims": [
+    50,
+    100,
+    200
+   ]
+  },
+  {
+   "comp": "100x50x400",
+   "occ": "MESA:1+100x50x400:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100x50x400",
+   "occ": "MESA:1+100x50x400:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "50x50x50 v1(Simetria)",
+   "occ": "MESA:1+50x50x50 v1(Simetria):1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.118,
+   "cm3": 125.0,
+   "dims": [
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "comp": "50x50x50 v1(Simetria)",
+   "occ": "MESA:1+50x50x50 v1(Simetria):2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.118,
+   "cm3": 125.0,
+   "dims": [
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "comp": "50x50x50 v1(Simetria)",
+   "occ": "MESA:1+50x50x50 v1(Simetria):3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.118,
+   "cm3": 125.0,
+   "dims": [
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "comp": "50x50x50 v1(Simetria)",
+   "occ": "MESA:1+50x50x50 v1(Simetria):4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.118,
+   "cm3": 125.0,
+   "dims": [
+    50,
+    50,
+    50
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "MESA:1+100*100*100:1",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "MESA:1+100*100*100:2",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:2+100X50X400:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:2+100X50X400:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:2+100X50X400:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:2+100X50X400:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:2+100X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:2+100X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:2+100X50X300:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:2+100X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:2+100X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:2+100X50X300:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:2+100X50X300:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "70X40X340",
+   "occ": "BANCO:2+70X40X340:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.8987,
+   "cm3": 952.0,
+   "dims": [
+    40,
+    70,
+    340
+   ]
+  },
+  {
+   "comp": "70X40X340",
+   "occ": "BANCO:2+70X40X340:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.8987,
+   "cm3": 952.0,
+   "dims": [
+    40,
+    70,
+    340
+   ]
+  },
+  {
+   "comp": "50X50X300",
+   "occ": "BANCO:2+50X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.6481,
+   "cm3": 686.59,
+   "dims": [
+    50,
+    50,
+    280
+   ]
+  },
+  {
+   "comp": "50X50X300",
+   "occ": "BANCO:2+50X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.6481,
+   "cm3": 686.59,
+   "dims": [
+    50,
+    50,
+    280
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "BANCO:2+100*100*100:1",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "BANCO:2+100*100*100:2",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:3+100X50X400:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:3+100X50X400:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:3+100X50X400:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:3+100X50X400:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:3+100X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:3+100X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:3+100X50X300:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:3+100X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:3+100X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:3+100X50X300:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:3+100X50X300:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "70X40X340",
+   "occ": "BANCO:3+70X40X340:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.8987,
+   "cm3": 952.0,
+   "dims": [
+    40,
+    70,
+    340
+   ]
+  },
+  {
+   "comp": "70X40X340",
+   "occ": "BANCO:3+70X40X340:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.8987,
+   "cm3": 952.0,
+   "dims": [
+    40,
+    70,
+    340
+   ]
+  },
+  {
+   "comp": "50X50X300",
+   "occ": "BANCO:3+50X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.6481,
+   "cm3": 686.59,
+   "dims": [
+    50,
+    50,
+    280
+   ]
+  },
+  {
+   "comp": "50X50X300",
+   "occ": "BANCO:3+50X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.6481,
+   "cm3": 686.59,
+   "dims": [
+    50,
+    50,
+    280
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "BANCO:3+100*100*100:1",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "BANCO:3+100*100*100:2",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:4+100X50X400:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:4+100X50X400:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:4+100X50X400:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X400",
+   "occ": "BANCO:4+100X50X400:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.888,
+   "cm3": 2000.0,
+   "dims": [
+    50,
+    100,
+    400
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:4+100X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:4+100X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:4+100X50X300:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:4+100X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:4+100X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:4+100X50X300:3",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "100X50X300",
+   "occ": "BANCO:4+100X50X300:4",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 1.416,
+   "cm3": 1500.0,
+   "dims": [
+    50,
+    100,
+    300
+   ]
+  },
+  {
+   "comp": "70X40X340",
+   "occ": "BANCO:4+70X40X340:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.8987,
+   "cm3": 952.0,
+   "dims": [
+    40,
+    70,
+    340
+   ]
+  },
+  {
+   "comp": "70X40X340",
+   "occ": "BANCO:4+70X40X340:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.8987,
+   "cm3": 952.0,
+   "dims": [
+    40,
+    70,
+    340
+   ]
+  },
+  {
+   "comp": "50X50X300",
+   "occ": "BANCO:4+50X50X300:1",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.6481,
+   "cm3": 686.59,
+   "dims": [
+    50,
+    50,
+    280
+   ]
+  },
+  {
+   "comp": "50X50X300",
+   "occ": "BANCO:4+50X50X300:2",
+   "body": "Corpo1",
+   "mat": "perfis reciclados",
+   "kg": 0.6481,
+   "cm3": 686.59,
+   "dims": [
+    50,
+    50,
+    280
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "BANCO:4+100*100*100:1",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "comp": "100*100*100",
+   "occ": "BANCO:4+100*100*100:2",
+   "body": "Corpo1",
+   "mat": "60Sn40Pb",
+   "kg": 8.6,
+   "cm3": 1000.0,
+   "dims": [
+    100,
+    100,
+    100
+   ]
+  }
+ ],
+ "units": "mm"
+}

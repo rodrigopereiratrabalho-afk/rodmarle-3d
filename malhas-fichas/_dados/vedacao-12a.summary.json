@@ -1,0 +1,2093 @@
+{
+ "slug": "vedacao-12a",
+ "doc": "VEDAÇÃO 12A",
+ "version": 5,
+ "folder": "VEDAÇÃO 12A",
+ "bbox_mm": [
+  10042,
+  200,
+  1600
+ ],
+ "root_mass_kg": 2508.715,
+ "root_vol_cm3": 1409190.8,
+ "hidden_bodies": 0,
+ "mesh_failed": [],
+ "boxed": [
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:1+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:1+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:2+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:2+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:3+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:3+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:4+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:4+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:5+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:5+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:6+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:6+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:7+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:7+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:8+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:8+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:9+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:9+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:10+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:10+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:11+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:11+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:12+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:12+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:13+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:13+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:14+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:14+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:15+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:15+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:16+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:16+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:17+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:17+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:18+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:18+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:19+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:19+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:20+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:20+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:21+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:21+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:22+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:22+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:23+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:23+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:24+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:24+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:25+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:25+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:26+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:26+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:27+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:27+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:28+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:28+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:29+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:29+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:30+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:30+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:31+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:31+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:32+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:32+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:33+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:33+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:34+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:34+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:35+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:35+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:36+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:36+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:37+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:37+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:38+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:38+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:39+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:39+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:40+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:40+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:41+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:41+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:42+VARÃO M14:1+Componente2:1",
+   "Corpo1",
+   26017
+  ],
+  [
+   "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:42+VARÃO M14:2+Componente2:1",
+   "Corpo1",
+   26017
+  ]
+ ],
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "VEDAÇÃO 12A",
+   "occ": "VEDAÇÃO 12A",
+   "body": "Corpo3",
+   "mat": "BETÃO C37 / C45",
+   "kg": 1916.3076,
+   "cm3": 798461.5,
+   "dims": [
+    200,
+    400,
+    10042
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:1+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:1+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:2+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:2+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:3+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:3+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:4+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:4+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:5+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:5+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:6+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:6+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:7+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:7+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:8+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:8+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:8",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:9+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:9+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:9",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:10+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:10+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:10",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:11+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:11+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:11",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:12+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:12+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:12",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:13+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:13+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:13",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:14+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:14+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:14",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:15+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:15+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:15",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:16+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:16+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:16",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:17+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:17+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:17",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:18+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:18+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:18",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:19+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:19+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:19",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:20+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:20+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:20",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:21+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:21+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:21",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:22+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:22+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:22",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:23+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:23+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:23",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:24+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:24+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:24",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:25+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:25+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:25",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:26+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:26+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:26",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:27+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:27+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:27",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:28+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:28+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:28",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:29+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:29+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:29",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:30+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:30+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:30",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:31+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:31+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:31",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:32+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:32+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:32",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:33+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:33+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:33",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:34+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:34+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:34",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:35+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:35+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:35",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:36+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:36+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:36",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:37+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:37+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:37",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:38+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:38+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:38",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:39+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:39+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:39",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:40+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:40+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:40",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:41+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:41+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:41",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:42+VARÃO M14:1+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "Componente2",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:42+VARÃO M14:2+Componente2:1",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 0.0,
+   "cm3": 0.0,
+   "dims": [
+    14,
+    14,
+    800
+   ]
+  },
+  {
+   "comp": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14",
+   "occ": "POSTE VEDAÇÃO 12A 160X80X1200 2 M14:42",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 14.1049,
+   "cm3": 14541.17,
+   "dims": [
+    79,
+    156,
+    1200
+   ]
+  }
+ ],
+ "units": "mm"
+}

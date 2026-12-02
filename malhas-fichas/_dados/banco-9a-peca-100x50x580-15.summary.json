@@ -1,0 +1,33 @@
+{
+ "slug": "banco-9a-peca-100x50x580-15",
+ "doc": "100*50*580 15º",
+ "version": 1,
+ "folder": "1500",
+ "bbox_mm": [
+  500,
+  50,
+  100
+ ],
+ "root_mass_kg": 2.295,
+ "root_vol_cm3": 2366.0,
+ "hidden_bodies": 0,
+ "mesh_failed": [],
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "100*50*580 15º",
+   "occ": "100*50*580 15º",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 2.295,
+   "cm3": 2366.03,
+   "dims": [
+    50,
+    100,
+    500
+   ]
+  }
+ ],
+ "units": "mm"
+}

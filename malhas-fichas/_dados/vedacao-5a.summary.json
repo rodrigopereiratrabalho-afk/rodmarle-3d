@@ -1,0 +1,175 @@
+{
+ "slug": "vedacao-5a",
+ "doc": "vedação 5A - Módulo 1mx1m",
+ "version": 5,
+ "folder": "Módulo 1M - H= 1000mm",
+ "bbox_mm": [
+  996,
+  72,
+  970
+ ],
+ "root_mass_kg": 19.663,
+ "root_vol_cm3": 21352.3,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "70*40*990",
+   "occ": "ripado:1+travessa:1+70*40*990:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO",
+   "kg": 2.4782,
+   "cm3": 2772.0,
+   "dims": [
+    40,
+    70,
+    990
+   ]
+  },
+  {
+   "comp": "BARRA 40X3 150MM",
+   "occ": "ripado:1+travessa:1+BARRA 40X3 150MM:1",
+   "body": "Corpo1",
+   "mat": "Aço inoxidável AISI 304",
+   "kg": 0.1393,
+   "cm3": 17.41,
+   "dims": [
+    3,
+    40,
+    150
+   ]
+  },
+  {
+   "comp": "BARRA 40X3 150MM",
+   "occ": "ripado:1+travessa:1+BARRA 40X3 150MM:2",
+   "body": "Corpo1",
+   "mat": "Aço inoxidável AISI 304",
+   "kg": 0.1393,
+   "cm3": 17.41,
+   "dims": [
+    3,
+    40,
+    150
+   ]
+  },
+  {
+   "comp": "85*32*970",
+   "occ": "ripado:1+85*32*970:1",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.3582,
+   "cm3": 2623.11,
+   "dims": [
+    32,
+    85,
+    970
+   ]
+  },
+  {
+   "comp": "85*32*970",
+   "occ": "ripado:1+85*32*970:2",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.3582,
+   "cm3": 2623.11,
+   "dims": [
+    32,
+    85,
+    970
+   ]
+  },
+  {
+   "comp": "85*32*970",
+   "occ": "ripado:1+85*32*970:3",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.3582,
+   "cm3": 2623.11,
+   "dims": [
+    32,
+    85,
+    970
+   ]
+  },
+  {
+   "comp": "85*32*970",
+   "occ": "ripado:1+85*32*970:4",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.3582,
+   "cm3": 2623.11,
+   "dims": [
+    32,
+    85,
+    970
+   ]
+  },
+  {
+   "comp": "85*32*970",
+   "occ": "ripado:1+85*32*970:5",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.3582,
+   "cm3": 2623.11,
+   "dims": [
+    32,
+    85,
+    970
+   ]
+  },
+  {
+   "comp": "85*32*970",
+   "occ": "ripado:1+85*32*970:6",
+   "body": "Corpo1",
+   "mat": "Polipropileno",
+   "kg": 2.3582,
+   "cm3": 2623.11,
+   "dims": [
+    32,
+    85,
+    970
+   ]
+  },
+  {
+   "comp": "70*40*990",
+   "occ": "ripado:1+travessa:3+70*40*990:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO",
+   "kg": 2.4782,
+   "cm3": 2772.0,
+   "dims": [
+    40,
+    70,
+    990
+   ]
+  },
+  {
+   "comp": "BARRA 40X3 150MM",
+   "occ": "ripado:1+travessa:3+BARRA 40X3 150MM:1",
+   "body": "Corpo1",
+   "mat": "Aço inoxidável AISI 304",
+   "kg": 0.1393,
+   "cm3": 17.41,
+   "dims": [
+    3,
+    40,
+    150
+   ]
+  },
+  {
+   "comp": "BARRA 40X3 150MM",
+   "occ": "ripado:1+travessa:3+BARRA 40X3 150MM:2",
+   "body": "Corpo1",
+   "mat": "Aço inoxidável AISI 304",
+   "kg": 0.1393,
+   "cm3": 17.41,
+   "dims": [
+    3,
+    40,
+    150
+   ]
+  }
+ ],
+ "units": "mm"
+}

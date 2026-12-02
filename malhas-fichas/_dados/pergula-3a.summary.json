@@ -1,0 +1,487 @@
+{
+ "slug": "pergula-3a",
+ "doc": "PÉRGULA 3A",
+ "version": 12,
+ "folder": "PÉRGULA 3A",
+ "bbox_mm": [
+  3240,
+  3240,
+  2920
+ ],
+ "root_mass_kg": 752.947,
+ "root_vol_cm3": 528864.0,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "PÉRGULA 3A",
+   "occ": "PÉRGULA 3A",
+   "body": "Corpo1",
+   "mat": "BETÃO C37 / C45",
+   "kg": 81.36,
+   "cm3": 33900.0,
+   "dims": [
+    250,
+    300,
+    500
+   ]
+  },
+  {
+   "comp": "PÉRGULA 3A",
+   "occ": "PÉRGULA 3A",
+   "body": "Corpo2",
+   "mat": "BETÃO C37 / C45",
+   "kg": 90.0,
+   "cm3": 37500.0,
+   "dims": [
+    250,
+    300,
+    500
+   ]
+  },
+  {
+   "comp": "PÉRGULA 3A",
+   "occ": "PÉRGULA 3A",
+   "body": "Corpo3",
+   "mat": "BETÃO C37 / C45",
+   "kg": 90.0,
+   "cm3": 37500.0,
+   "dims": [
+    250,
+    300,
+    500
+   ]
+  },
+  {
+   "comp": "PÉRGULA 3A",
+   "occ": "PÉRGULA 3A",
+   "body": "Corpo4",
+   "mat": "BETÃO C37 / C45",
+   "kg": 90.0,
+   "cm3": 37500.0,
+   "dims": [
+    250,
+    300,
+    500
+   ]
+  },
+  {
+   "comp": "120X60X2300 (+ 500 CHUMBADA) PRO 10",
+   "occ": "VIGA:1+120X60X2300 (+ 500 CHUMBADA) PRO 10:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 21.168,
+   "cm3": 20160.0,
+   "dims": [
+    60,
+    120,
+    2800
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:1+120*60*300 PRO 10:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:1+120*60*300 PRO 10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:1+120*60*300 PRO 10:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120X60X2300 (+ 500 CHUMBADA) PRO 10",
+   "occ": "VIGA:1+120X60X2300 (+ 500 CHUMBADA) PRO 10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 21.168,
+   "cm3": 20160.0,
+   "dims": [
+    60,
+    120,
+    2800
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:1+120*60*300 PRO 10:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120X60X2300 (+ 500 CHUMBADA) PRO 10",
+   "occ": "VIGA:2+120X60X2300 (+ 500 CHUMBADA) PRO 10:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 21.168,
+   "cm3": 20160.0,
+   "dims": [
+    60,
+    120,
+    2800
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:2+120*60*300 PRO 10:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:2+120*60*300 PRO 10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:2+120*60*300 PRO 10:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120X60X2300 (+ 500 CHUMBADA) PRO 10",
+   "occ": "VIGA:2+120X60X2300 (+ 500 CHUMBADA) PRO 10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 21.168,
+   "cm3": 20160.0,
+   "dims": [
+    60,
+    120,
+    2800
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:2+120*60*300 PRO 10:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*3240 PRO 10",
+   "occ": "120*60*3240 PRO 10:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.4944,
+   "cm3": 23328.0,
+   "dims": [
+    60,
+    120,
+    3240
+   ]
+  },
+  {
+   "comp": "120*60*3240 PRO 10",
+   "occ": "120*60*3240 PRO 10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.4944,
+   "cm3": 23328.0,
+   "dims": [
+    60,
+    120,
+    3240
+   ]
+  },
+  {
+   "comp": "120X60X2300 (+ 500 CHUMBADA) PRO 10",
+   "occ": "VIGA:3+120X60X2300 (+ 500 CHUMBADA) PRO 10:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 21.168,
+   "cm3": 20160.0,
+   "dims": [
+    60,
+    120,
+    2800
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:3+120*60*300 PRO 10:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:3+120*60*300 PRO 10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:3+120*60*300 PRO 10:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120X60X2300 (+ 500 CHUMBADA) PRO 10",
+   "occ": "VIGA:3+120X60X2300 (+ 500 CHUMBADA) PRO 10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 21.168,
+   "cm3": 20160.0,
+   "dims": [
+    60,
+    120,
+    2800
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:3+120*60*300 PRO 10:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120X60X2300 (+ 500 CHUMBADA) PRO 10",
+   "occ": "VIGA:4+120X60X2300 (+ 500 CHUMBADA) PRO 10:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 21.168,
+   "cm3": 20160.0,
+   "dims": [
+    60,
+    120,
+    2800
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:4+120*60*300 PRO 10:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:4+120*60*300 PRO 10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:4+120*60*300 PRO 10:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120X60X2300 (+ 500 CHUMBADA) PRO 10",
+   "occ": "VIGA:4+120X60X2300 (+ 500 CHUMBADA) PRO 10:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 21.168,
+   "cm3": 20160.0,
+   "dims": [
+    60,
+    120,
+    2800
+   ]
+  },
+  {
+   "comp": "120*60*300 PRO 10",
+   "occ": "VIGA:4+120*60*300 PRO 10:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 2.268,
+   "cm3": 2160.0,
+   "dims": [
+    60,
+    120,
+    300
+   ]
+  },
+  {
+   "comp": "120*60*3240 PRO 10",
+   "occ": "120*60*3240 PRO 10:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.4944,
+   "cm3": 23328.0,
+   "dims": [
+    60,
+    120,
+    3240
+   ]
+  },
+  {
+   "comp": "120*60*3240 PRO 10",
+   "occ": "120*60*3240 PRO 10:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.4944,
+   "cm3": 23328.0,
+   "dims": [
+    60,
+    120,
+    3240
+   ]
+  },
+  {
+   "comp": "120*60*3240 PRO 10",
+   "occ": "120*60*3240 PRO 10:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.4944,
+   "cm3": 23328.0,
+   "dims": [
+    60,
+    120,
+    3240
+   ]
+  },
+  {
+   "comp": "120*60*3240 PRO 10",
+   "occ": "120*60*3240 PRO 10:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.4944,
+   "cm3": 23328.0,
+   "dims": [
+    60,
+    120,
+    3240
+   ]
+  },
+  {
+   "comp": "120*60*3240 PRO 10",
+   "occ": "120*60*3240 PRO 10:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.4944,
+   "cm3": 23328.0,
+   "dims": [
+    60,
+    120,
+    3240
+   ]
+  },
+  {
+   "comp": "120*60*3240 PRO 10",
+   "occ": "120*60*3240 PRO 10:8",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º 10% fibras",
+   "kg": 24.4944,
+   "cm3": 23328.0,
+   "dims": [
+    60,
+    120,
+    3240
+   ]
+  }
+ ],
+ "units": "mm"
+}

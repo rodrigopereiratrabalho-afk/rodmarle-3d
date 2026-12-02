@@ -1,0 +1,487 @@
+{
+ "slug": "vedacao-7a",
+ "doc": "vedação 7A 2.0mt - 7,5ml",
+ "version": 14,
+ "folder": "VEDAÇÃO 7A",
+ "bbox_mm": [
+  300,
+  7886,
+  3558
+ ],
+ "root_mass_kg": 28873.38,
+ "root_vol_cm3": 4155939.8,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "vedação 7A 2.0mt - 7,5ml",
+   "occ": "vedação 7A 2.0mt - 7,5ml",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 28344.5687,
+   "cm3": 3610773.08,
+   "dims": [
+    300,
+    1530,
+    7886
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:8",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:9",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:10",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:11",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:12",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:8",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:9",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:10",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre",
+   "occ": "120x50x2020+350 -25º 12 CAIXAS 2.0mt livre:11",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 10.6294,
+   "cm3": 10958.14,
+   "dims": [
+    50,
+    118,
+    2378
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:13",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:14",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:15",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:16",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:17",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:18",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:19",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:20",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:21",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:22",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:23",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  },
+  {
+   "comp": "100*50*3800",
+   "occ": "100*50*3800:24",
+   "body": "Corpo1",
+   "mat": "PERFIL PLÁSTICO RECICLADO WUUD PRETO 23º",
+   "kg": 17.162,
+   "cm3": 17692.8,
+   "dims": [
+    48,
+    97,
+    3800
+   ]
+  }
+ ],
+ "units": "mm"
+}

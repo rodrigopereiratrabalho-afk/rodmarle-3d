@@ -1,0 +1,19 @@
+{
+ "slug": "compostor-1a-3x1000l",
+ "doc": "COMPOSTOR 1A 3X1000L PLÁSTICO",
+ "version": 1,
+ "folder": "COMPOSTOR 1A 3X1000L PLÁSTICO",
+ "bbox_mm": [
+  -2000000000000000000,
+  -2000000000000000000,
+  -2000000000000000000
+ ],
+ "root_mass_kg": 0.0,
+ "root_vol_cm3": 0.0,
+ "hidden_bodies": 0,
+ "mesh_failed": [],
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [],
+ "units": "mm"
+}

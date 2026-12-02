@@ -1,0 +1,33 @@
+{
+ "slug": "compostor-1a-peca-poste-centro",
+ "doc": "Poste Centro 100x100x1000mm",
+ "version": 1,
+ "folder": "COMPOSTOR 1A 3X1000L PLÁSTICO",
+ "bbox_mm": [
+  100,
+  100,
+  1000
+ ],
+ "root_mass_kg": 62.015,
+ "root_vol_cm3": 7900.0,
+ "hidden_bodies": 0,
+ "mesh_failed": [],
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "Poste Centro 100x100x1000mm",
+   "occ": "Poste Centro 100x100x1000mm",
+   "body": "Corpo1",
+   "mat": "Aço",
+   "kg": 62.015,
+   "cm3": 7900.0,
+   "dims": [
+    100,
+    100,
+    1000
+   ]
+  }
+ ],
+ "units": "mm"
+}

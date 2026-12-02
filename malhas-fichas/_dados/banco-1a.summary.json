@@ -1,0 +1,175 @@
+{
+ "slug": "banco-1a",
+ "doc": "banco 1290mm",
+ "version": 6,
+ "folder": "BANCO 1A",
+ "bbox_mm": [
+  1290,
+  340,
+  440
+ ],
+ "root_mass_kg": 37.298,
+ "root_vol_cm3": 38451.1,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "100*50*1290mm",
+   "occ": "100*50*1290mm:1",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 6.2506,
+   "cm3": 6443.89,
+   "dims": [
+    50,
+    100,
+    1290
+   ]
+  },
+  {
+   "comp": "100*50*1290mm",
+   "occ": "100*50*1290mm:2",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 6.2506,
+   "cm3": 6443.89,
+   "dims": [
+    50,
+    100,
+    1290
+   ]
+  },
+  {
+   "comp": "100*50*1290mm",
+   "occ": "100*50*1290mm:3",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 6.2506,
+   "cm3": 6443.89,
+   "dims": [
+    50,
+    100,
+    1290
+   ]
+  },
+  {
+   "comp": "100*50*390",
+   "occ": "BANCO_BASE:1+100*50*390:1",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 1.8856,
+   "cm3": 1943.89,
+   "dims": [
+    50,
+    100,
+    390
+   ]
+  },
+  {
+   "comp": "100*50*320",
+   "occ": "BANCO_BASE:1+100*50*320:1",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 1.552,
+   "cm3": 1600.0,
+   "dims": [
+    50,
+    100,
+    320
+   ]
+  },
+  {
+   "comp": "100*50*320",
+   "occ": "BANCO_BASE:1+100*50*320:2",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 1.552,
+   "cm3": 1600.0,
+   "dims": [
+    50,
+    100,
+    320
+   ]
+  },
+  {
+   "comp": "100*50*390",
+   "occ": "BANCO_BASE:1+100*50*390:2",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 1.8856,
+   "cm3": 1943.89,
+   "dims": [
+    50,
+    100,
+    390
+   ]
+  },
+  {
+   "comp": "100*50*390",
+   "occ": "BANCO_BASE:2+100*50*390:1",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 1.8856,
+   "cm3": 1943.89,
+   "dims": [
+    50,
+    100,
+    390
+   ]
+  },
+  {
+   "comp": "100*50*320",
+   "occ": "BANCO_BASE:2+100*50*320:1",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 1.552,
+   "cm3": 1600.0,
+   "dims": [
+    50,
+    100,
+    320
+   ]
+  },
+  {
+   "comp": "100*50*320",
+   "occ": "BANCO_BASE:2+100*50*320:2",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 1.552,
+   "cm3": 1600.0,
+   "dims": [
+    50,
+    100,
+    320
+   ]
+  },
+  {
+   "comp": "100*50*390",
+   "occ": "BANCO_BASE:2+100*50*390:2",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 1.8856,
+   "cm3": 1943.89,
+   "dims": [
+    50,
+    100,
+    390
+   ]
+  },
+  {
+   "comp": "100*50*990mm",
+   "occ": "100*50*990mm:1",
+   "body": "Corpo1",
+   "mat": "PLÁSTICO RECICLADO 23º",
+   "kg": 4.7956,
+   "cm3": 4943.89,
+   "dims": [
+    50,
+    100,
+    990
+   ]
+  }
+ ],
+ "units": "mm"
+}

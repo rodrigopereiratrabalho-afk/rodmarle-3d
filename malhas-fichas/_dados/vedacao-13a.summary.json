@@ -1,0 +1,201 @@
+{
+ "slug": "vedacao-13a",
+ "doc": "VEDAÇÃO 13 A 1500",
+ "version": 3,
+ "folder": "1500MM",
+ "bbox_mm": [
+  8141,
+  761,
+  2500
+ ],
+ "root_mass_kg": 322.631,
+ "root_vol_cm3": 358479.3,
+ "hidden_bodies": 0,
+ "hidden_occ": [],
+ "config": null,
+ "bodies": [
+  {
+   "comp": "VEDAÇÃO 13 A 1500",
+   "occ": "VEDAÇÃO 13 A 1500",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 0.5576,
+   "cm3": 619.54,
+   "dims": [
+    0,
+    761,
+    8141
+   ]
+  },
+  {
+   "comp": "R130X2500",
+   "occ": "R130X2500:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 27.7737,
+   "cm3": 30859.68,
+   "dims": [
+    130,
+    130,
+    2500
+   ]
+  },
+  {
+   "comp": "R90X3800",
+   "occ": "R90X3800:1",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 21.2763,
+   "cm3": 23640.33,
+   "dims": [
+    89,
+    89,
+    3800
+   ]
+  },
+  {
+   "comp": "R90X3800",
+   "occ": "R90X3800:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 21.2763,
+   "cm3": 23640.33,
+   "dims": [
+    89,
+    89,
+    3800
+   ]
+  },
+  {
+   "comp": "R90X3800",
+   "occ": "R90X3800:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 21.2763,
+   "cm3": 23640.33,
+   "dims": [
+    89,
+    89,
+    3800
+   ]
+  },
+  {
+   "comp": "R90X3800",
+   "occ": "R90X3800:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 21.2763,
+   "cm3": 23640.33,
+   "dims": [
+    89,
+    89,
+    3800
+   ]
+  },
+  {
+   "comp": "R90X3800",
+   "occ": "R90X3800:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 21.2763,
+   "cm3": 23640.33,
+   "dims": [
+    89,
+    89,
+    3800
+   ]
+  },
+  {
+   "comp": "R90X3800",
+   "occ": "R90X3800:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 21.2763,
+   "cm3": 23640.33,
+   "dims": [
+    89,
+    89,
+    3800
+   ]
+  },
+  {
+   "comp": "R130X2500",
+   "occ": "R130X2500:2",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 27.7737,
+   "cm3": 30859.68,
+   "dims": [
+    130,
+    130,
+    2500
+   ]
+  },
+  {
+   "comp": "R130X2500",
+   "occ": "R130X2500:3",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 27.7737,
+   "cm3": 30859.68,
+   "dims": [
+    130,
+    130,
+    2500
+   ]
+  },
+  {
+   "comp": "R130X2500",
+   "occ": "R130X2500:4",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 27.7737,
+   "cm3": 30859.68,
+   "dims": [
+    130,
+    130,
+    2500
+   ]
+  },
+  {
+   "comp": "R130X2500",
+   "occ": "R130X2500:5",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 27.7737,
+   "cm3": 30859.68,
+   "dims": [
+    130,
+    130,
+    2500
+   ]
+  },
+  {
+   "comp": "R130X2500",
+   "occ": "R130X2500:6",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 27.7737,
+   "cm3": 30859.68,
+   "dims": [
+    130,
+    130,
+    2500
+   ]
+  },
+  {
+   "comp": "R130X2500",
+   "occ": "R130X2500:7",
+   "body": "Corpo1",
+   "mat": "PERFIL PRETO",
+   "kg": 27.7737,
+   "cm3": 30859.68,
+   "dims": [
+    130,
+    130,
+    2500
+   ]
+  }
+ ],
+ "units": "mm"
+}
