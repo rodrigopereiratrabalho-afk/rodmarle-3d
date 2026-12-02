@@ -2,7 +2,7 @@
 
 Primeira leitura a 2026-12-02, só leitura: nenhum documento foi alterado nem gravado; cada documento aberto para ler foi fechado sem gravar. Os documentos que já estavam abertos (BANCO 2A, CONJUNTO 9A 100x50, RESGUARDO 10 Desenho) ficaram como estavam. O documento «TESTE 1» de LETRAS não estava aberto nesta sessão do Fusion e não lhe toquei.
 
-**Correção de materiais (2026-12-02, aprovada pelo Rodrigo):** Conjunto 2A — peça 100\*100\*100 passou de 60Sn40Pb a PERFIL PLÁSTICO RECICLADO 23º (peça v2, sub-montagem BANCO v3, montagem v3); os 2 cubos dentro da sub-montagem MESA continuam em 60Sn40Pb porque a MESA ainda aponta para a peça v1 (falta gravar a MESA). Floreira 5A — peça 70X20X490 passou de Aço a PERFIL PLÁSTICO RECICLADO 23º (peça v4, montagem v4). Vedação 7A — o corpo raiz de 7886×1530×300 é o maciço de fundação onde os postes entram 350 mm; passou de Aço a BETÃO C37 / C45 (v15). Estas três malhas foram reexportadas depois da correção; os restantes documentos não foram alterados.
+**Correção de materiais (2026-12-02, aprovada pelo Rodrigo):** Conjunto 2A — peça 100\*100\*100 passou de 60Sn40Pb a PERFIL PLÁSTICO RECICLADO 23º (peça v2, sub-montagens BANCO v3 e MESA v3, montagem v4); os 10 cubos estão corrigidos. Floreira 5A — peça 70X20X490 passou de Aço a PERFIL PLÁSTICO RECICLADO 23º (peça v4, montagem v4). Vedação 7A — o corpo raiz de 7886×1530×300 é o maciço de fundação onde os postes entram 350 mm; passou de Aço a BETÃO C37 / C45 (v15). Estas três malhas foram reexportadas depois da correção; os restantes documentos não foram alterados.
 
 Malhas: `<slug>.json`, no formato de `banco-2a-1900-ar.json` (lista de `{name, occ, mat, v, n, i}`, vértices em mm no referencial do documento, só corpos visíveis). Dados brutos de cada documento em `_dados/<slug>.summary.json`.
 
@@ -19,7 +19,6 @@ Como ler: **massa total do Fusion** = massa do componente raiz (inclui corpos oc
 
 ## Materiais a verificar — visão geral
 
-- **Conjunto 2A**: 100*100*100 (100×100×100) ×2 em 60Sn40Pb (liga de soldar) — material errado
 - **Pérgula 3A**: PÉRGULA 3A (500×300×250) em BETÃO C37 / C45 — maciço de fundação modelado; entra na massa total
 - **Vedação 7A (2,0 m — 7,5 ml)**: vedação 7A 2.0mt - 7,5ml (7886×1530×300) em BETÃO C37 / C45 — maciço de fundação modelado; entra na massa total
 - **Vedação 12A**: VEDAÇÃO 12A (10042×400×200) em BETÃO C37 / C45 — maciço de fundação modelado; entra na massa total · 84 corpos (Componente2) com massa 0 kg no Fusion — não contam para a massa
@@ -200,20 +199,18 @@ Como ler: **massa total do Fusion** = massa do componente raiz (inclui corpos oc
 
 ## Conjunto 2A
 
-- Documento: **CONJUNTO 2** v3 (pasta CONJUNTO 2A) → `conjunto-2a.json`
+- Documento: **CONJUNTO 2** v4 (pasta CONJUNTO 2A) → `conjunto-2a.json`
 - Caixa envolvente (corpos visíveis): **1700×1700×700 mm** (X×Y×Z)
-- Massa total do Fusion: **179,4 kg** (corpos visíveis: 179,4 kg)
+- Massa total do Fusion: **164,1 kg** (corpos visíveis: 164,1 kg)
 
 | Material físico | Corpos | Massa (kg) | Volume (dm³) |
 |---|---:|---:|---:|
 | perfis reciclados | 95 | 154,45 | 163,61 |
-| 60Sn40Pb | 2 | 17,20 | 2,00 |
-| PERFIL PLÁSTICO RECICLADO 23º | 8 | 7,76 | 8,00 |
+| PERFIL PLÁSTICO RECICLADO 23º | 10 | 9,70 | 10,00 |
 
 | Componente | Medidas do corpo (mm) | Material | Qtd. |
 |---|---|---|---:|
-| 100*100*100 | 100×100×100 | 60Sn40Pb | 2 |
-| 100*100*100 | 100×100×100 | PERFIL PLÁSTICO RECICLADO 23º | 8 |
+| 100*100*100 | 100×100×100 | PERFIL PLÁSTICO RECICLADO 23º | 10 |
 | 100X50X300 | 300×100×50 | perfis reciclados | 28 |
 | 100X50X400 | 400×100×50 | perfis reciclados | 16 |
 | 100X50X600 | 600×100×50 | perfis reciclados | 4 |
@@ -226,9 +223,6 @@ Como ler: **massa total do Fusion** = massa do componente raiz (inclui corpos oc
 | 50x50x50 | 50×50×50 | perfis reciclados | 4 |
 | 50x50x50 v1(Simetria) | 50×50×50 | perfis reciclados | 4 |
 | 70X40X340 | 340×70×40 | perfis reciclados | 8 |
-
-**Materiais a verificar (não corrigidos):**
-- 100*100*100 (100×100×100) ×2 em **60Sn40Pb** (liga de soldar) — material errado
 
 ## Conjunto 5A
 

@@ -1,14 +1,14 @@
 {
  "slug": "conjunto-2a",
  "doc": "CONJUNTO 2",
- "version": 3,
+ "version": 4,
  "folder": "CONJUNTO 2A",
  "bbox_mm": [
   1700,
   1700,
   700
  ],
- "root_mass_kg": 179.407,
+ "root_mass_kg": 164.147,
  "root_vol_cm3": 173608.7,
  "hidden_bodies": 0,
  "mesh_failed": [],
@@ -696,8 +696,8 @@
    "comp": "100*100*100",
    "occ": "MESA:1+100*100*100:1",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,
@@ -709,8 +709,8 @@
    "comp": "100*100*100",
    "occ": "MESA:1+100*100*100:2",
    "body": "Corpo1",
-   "mat": "60Sn40Pb",
-   "kg": 8.6,
+   "mat": "PERFIL PLÁSTICO RECICLADO 23º",
+   "kg": 0.97,
    "cm3": 1000.0,
    "dims": [
     100,
