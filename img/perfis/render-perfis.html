@@ -1,0 +1,61 @@
+<!doctype html><html><body style="margin:0;background:#fff">
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+const P=new URLSearchParams(location.search);const W=+P.get('w')||1600,H=+P.get('h')||1200,scene=P.get('s')||'a';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W,H);r.setClearColor(0xffffff,1);
+r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NoToneMapping;document.body.appendChild(r.domElement);
+const S=new THREE.Scene();
+const COL={p:[0.016,0.016,0.017],c:[0.034,0.024,0.017],g:[0.045,0.045,0.048]};
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+function tex(base,fleck,n,sc){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+ const lin=v=>Math.round(255*Math.pow(v,1/2.2));x.fillStyle=`rgb(${lin(base[0])},${lin(base[1])},${lin(base[2])})`;x.fillRect(0,0,512,512);
+ for(let i=0;i<n;i++){const k=0.55+Math.pow(rnd(),2.2)*fleck;x.fillStyle=`rgba(${lin(base[0]*k)},${lin(base[1]*k)},${lin(base[2]*k)},0.9)`;const s=sc*(0.4+rnd());x.fillRect(rnd()*512,rnd()*512,s,s*(0.5+rnd()));}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+function bump(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#808080';x.fillRect(0,0,512,512);
+ for(let i=0;i<9000;i++){const v=110+Math.floor(rnd()*60);x.fillStyle=`rgb(${v},${v},${v})`;x.fillRect(rnd()*512,rnd()*512,1+rnd()*3,1+rnd()*2);}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+const B=bump();
+function mats(col,len){const side=new THREE.MeshStandardMaterial({map:tex(col,1.0,2500,3),roughness:1,metalness:0,bumpMap:B,bumpScale:1.2});
+ side.map.repeat.set(len/400,1);B.repeat.set(4,4);
+ const end=new THREE.MeshStandardMaterial({map:tex(col,5.5,14000,2.2),roughness:1,metalness:0,bumpMap:B,bumpScale:0.8});return {side,end};}
+const L=new THREE.Group();S.add(L);
+function edges(mesh){const e=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry,30),new THREE.LineBasicMaterial({color:0x000000}));mesh.add(e);}
+// rectangular / square profile along X (len), section w (z) x h (y), mm
+function rect(w,h,len,col,x,y,z,ry=0){const g=new THREE.BoxGeometry(len,h,w);const m=mats(col,len);
+ const mesh=new THREE.Mesh(g,[m.end,m.end,m.side,m.side,m.side,m.side]);mesh.position.set(x,y+h/2,z);mesh.rotation.y=ry;edges(mesh);L.add(mesh);return mesh;}
+function round(d,len,col,x,y,z,ry=0){const g=new THREE.CylinderGeometry(d/2,d/2,len,48,1);g.rotateZ(Math.PI/2);const m=mats(col,len);
+ const mesh=new THREE.Mesh(g,[m.side,m.end,m.end]);mesh.position.set(x,y+d/2,z);mesh.rotation.y=ry;
+ const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,40),new THREE.LineBasicMaterial({color:0x000000}));mesh.add(e);L.add(mesh);return mesh;}
+function vrect(w,d,h,col,x,z){const g=new THREE.BoxGeometry(w,h,d);const m=mats(col,h);m.side.map.rotation=Math.PI/2;
+ const mesh=new THREE.Mesh(g,[m.side,m.side,m.end,m.end,m.side,m.side]);mesh.position.set(x,h/2,z);edges(mesh);L.add(mesh);}
+function vround(dd,h,col,x,z){const g=new THREE.CylinderGeometry(dd/2,dd/2,h,48,1);const m=mats(col,h);
+ const mesh=new THREE.Mesh(g,[m.side,m.end,m.end]);mesh.position.set(x,h/2,z);const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,40),new THREE.LineBasicMaterial({color:0}));mesh.add(e);L.add(mesh);}
+function stake(d,len,col,x,y,z){const tip=d*1.6;const g=new THREE.CylinderGeometry(d/2,d/2,len-tip,48,1);g.rotateZ(Math.PI/2);const m=mats(col,len);
+ const mesh=new THREE.Mesh(g,[m.side,m.end,m.end]);mesh.position.set(x,y+d/2,z);const e=new THREE.LineSegments(new THREE.EdgesGeometry(g,40),new THREE.LineBasicMaterial({color:0}));mesh.add(e);L.add(mesh);
+ const cg=new THREE.ConeGeometry(d/2,tip,48,1);cg.rotateZ(Math.PI/2);const cm=new THREE.Mesh(cg,m.side);cm.position.set(x-(len-tip)/2-tip/2,y+d/2,z);L.add(cm);
+ const ce=new THREE.LineSegments(new THREE.EdgesGeometry(cg,40),new THREE.LineBasicMaterial({color:0}));cm.add(ce);}
+if(scene==='a'){ // pyramid pile, ends to viewer (+X)
+ const len=2000;
+ rect(150,150,len,COL.c,0,0,-235);rect(150,150,len,COL.p,25,0,-75);rect(150,150,len,COL.g,-15,0,85);rect(150,150,len,COL.c,10,0,245);
+ rect(160,80,len,COL.g,-40,150,-155);rect(160,80,len,COL.p,0,150,15);rect(160,80,len,COL.c,-25,150,185);
+ round(90,len,COL.p,30,230,-95);rect(90,90,len,COL.c,-10,230,10);round(90,len,COL.g,15,230,115);
+ rect(100,50,len,COL.p,-30,320,-30);rect(100,50,len,COL.g,5,320,85);
+}else{ // range of sections side by side, ends aligned
+ const items=[['r',150,150,COL.p],['r',160,80,COL.c],['o',90,90,COL.g],['r',90,90,COL.c],['r',100,50,COL.p],['r',130,45,COL.g],['s',90,90,COL.c]];
+ let z=-560;items.forEach((it,i)=>{const len=1800;const x=0;if(it[0]==='o')round(it[1],len,it[3],x,0,z);else if(it[0]==='s')stake(it[1],len,it[3],x,0,z);else rect(it[1],it[2],len,it[3],x,0,z);z+=it[1]+60;});
+}
+S.add(new THREE.HemisphereLight(0xffffff,0xcfcfcf,2.2));const d1=new THREE.DirectionalLight(0xffffff,2.6);d1.position.set(1600,2400,1800);S.add(d1);
+const d2=new THREE.DirectionalLight(0xffffff,1.1);d2.position.set(-2000,800,1200);S.add(d2);
+const cam=new THREE.PerspectiveCamera(22,W/H,10,40000);
+const box=new THREE.Box3().setFromObject(L);const c=box.getCenter(new THREE.Vector3());
+const dir=scene==='a'?new THREE.Vector3(1.0,0.42,0.78):new THREE.Vector3(1.0,0.62,0.45);dir.normalize();
+const pts=[];L.updateMatrixWorld(true);L.traverse(o=>{if(o.isMesh){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++)pts.push(new THREE.Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld));}});
+let dist=8000;for(let it=0;it<30;it++){cam.position.copy(c).addScaledVector(dir,dist);cam.lookAt(c);cam.updateMatrixWorld();
+ let mnx=9,mxx=-9,mny=9,mxy=-9;pts.forEach(p=>{const q=p.clone().project(cam);mnx=Math.min(mnx,q.x);mxx=Math.max(mxx,q.x);mny=Math.min(mny,q.y);mxy=Math.max(mxy,q.y)});
+ const cx=(mnx+mxx)/2,cy=(mny+mxy)/2;const right=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);
+ const span=Math.max((mxx-mnx)/2,(mxy-mny)/2);const k=span/0.86;dist*=k;
+ const h=Math.tan(THREE.MathUtils.degToRad(11))*dist;c.addScaledVector(right,cx*h*W/H*0.9).addScaledVector(up,cy*h*0.9);}
+r.render(S,cam);window.done=true;
+</script></body></html>
