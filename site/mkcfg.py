@@ -16,7 +16,8 @@ def chumbada_native(p):
     mov, cov = [], []
     for f in p['fp']:
         cx, cz = (f[0]+f[1])/2, (f[2]+f[3])/2
-        mov.append([f[0], f[1], 0.01-0.4, 0, f[2], f[3]]); cov.append([cx-0.15, cx+0.15, -0.4, -0.002, cz-0.15, cz+0.15])
+        B = p.get('bury', 0.4)   # profundidade enterrada (Fusion manda)
+        mov.append([f[0], f[1], 0.01-B, 0, f[2], f[3]]); cov.append([cx-0.15, cx+0.15, -B, -0.002, cz-0.15, cz+0.15])
     return dict(key='c', label='Chumbada', anim='c', native=True, steps=p['steps'], req=p['req'], dropAt=1,
                 geo=dict(cov=cov, fixS=[], mov=mov, movS=[]))
 

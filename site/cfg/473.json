@@ -1,0 +1,196 @@
+{
+ "file": "ecoponto-ripado-120l",
+ "name": "Ecoponto Ripado 120L",
+ "orbit": "-30deg 70deg 5m",
+ "target": "0m 0.62m 0m",
+ "mode": "c",
+ "bury": 0.3,
+ "fp": [
+  [
+   0.21,
+   0.278,
+   0.107,
+   0.175
+  ],
+  [
+   0.156,
+   0.227,
+   0.171,
+   0.242
+  ],
+  [
+   -0.278,
+   -0.21,
+   0.107,
+   0.175
+  ],
+  [
+   -0.305,
+   -0.245,
+   0.033,
+   0.093
+  ],
+  [
+   -0.025,
+   0.025,
+   -0.307,
+   -0.257
+  ],
+  [
+   0.052,
+   0.114,
+   -0.301,
+   -0.238
+  ]
+ ],
+ "no_fix": [
+  "n",
+  "b"
+ ],
+ "hs": [
+  {
+   "p": "0 0.7 0.32",
+   "o": "-15deg 70deg 4m",
+   "t": "Ripas em plástico 100% reciclado",
+   "d": "Ripas com proteção UV à volta do contentor. Não apodrecem e não precisam de pintura."
+  },
+  {
+   "p": "0 1.23 0",
+   "o": "-20deg 40deg 4m",
+   "t": "Tampa com dobradiça",
+   "d": "Tampa redonda que abre para cima, com eixo M6."
+  }
+ ],
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Aros e suportes em aço"
+ ],
+ "size": "Ø634 mm",
+ "garantia": 5,
+ "fix": [
+  {
+   "key": "c",
+   "label": "Chumbada",
+   "anim": "c",
+   "native": true,
+   "steps": [
+    "Abrir uma cova com 30 cm de fundo debaixo de cada uma das 6 ripas compridas",
+    "Pousar o ecoponto com as ripas compridas dentro das covas e nivelar",
+    "Encher as covas com betão até ao nível do chão",
+    "Deixar o betão ganhar presa antes de usar"
+   ],
+   "req": [
+    "O que é preciso",
+    "6 covas com 30 cm de fundo, uma em cada ripa comprida.",
+    "As 6 ripas compridas ficam enterradas 30 cm.",
+    "Betão para encher as covas."
+   ],
+   "dropAt": 1,
+   "geo": {
+    "cov": [
+     [
+      0.094,
+      0.394,
+      -0.3,
+      -0.002,
+      -0.009000000000000008,
+      0.291
+     ],
+     [
+      0.04150000000000001,
+      0.3415,
+      -0.3,
+      -0.002,
+      0.05650000000000002,
+      0.35650000000000004
+     ],
+     [
+      -0.394,
+      -0.094,
+      -0.3,
+      -0.002,
+      -0.009000000000000008,
+      0.291
+     ],
+     [
+      -0.42500000000000004,
+      -0.12500000000000003,
+      -0.3,
+      -0.002,
+      -0.087,
+      0.213
+     ],
+     [
+      -0.15,
+      0.15,
+      -0.3,
+      -0.002,
+      -0.43200000000000005,
+      -0.13200000000000003
+     ],
+     [
+      -0.06699999999999999,
+      0.23299999999999998,
+      -0.3,
+      -0.002,
+      -0.4195,
+      -0.11949999999999997
+     ]
+    ],
+    "fixS": [],
+    "mov": [
+     [
+      0.21,
+      0.278,
+      -0.29,
+      0,
+      0.107,
+      0.175
+     ],
+     [
+      0.156,
+      0.227,
+      -0.29,
+      0,
+      0.171,
+      0.242
+     ],
+     [
+      -0.278,
+      -0.21,
+      -0.29,
+      0,
+      0.107,
+      0.175
+     ],
+     [
+      -0.305,
+      -0.245,
+      -0.29,
+      0,
+      0.033,
+      0.093
+     ],
+     [
+      -0.025,
+      0.025,
+      -0.29,
+      0,
+      -0.307,
+      -0.257
+     ],
+     [
+      0.052,
+      0.114,
+      -0.29,
+      0,
+      -0.301,
+      -0.238
+     ]
+    ],
+    "movS": []
+   }
+  }
+ ],
+ "fixDefault": "c"
+}

@@ -733,5 +733,88 @@
   ],
   "size": "1911 mm",
   "garantia": 5
+ },
+ {
+  "id": 473,
+  "file": "ecoponto-ripado-120l",
+  "name": "Ecoponto Ripado 120L",
+  "orbit": "-30deg 70deg 5m",
+  "target": "0m 0.62m 0m",
+  "mode": "c",
+  "bury": 0.3,
+  "fp": [
+   [
+    0.21,
+    0.278,
+    0.107,
+    0.175
+   ],
+   [
+    0.156,
+    0.227,
+    0.171,
+    0.242
+   ],
+   [
+    -0.278,
+    -0.21,
+    0.107,
+    0.175
+   ],
+   [
+    -0.305,
+    -0.245,
+    0.033,
+    0.093
+   ],
+   [
+    -0.025,
+    0.025,
+    -0.307,
+    -0.257
+   ],
+   [
+    0.052,
+    0.114,
+    -0.301,
+    -0.238
+   ]
+  ],
+  "no_fix": [
+   "n",
+   "b"
+  ],
+  "hs": [
+   {
+    "p": "0 0.7 0.32",
+    "o": "-15deg 70deg 4m",
+    "t": "Ripas em plástico 100% reciclado",
+    "d": "Ripas com proteção UV à volta do contentor. Não apodrecem e não precisam de pintura."
+   },
+   {
+    "p": "0 1.23 0",
+    "o": "-20deg 40deg 4m",
+    "t": "Tampa com dobradiça",
+    "d": "Tampa redonda que abre para cima, com eixo M6."
+   }
+  ],
+  "steps": [
+   "Abrir uma cova com 30 cm de fundo debaixo de cada uma das 6 ripas compridas",
+   "Pousar o ecoponto com as ripas compridas dentro das covas e nivelar",
+   "Encher as covas com betão até ao nível do chão",
+   "Deixar o betão ganhar presa antes de usar"
+  ],
+  "req": [
+   "O que é preciso",
+   "6 covas com 30 cm de fundo, uma em cada ripa comprida.",
+   "As 6 ripas compridas ficam enterradas 30 cm.",
+   "Betão para encher as covas."
+  ],
+  "mat": [
+   "Plástico 100% reciclado e reciclável",
+   "Aros e suportes em aço"
+  ],
+  "size": "Ø634 mm",
+  "garantia": 5
  }
 ]
