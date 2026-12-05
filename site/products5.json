@@ -641,5 +641,97 @@
    "Plástico 100% reciclado e reciclável",
    "Parafusaria em inox A2"
   ]
+ },
+ {
+  "id": 87,
+  "file": "banco-8a",
+  "name": "Banco 8A",
+  "orbit": "-30deg 68deg 6m",
+  "target": "0m 0.39m 0m",
+  "mode": "b",
+  "fp": [
+   [
+    0.7475,
+    0.9555,
+    -0.2715,
+    0.2685
+   ],
+   [
+    -0.9555,
+    -0.7475,
+    -0.2665,
+    0.2735
+   ]
+  ],
+  "holes": [
+   [
+    0.854,
+    -0.2133
+   ],
+   [
+    0.854,
+    0.2097
+   ],
+   [
+    -0.854,
+    -0.2083
+   ],
+   [
+    -0.854,
+    0.2147
+   ]
+  ],
+  "zoom": [
+   "0.854m 0.03m 0m",
+   "35deg 55deg 2.4m"
+  ],
+  "hs": [
+   {
+    "p": "0 0.44 0.12",
+    "o": "-15deg 45deg 4.5m",
+    "t": "Assento em plástico 100% reciclado",
+    "d": "29 ripas de 100 x 50 mm, com proteção UV. Não apodrecem, não lascam e não precisam de pintura nem verniz."
+   },
+   {
+    "p": "0.3 0.68 -0.22",
+    "o": "-20deg 70deg 4.5m",
+    "t": "Costas em plástico 100% reciclado",
+    "d": "29 ripas de 120 x 50 mm, inclinadas para um apoio confortável."
+   },
+   {
+    "p": "0.95 0.15 0.2",
+    "n": "1 0 0",
+    "o": "60deg 75deg 3.5m",
+    "t": "2 apoios em aço",
+    "d": "Pés em chapa de aço de 8 mm, cada um com 2 furos para fixar ao chão."
+   },
+   {
+    "p": "-0.6 0.3 0.15",
+    "n": "0 0 1",
+    "o": "-30deg 95deg 3.5m",
+    "t": "Parafusaria em aço",
+    "d": "Parafusos em aço, do mesmo material das peças metálicas, para não haver corrosão entre metais diferentes. O assento é aparafusado por baixo."
+   }
+  ],
+  "steps": [
+   "Fazer uma base de betão com 30 cm de espessura debaixo de cada pé",
+   "Furar o betão pelos furos dos pés",
+   "Colocar 2 buchas segmentadas M10 x 90 em cada pé",
+   "Colocar anilha e porca e apertar"
+  ],
+  "req": [
+   "O que é preciso",
+   "2 bases de betão com 30 cm de espessura, uma debaixo de cada pé (30 x 60 cm).",
+   "4 buchas segmentadas M10 x 90: 2 em cada pé.",
+   "Apertar a porca ao binário indicado pelo fabricante da bucha."
+  ],
+  "bolt": "M10",
+  "mat": [
+   "Plástico 100% reciclado e reciclável",
+   "Apoios em aço",
+   "Parafusaria em aço"
+  ],
+  "size": "1911 mm",
+  "garantia": 5
  }
 ]

@@ -74,6 +74,13 @@
   "n",
   "c"
  ],
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Cantoneiras em aço",
+  "Parafusaria em aço"
+ ],
+ "size": "1600 mm",
+ "garantia": 5,
  "fix": [
   {
    "key": "b",
@@ -268,12 +275,5 @@
    }
   }
  ],
- "fixDefault": "b",
- "mat": [
-  "Plástico 100% reciclado e reciclável",
-  "Cantoneiras em aço",
-  "Parafusaria em aço"
- ],
- "size": "1600 mm",
- "garantia": 5
+ "fixDefault": "b"
 }

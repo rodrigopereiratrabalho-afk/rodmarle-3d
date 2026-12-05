@@ -47,6 +47,13 @@
   }
  ],
  "bolt": "M8",
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Apoios em aço",
+  "Parafusaria em aço"
+ ],
+ "size": "3000 mm",
+ "garantia": 5,
  "fix": [
   {
    "key": "n",
@@ -372,12 +379,5 @@
    }
   }
  ],
- "fixDefault": "b",
- "mat": [
-  "Plástico 100% reciclado e reciclável",
-  "Apoios em aço",
-  "Parafusaria em aço"
- ],
- "size": "3000 mm",
- "garantia": 5
+ "fixDefault": "b"
 }

@@ -58,6 +58,12 @@
    "d": "Fixações em aço inox AISI 304, que não enferrujam."
   }
  ],
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Parafusaria em inox A2"
+ ],
+ "garantia": 20,
+ "size": "1900 mm",
  "fix": [
   {
    "key": "n",
@@ -336,11 +342,5 @@
    ]
   }
  ],
- "fixDefault": "c",
- "mat": [
-  "Plástico 100% reciclado e reciclável",
-  "Parafusaria em inox A2"
- ],
- "garantia": 20,
- "size": "1900 mm"
+ "fixDefault": "c"
 }

@@ -55,6 +55,11 @@
   "n",
   "b"
  ],
+ "mat": [
+  "Plástico 100% reciclado e reciclável"
+ ],
+ "garantia": 20,
+ "size": "3 × 3 m",
  "fix": [
   {
    "key": "c",
@@ -148,10 +153,5 @@
    }
   }
  ],
- "fixDefault": "c",
- "mat": [
-  "Plástico 100% reciclado e reciclável"
- ],
- "garantia": 20,
- "size": "3 × 3 m"
+ "fixDefault": "c"
 }

@@ -82,6 +82,11 @@
   }
  ],
  "no_fix": [],
+ "garantia": 20,
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Parafusaria em inox A2"
+ ],
  "fix": [
   {
    "key": "n",
@@ -383,10 +388,5 @@
    ]
   }
  ],
- "fixDefault": "n",
- "garantia": 20,
- "mat": [
-  "Plástico 100% reciclado e reciclável",
-  "Parafusaria em inox A2"
- ]
+ "fixDefault": "n"
 }
