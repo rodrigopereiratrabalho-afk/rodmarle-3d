@@ -9,7 +9,7 @@
       if(!customElements.get('model-viewer')){var sm=document.createElement('script'); sm.type='module'; sm.src='https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'; document.head.appendChild(sm);}
       holder.innerHTML=MARKUP;
       function getJ(u){return fetch(u).then(function(r){if(!r.ok){throw new Error(u);}return r.json();});}
-      Promise.all([getJ(CR+cf).catch(function(){return getJ(RR+cf);}), customElements.whenDefined('model-viewer')]).then(function(x){init(x[0]);});
+      Promise.all([getJ(CR+cf).catch(function(){return getJ(RR+cf);}), customElements.whenDefined('model-viewer')]).then(function(x){init(x[0]);},function(){/* sem 3D ainda: mostra a pagina normal */var w=document.getElementById('wrap'); if(w){w.style.visibility='visible';} holder.remove();});
       function init(C){
       var stage=holder.querySelector('.rm3d-stage'), mv=stage.querySelector('model-viewer.rm3d-main'), mvAR=stage.querySelector('model-viewer.rm3d-arv');
       var notes=holder.querySelector('.rm3d-notes'), mont=holder.querySelector('.rm3d-mont'), mv2=mont.querySelector('model-viewer'), stepsBox=mont.querySelector('.rm3d-steps'), reqBox=mont.querySelector('.rm3d-req');
