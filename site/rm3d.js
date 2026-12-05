@@ -9,7 +9,7 @@
       if(!customElements.get('model-viewer')){var sm=document.createElement('script'); sm.type='module'; sm.src='https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js'; document.head.appendChild(sm);}
       holder.innerHTML=MARKUP;
       function getJ(u){return fetch(u).then(function(r){if(!r.ok){throw new Error(u);}return r.json();});}
-      Promise.all([getJ(CR+cf).catch(function(){return getJ(RR+cf);}), customElements.whenDefined('model-viewer')]).then(function(x){init(x[0]);},function(){/* sem 3D ainda: mostra a pagina normal */var w=document.getElementById('wrap'); if(w){w.style.visibility='visible';} holder.remove();});
+      Promise.all([getJ(CR+cf).catch(function(){return getJ(RR+cf);}), customElements.whenDefined('model-viewer')]).then(function(x){init(x[0]);},function(){/* sem 3D ainda: mostra a pagina normal */var w=document.getElementById('wrap'); if(w){w.style.visibility='visible';} document.body.classList.add('rm3d-show'); holder.remove();});
       function init(C){
       var stage=holder.querySelector('.rm3d-stage'), mv=stage.querySelector('model-viewer.rm3d-main'), mvAR=stage.querySelector('model-viewer.rm3d-arv');
       var notes=holder.querySelector('.rm3d-notes'), mont=holder.querySelector('.rm3d-mont'), mv2=mont.querySelector('model-viewer'), stepsBox=mont.querySelector('.rm3d-steps'), reqBox=mont.querySelector('.rm3d-req');
@@ -181,7 +181,7 @@
 
       /* ===== TESTE de design v2 (so com ?rmv2=1; Rodrigo 2026-12-01) ===== */
       /* Rodrigo 2026-12-01 aprovou o design v2: passa a ser o design de todas as paginas com 3D (?rmv2=0 mostra o antigo, so para comparar) */
-      var V2=!/[?&]rmv2=0/.test(location.search);
+      var V2=!/[?&]rmv2=0/.test(location.search); if(!V2){document.body.classList.add('rm3d-show');}
       if(V2){(function(){
         document.body.classList.add('rm3d-v2');
         try{var MVE=customElements.get('model-viewer'); if(MVE){MVE.minimumRenderScale=1;}}catch(e){}
