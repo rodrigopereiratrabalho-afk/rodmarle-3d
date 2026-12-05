@@ -236,7 +236,19 @@
    "Parafusaria em inox A2"
   ],
   "garantia": 20,
-  "size": "1900 mm"
+  "size": "1900 mm",
+  "sizes": [
+   {
+    "id": 16,
+    "l": "1500 mm",
+    "u": "/shop/conjunto-1a-1500mm-16"
+   },
+   {
+    "id": 54,
+    "l": "1900 mm",
+    "u": "/shop/conjunto-1a-1900mm-54"
+   }
+  ]
  },
  {
   "id": 84,
@@ -816,5 +828,136 @@
   ],
   "size": "Ø634 mm",
   "garantia": 5
+ },
+ {
+  "id": 16,
+  "file": "conjunto-1a-1500",
+  "name": "Conjunto 1A",
+  "orbit": "-30deg 68deg 6.6m",
+  "target": "0m 0.38m 0m",
+  "mode": "n",
+  "fp": [
+   [
+    0.5,
+    0.55,
+    -0.185,
+    -0.085
+   ],
+   [
+    0.5,
+    0.55,
+    0.085,
+    0.185
+   ],
+   [
+    0.5,
+    0.55,
+    -0.715,
+    -0.615
+   ],
+   [
+    0.5,
+    0.55,
+    -0.835,
+    -0.735
+   ],
+   [
+    0.5,
+    0.55,
+    0.735,
+    0.835
+   ],
+   [
+    0.5,
+    0.55,
+    0.615,
+    0.715
+   ],
+   [
+    -0.55,
+    -0.5,
+    -0.185,
+    -0.085
+   ],
+   [
+    -0.55,
+    -0.5,
+    0.085,
+    0.185
+   ],
+   [
+    -0.55,
+    -0.5,
+    -0.715,
+    -0.615
+   ],
+   [
+    -0.55,
+    -0.5,
+    -0.835,
+    -0.735
+   ],
+   [
+    -0.55,
+    -0.5,
+    0.735,
+    0.835
+   ],
+   [
+    -0.55,
+    -0.5,
+    0.615,
+    0.715
+   ]
+  ],
+  "hs": [
+   {
+    "p": "0 0.8 0",
+    "o": "-15deg 45deg 6m",
+    "t": "Tampo em plástico 100% reciclado",
+    "d": "Perfis com proteção UV. Não apodrecem, não lascam e não precisam de pintura nem verniz."
+   },
+   {
+    "p": "0.4 0.42 0.75",
+    "o": "20deg 60deg 5.5m",
+    "t": "Bancos integrados",
+    "d": "Os bancos fazem parte da estrutura da mesa. Até 6 pessoas."
+   }
+  ],
+  "no_fix": [],
+  "garantia": 20,
+  "mat": [
+   "Plástico 100% reciclado e reciclável",
+   "Parafusaria em inox A2"
+  ],
+  "size": "1500 mm",
+  "feet": [
+   [
+    -0.6,
+    -0.55,
+    -0.835,
+    0.835,
+    0.1
+   ],
+   [
+    0.55,
+    0.6,
+    -0.835,
+    0.835,
+    0.1
+   ]
+  ],
+  "sizes": [
+   {
+    "id": 16,
+    "l": "1500 mm",
+    "u": "/shop/conjunto-1a-1500mm-16"
+   },
+   {
+    "id": 54,
+    "l": "1900 mm",
+    "u": "/shop/conjunto-1a-1900mm-54"
+   }
+  ]
  }
 ]

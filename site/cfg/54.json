@@ -64,6 +64,18 @@
  ],
  "garantia": 20,
  "size": "1900 mm",
+ "sizes": [
+  {
+   "id": 16,
+   "l": "1500 mm",
+   "u": "/shop/conjunto-1a-1500mm-16"
+  },
+  {
+   "id": 54,
+   "l": "1900 mm",
+   "u": "/shop/conjunto-1a-1900mm-54"
+  }
+ ],
  "fix": [
   {
    "key": "n",

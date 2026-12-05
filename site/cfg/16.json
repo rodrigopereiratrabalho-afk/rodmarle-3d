@@ -1,0 +1,472 @@
+{
+ "file": "conjunto-1a-1500",
+ "name": "Conjunto 1A",
+ "orbit": "-30deg 68deg 6.6m",
+ "target": "0m 0.38m 0m",
+ "mode": "n",
+ "fp": [
+  [
+   0.5,
+   0.55,
+   -0.185,
+   -0.085
+  ],
+  [
+   0.5,
+   0.55,
+   0.085,
+   0.185
+  ],
+  [
+   0.5,
+   0.55,
+   -0.715,
+   -0.615
+  ],
+  [
+   0.5,
+   0.55,
+   -0.835,
+   -0.735
+  ],
+  [
+   0.5,
+   0.55,
+   0.735,
+   0.835
+  ],
+  [
+   0.5,
+   0.55,
+   0.615,
+   0.715
+  ],
+  [
+   -0.55,
+   -0.5,
+   -0.185,
+   -0.085
+  ],
+  [
+   -0.55,
+   -0.5,
+   0.085,
+   0.185
+  ],
+  [
+   -0.55,
+   -0.5,
+   -0.715,
+   -0.615
+  ],
+  [
+   -0.55,
+   -0.5,
+   -0.835,
+   -0.735
+  ],
+  [
+   -0.55,
+   -0.5,
+   0.735,
+   0.835
+  ],
+  [
+   -0.55,
+   -0.5,
+   0.615,
+   0.715
+  ]
+ ],
+ "hs": [
+  {
+   "p": "0 0.8 0",
+   "o": "-15deg 45deg 6m",
+   "t": "Tampo em plástico 100% reciclado",
+   "d": "Perfis com proteção UV. Não apodrecem, não lascam e não precisam de pintura nem verniz."
+  },
+  {
+   "p": "0.4 0.42 0.75",
+   "o": "20deg 60deg 5.5m",
+   "t": "Bancos integrados",
+   "d": "Os bancos fazem parte da estrutura da mesa. Até 6 pessoas."
+  }
+ ],
+ "no_fix": [],
+ "garantia": 20,
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Parafusaria em inox A2"
+ ],
+ "size": "1500 mm",
+ "sizes": [
+  {
+   "id": 16,
+   "l": "1500 mm",
+   "u": "/shop/conjunto-1a-1500mm-16"
+  },
+  {
+   "id": 54,
+   "l": "1900 mm",
+   "u": "/shop/conjunto-1a-1900mm-54"
+  }
+ ],
+ "fix": [
+  {
+   "key": "n",
+   "label": "Sem fixação",
+   "anim": "n",
+   "native": true,
+   "dropAt": 1,
+   "geo": {
+    "cov": [],
+    "fixS": [],
+    "mov": [],
+    "movS": []
+   },
+   "steps": [
+    "Escolher um piso firme e nivelado: betão, pavê ou terra bem compactada",
+    "Pousar o produto no sítio",
+    "Confirmar que fica nivelado e não abana"
+   ],
+   "req": [
+    "Quando faz sentido",
+    "Em espaços privados ou vigiados, ou quando quer poder mudar o produto de sítio.",
+    "Sem fixação o produto pode ser arrastado ou levado. Em espaços públicos recomendamos fixar ao chão.",
+    "Não precisa de obra nem de ferramentas."
+   ]
+  },
+  {
+   "key": "c",
+   "label": "Chumbada",
+   "anim": "c",
+   "native": false,
+   "dropAt": 1,
+   "geo": {
+    "cov": [
+     [
+      0.375,
+      0.675,
+      -0.4,
+      -0.002,
+      -0.28500000000000003,
+      0.014999999999999986
+     ],
+     [
+      0.375,
+      0.675,
+      -0.4,
+      -0.002,
+      -0.014999999999999986,
+      0.28500000000000003
+     ],
+     [
+      0.375,
+      0.675,
+      -0.4,
+      -0.002,
+      -0.8150000000000001,
+      -0.515
+     ],
+     [
+      0.375,
+      0.675,
+      -0.4,
+      -0.002,
+      -0.9349999999999999,
+      -0.6349999999999999
+     ],
+     [
+      0.375,
+      0.675,
+      -0.4,
+      -0.002,
+      0.6349999999999999,
+      0.9349999999999999
+     ],
+     [
+      0.375,
+      0.675,
+      -0.4,
+      -0.002,
+      0.515,
+      0.8150000000000001
+     ],
+     [
+      -0.675,
+      -0.375,
+      -0.4,
+      -0.002,
+      -0.28500000000000003,
+      0.014999999999999986
+     ],
+     [
+      -0.675,
+      -0.375,
+      -0.4,
+      -0.002,
+      -0.014999999999999986,
+      0.28500000000000003
+     ],
+     [
+      -0.675,
+      -0.375,
+      -0.4,
+      -0.002,
+      -0.8150000000000001,
+      -0.515
+     ],
+     [
+      -0.675,
+      -0.375,
+      -0.4,
+      -0.002,
+      -0.9349999999999999,
+      -0.6349999999999999
+     ],
+     [
+      -0.675,
+      -0.375,
+      -0.4,
+      -0.002,
+      0.6349999999999999,
+      0.9349999999999999
+     ],
+     [
+      -0.675,
+      -0.375,
+      -0.4,
+      -0.002,
+      0.515,
+      0.8150000000000001
+     ]
+    ],
+    "fixS": [],
+    "mov": [
+     [
+      0.5,
+      0.55,
+      -0.39,
+      0,
+      -0.185,
+      -0.085
+     ],
+     [
+      0.5,
+      0.55,
+      -0.39,
+      0,
+      0.085,
+      0.185
+     ],
+     [
+      0.5,
+      0.55,
+      -0.39,
+      0,
+      -0.715,
+      -0.615
+     ],
+     [
+      0.5,
+      0.55,
+      -0.39,
+      0,
+      -0.835,
+      -0.735
+     ],
+     [
+      0.5,
+      0.55,
+      -0.39,
+      0,
+      0.735,
+      0.835
+     ],
+     [
+      0.5,
+      0.55,
+      -0.39,
+      0,
+      0.615,
+      0.715
+     ],
+     [
+      -0.55,
+      -0.5,
+      -0.39,
+      0,
+      -0.185,
+      -0.085
+     ],
+     [
+      -0.55,
+      -0.5,
+      -0.39,
+      0,
+      0.085,
+      0.185
+     ],
+     [
+      -0.55,
+      -0.5,
+      -0.39,
+      0,
+      -0.715,
+      -0.615
+     ],
+     [
+      -0.55,
+      -0.5,
+      -0.39,
+      0,
+      -0.835,
+      -0.735
+     ],
+     [
+      -0.55,
+      -0.5,
+      -0.39,
+      0,
+      0.735,
+      0.835
+     ],
+     [
+      -0.55,
+      -0.5,
+      -0.39,
+      0,
+      0.615,
+      0.715
+     ]
+    ],
+    "movS": []
+   },
+   "steps": [
+    "Abrir uma cova de 30 x 30 cm com 40 cm de fundo debaixo de cada pé",
+    "Pousar o banco com os pés dentro das covas e nivelar",
+    "Encher as covas com betão até ao nível do chão",
+    "Deixar o betão ganhar presa antes de usar"
+   ],
+   "req": [
+    "O que é preciso",
+    "12 covas de 30 x 30 cm com 40 cm de fundo, uma em cada pé.",
+    "Na versão para chumbar, os pés são 40 cm mais compridos, para ficarem enterrados.",
+    "Betão para encher as covas."
+   ]
+  },
+  {
+   "key": "b",
+   "label": "Bucha + base de betão",
+   "anim": "b",
+   "native": false,
+   "dropAt": 1,
+   "fixAt": 3,
+   "zoom": [
+    "-0.575m 0.05m 0.000m",
+    "-60deg 55deg 2.2m"
+   ],
+   "geo": {
+    "cov": [
+     [
+      -0.725,
+      -0.42499999999999993,
+      -0.3,
+      -0.002,
+      -0.89,
+      0.89
+     ],
+     [
+      0.42499999999999993,
+      0.725,
+      -0.3,
+      -0.002,
+      -0.89,
+      0.89
+     ]
+    ],
+    "fixS": [
+     [
+      -0.581,
+      -0.569,
+      -0.07,
+      0.10800000000000001,
+      -0.741,
+      -0.729
+     ],
+     [
+      -0.59,
+      -0.5599999999999999,
+      0.1,
+      0.10300000000000001,
+      -0.75,
+      -0.72
+     ],
+     [
+      -0.581,
+      -0.569,
+      -0.07,
+      0.10800000000000001,
+      0.729,
+      0.741
+     ],
+     [
+      -0.59,
+      -0.5599999999999999,
+      0.1,
+      0.10300000000000001,
+      0.72,
+      0.75
+     ],
+     [
+      0.569,
+      0.581,
+      -0.07,
+      0.10800000000000001,
+      -0.741,
+      -0.729
+     ],
+     [
+      0.5599999999999999,
+      0.59,
+      0.1,
+      0.10300000000000001,
+      -0.75,
+      -0.72
+     ],
+     [
+      0.569,
+      0.581,
+      -0.07,
+      0.10800000000000001,
+      0.729,
+      0.741
+     ],
+     [
+      0.5599999999999999,
+      0.59,
+      0.1,
+      0.10300000000000001,
+      0.72,
+      0.75
+     ]
+    ],
+    "mov": [],
+    "movS": []
+   },
+   "steps": [
+    "Fazer uma base de betão com 30 cm de espessura debaixo de cada pé",
+    "Pousar o produto com cada pé em cima da sua base",
+    "Furar cada pé e o betão, 10 cm antes de cada ponta",
+    "Meter as buchas segmentadas M10 x 90 pelos furos, colocar anilha e porca e apertar"
+   ],
+   "req": [
+    "O que é preciso",
+    "2 bases de betão com 30 cm de espessura, uma debaixo de cada pé (30 x 178 cm).",
+    "4 buchas segmentadas M10 x 90, 2 em cada pé.",
+    "A bucha fica dentro do perfil do pé: sem cantoneiras nem ferragens de lado."
+   ]
+  }
+ ],
+ "fixDefault": "n"
+}

@@ -148,7 +148,7 @@ for p in json.load(open('products5.json')):
     if p['mode'] == 'b':
         opts = [sem_fixacao(p), chumbada_from_feet(p), bucha_native(p)]
     elif p['mode'] == 'n':
-        opts = [sem_fixacao(p), chumbada_from_plastic_legs(p), bucha_from_frames(p)]
+        opts = [sem_fixacao(p), chumbada_from_plastic_legs(p), bucha_through_feet(p) if p.get('feet') else bucha_from_frames(p)]
     else:
         opts = [sem_fixacao(p), chumbada_native(p), bucha_through_feet(p) if p.get('feet') else bucha_from_legs(p)]
     opts = [o for o in opts if o['key'] not in p.get('no_fix', [])]

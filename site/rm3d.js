@@ -295,7 +295,11 @@
             if(hero.parentNode!==top){grid.insertAdjacentElement('beforebegin',hero);}
             if(!pan.firstChild){
               var sl=el('div','rmx-slides'); pan.appendChild(sl);
-              var s1=el('div','rmx-slide on'); if(C.mat||(C.hs.length&&C.hs[0].m)){var fm=feats(); fm.classList.add('rmx-feats-m'); s1.appendChild(fm);} s1.appendChild(el('h3','rmx-h','Escolha a cor e a fixação')); s1.appendChild(el('div','rmx-cfgslot'));
+              var s1=el('div','rmx-slide on'); if(C.mat||(C.hs.length&&C.hs[0].m)){var fm=feats(); fm.classList.add('rmx-feats-m'); s1.appendChild(fm);} s1.appendChild(el('h3','rmx-h',C.sizes?'Escolha o tamanho, a cor e a fixação':'Escolha a cor e a fixação'));
+              /* tamanhos (Rodrigo 2026-12-05): cada tamanho e um produto do Odoo; os botoes levam a pagina de cada um */
+              if(C.sizes&&C.sizes.length>1){var szb=el('div','rmx-sizebox'); szb.appendChild(el('p','rmx-szlab','Tamanho')); var szr=el('div','rmx-sizes'); var pre=location.pathname.split('/shop/')[0];
+                C.sizes.forEach(function(z){var a=el('a','rmx-size'+(String(z.id)===holder.getAttribute('data-pid')?' on':''),z.l); a.href=pre+z.u; if(/ on$/.test(a.className)){a.setAttribute('aria-current','page');} szr.appendChild(a);}); szb.appendChild(szr); s1.appendChild(szb);}
+              s1.appendChild(el('div','rmx-cfgslot'));
               /* sem passo 2 (Rodrigo 2026-12-01): ao carregar em Fixacao abre uma janela pequena com os tipos de fixacao; o 3D mostra a montagem */
               var s2=el('div','rmx-fixpop'); s2.hidden=true; s2.setAttribute('role','dialog'); s2.setAttribute('aria-label','Tipos de fixação');
               var ph=el('div','rmx-pophead'); ph.appendChild(el('h3','rmx-h','Tipos de fixação')); var px=el('button','rmx-popx','×'); px.type='button'; px.setAttribute('aria-label','Fechar'); px.addEventListener('click',function(ev){ev.preventDefault(); goSlide(0);}); ph.appendChild(px); s2.appendChild(ph);
