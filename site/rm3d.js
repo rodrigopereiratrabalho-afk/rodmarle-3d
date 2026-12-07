@@ -284,7 +284,8 @@
         var zb=el('div','rmx-zoom'); [['+','Aproximar',0.85],['−','Afastar',1.18]].forEach(function(z){var b=el('button','',z[0]); b.type='button'; b.title=z[1]; b.setAttribute('aria-label',z[1]);
           b.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); var o=mv.getCameraOrbit(); mv.cameraOrbit=(o.theta*180/Math.PI).toFixed(2)+'deg '+(o.phi*180/Math.PI).toFixed(2)+'deg '+(o.radius*z[2]).toFixed(2)+'m';}); zb.appendChild(b);}); stage.appendChild(zb);
         tl.addEventListener('click',function(ev){var b=ev.target.closest('button'); if(!b){return;} ev.preventDefault(); ev.stopPropagation(); var g=b.getAttribute('data-g')||'p'; if(g==='b'){goSlide(0);}else if(g==='m'){goSlide(cur===1?0:1);}else if(g==='d'){if(cur===1){goSlide(0);} DIMON=!DIMON; syncTools();}else if(g==='mat'){if(cur===1){goSlide(0);} MATON=!MATON; stage.classList.toggle('rmx-nomat',!MATON); syncTools();}else{if(cur===1){goSlide(0);} setPessoa(!PWANT); syncTools();}},true);
-        FIXV2=function(){var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();} if(cur===1){playFrom(0);}else{goSlide(1);}};
+        /* escolher a fixacao nao abre a janela (Rodrigo 2026-12-07): so o botao 'Ver os tipos de fixacao' a abre; se ja estiver aberta, repete a simulacao */
+        FIXV2=function(){var fh=pan.querySelector('.rmx-fixh'); if(fh){fh.textContent='Como se fixa: '+(OPT.label||'').toLowerCase();} if(cur===1){playFrom(0);}};
         fixBtn.addEventListener('click',function(ev){ev.preventDefault();ev.stopImmediatePropagation(); setFix(!fixOn);},true);
         [].forEach.call(tl.querySelectorAll('button'),function(b){if(b!==fixBtn){b.addEventListener('click',function(ev){if(fixOn){setFix(false); if(b.getAttribute('data-g')==='b'){ev.preventDefault();ev.stopImmediatePropagation();}}},true);}});
         rs.addEventListener('click',function(){setFix(false);},true); chips.addEventListener('click',function(){setFix(false);},true);
@@ -374,7 +375,7 @@
       document.addEventListener('click',function(ev){
         var opt=ev.target.closest ? ev.target.closest('.rfp-dynamic-option') : null; if(!opt){return;}
         var grp=opt.closest('.rfp-dynamic-variant-group'); var lab=grp ? grp.querySelector('.rfp-config-label') : null;
-        if(lab){if(/fixa|fissag/i.test(lab.textContent)){var kk=fixKey(opt.textContent||''); if(kk){OPT=FX.filter(function(x){return x.key===kk;})[0]||OPT; fillSteps(); setCams(); if(ready2){var sc2=scn(mv2); if(sc2){try{buildBuried(sc2,OPT);}catch(e){}}}} if(FIXV2){FIXV2();}else{if(!mont.open){mont.open=true;}else{playFrom(0);}mont.scrollIntoView({behavior:'smooth',block:'center'});}}}
+        if(lab){if(/fixa|fissag/i.test(lab.textContent)){var kk=fixKey(opt.textContent||''); if(kk){OPT=FX.filter(function(x){return x.key===kk;})[0]||OPT; fillSteps(); setCams(); if(ready2){var sc2=scn(mv2); if(sc2){try{buildBuried(sc2,OPT);}catch(e){}}}} if(FIXV2){FIXV2();}else if(mont.open){playFrom(0);}}}
       });
       }
     })();

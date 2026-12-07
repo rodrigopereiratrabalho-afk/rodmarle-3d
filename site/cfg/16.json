@@ -145,214 +145,86 @@
    "geo": {
     "cov": [
      [
-      0.375,
-      0.675,
+      0.475,
+      0.775,
       -0.4,
       -0.002,
-      -0.28500000000000003,
-      0.014999999999999986
+      0.635,
+      0.935
      ],
      [
-      0.375,
-      0.675,
+      0.475,
+      0.775,
       -0.4,
       -0.002,
-      -0.014999999999999986,
-      0.28500000000000003
+      -0.935,
+      -0.635
      ],
      [
-      0.375,
-      0.675,
+      -0.775,
+      -0.475,
       -0.4,
       -0.002,
-      -0.8150000000000001,
-      -0.515
+      0.635,
+      0.935
      ],
      [
-      0.375,
-      0.675,
+      -0.775,
+      -0.475,
       -0.4,
       -0.002,
-      -0.9349999999999999,
-      -0.6349999999999999
-     ],
-     [
-      0.375,
-      0.675,
-      -0.4,
-      -0.002,
-      0.6349999999999999,
-      0.9349999999999999
-     ],
-     [
-      0.375,
-      0.675,
-      -0.4,
-      -0.002,
-      0.515,
-      0.8150000000000001
-     ],
-     [
-      -0.675,
-      -0.375,
-      -0.4,
-      -0.002,
-      -0.28500000000000003,
-      0.014999999999999986
-     ],
-     [
-      -0.675,
-      -0.375,
-      -0.4,
-      -0.002,
-      -0.014999999999999986,
-      0.28500000000000003
-     ],
-     [
-      -0.675,
-      -0.375,
-      -0.4,
-      -0.002,
-      -0.8150000000000001,
-      -0.515
-     ],
-     [
-      -0.675,
-      -0.375,
-      -0.4,
-      -0.002,
-      -0.9349999999999999,
-      -0.6349999999999999
-     ],
-     [
-      -0.675,
-      -0.375,
-      -0.4,
-      -0.002,
-      0.6349999999999999,
-      0.9349999999999999
-     ],
-     [
-      -0.675,
-      -0.375,
-      -0.4,
-      -0.002,
-      0.515,
-      0.8150000000000001
+      -0.935,
+      -0.635
      ]
     ],
     "fixS": [],
     "mov": [
      [
-      0.5,
-      0.55,
-      -0.39,
-      0,
-      -0.185,
-      -0.085
-     ],
-     [
-      0.5,
-      0.55,
-      -0.39,
-      0,
-      0.085,
-      0.185
-     ],
-     [
-      0.5,
-      0.55,
-      -0.39,
-      0,
-      -0.715,
-      -0.615
-     ],
-     [
-      0.5,
-      0.55,
-      -0.39,
-      0,
-      -0.835,
-      -0.735
-     ],
-     [
-      0.5,
-      0.55,
-      -0.39,
-      0,
+      0.6,
+      0.65,
+      -0.3,
+      0.1,
       0.735,
       0.835
      ],
      [
-      0.5,
-      0.55,
-      -0.39,
-      0,
-      0.615,
-      0.715
-     ],
-     [
-      -0.55,
-      -0.5,
-      -0.39,
-      0,
-      -0.185,
-      -0.085
-     ],
-     [
-      -0.55,
-      -0.5,
-      -0.39,
-      0,
-      0.085,
-      0.185
-     ],
-     [
-      -0.55,
-      -0.5,
-      -0.39,
-      0,
-      -0.715,
-      -0.615
-     ],
-     [
-      -0.55,
-      -0.5,
-      -0.39,
-      0,
+      0.6,
+      0.65,
+      -0.3,
+      0.1,
       -0.835,
       -0.735
      ],
      [
-      -0.55,
-      -0.5,
-      -0.39,
-      0,
+      -0.65,
+      -0.6,
+      -0.3,
+      0.1,
       0.735,
       0.835
      ],
      [
-      -0.55,
-      -0.5,
-      -0.39,
-      0,
-      0.615,
-      0.715
+      -0.65,
+      -0.6,
+      -0.3,
+      0.1,
+      -0.835,
+      -0.735
      ]
     ],
     "movS": []
    },
    "steps": [
-    "Abrir uma cova de 30 x 30 cm com 40 cm de fundo debaixo de cada pé",
-    "Pousar o banco com os pés dentro das covas e nivelar",
-    "Encher as covas com betão até ao nível do chão",
-    "Deixar o betão ganhar presa antes de usar"
+    "Abrir 4 covas de 30 x 30 cm com 40 cm de fundo, uma junto a cada ponta das bases",
+    "Aparafusar as 4 estacas do kit à face de fora das bases, 2 parafusos inox 5 x 80 em cada",
+    "Pousar o conjunto com as estacas dentro das covas e nivelar",
+    "Encher as covas com betão e deixar ganhar presa antes de usar"
    ],
    "req": [
     "O que é preciso",
-    "12 covas de 30 x 30 cm com 40 cm de fundo, uma em cada pé.",
-    "Na versão para chumbar, os pés são 40 cm mais compridos, para ficarem enterrados.",
-    "Betão para encher as covas."
+    "Kit de ancoragem (vendido à parte): 4 estacas em perfil 100 x 50 com 400 mm, que ficam 30 cm enterradas.",
+    "8 parafusos inox 5 x 80, 2 por estaca, incluídos no kit. O conjunto é o mesmo da versão amovível.",
+    "4 covas de 30 x 30 cm com 40 cm de fundo e betão para as encher."
    ]
   },
   {
@@ -458,12 +330,12 @@
     "Fazer uma base de betão com 30 cm de espessura debaixo de cada pé",
     "Pousar o produto com cada pé em cima da sua base",
     "Furar cada pé e o betão, 10 cm antes de cada ponta",
-    "Meter as buchas segmentadas M10 x 90 pelos furos, colocar anilha e porca e apertar"
+    "Meter as buchas segmentadas M10 x 160 pelos furos, colocar anilha e porca e apertar"
    ],
    "req": [
     "O que é preciso",
     "2 bases de betão com 30 cm de espessura, uma debaixo de cada pé (30 x 178 cm).",
-    "4 buchas segmentadas M10 x 90, 2 em cada pé.",
+    "4 buchas segmentadas M10 x 160, 2 em cada pé.",
     "A bucha fica dentro do perfil do pé: sem cantoneiras nem ferragens de lado."
    ]
   }
