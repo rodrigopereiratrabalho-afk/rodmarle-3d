@@ -47,6 +47,13 @@ def _star(c, ax, ro, ri, h, n=6):
         I.extend(tri)
     return P, N, I
 
+def hole(c, out, d):
+    """Furo escareado sem parafuso (Rodrigo 2026-12-08: 'nao me importo que nao haja parafusos mas pelo menos os furos'):
+    anel do escareado (cinza) + furo escuro no centro, rentes a face."""
+    ring = _prism(c, out, d, 0.0006, n=24)
+    core = _prism(c, out, d * 0.5, 0.0009, n=20)
+    return ring, core
+
 def fastener(c, out, d):
     """Parafuso de aglomerado, cabeca de embeber (rente ao perfil) com impressao torx.
     Devolve (geo da cabeca, geo da impressao)."""
@@ -132,7 +139,7 @@ def from_contacts(boxes, axes_long, minov=0.03):
                     res.append((np.array(e0), np.array(dneg, float), 0.006) if useA else (np.array(e1), np.array(dpos, float), 0.006))
     return res
 
-def build(items, boxes, ground=0.0):
+def build(items, boxes, ground=0.0, look="screw"):
     """Filtra saidas escondidas/duplicadas e devolve geometria (P,N,I) e numero de pecas."""
     keep = []
     for it in items:
@@ -143,6 +150,6 @@ def build(items, boxes, ground=0.0):
         keep.append((p, o, d))
     G = [[[], [], []], [[], [], []]]
     for p, o, d in keep:
-        for g, (pp, nn, ii) in zip(G, fastener(p, o, d)):
+        for g, (pp, nn, ii) in zip(G, (hole if look == "hole" else fastener)(p, o, d)):
             k = len(g[0]); g[0] += pp; g[1] += nn; g[2] += [x + k for x in ii]
     return [(g[0], g[1], None, g[2]) for g in G], len(keep)

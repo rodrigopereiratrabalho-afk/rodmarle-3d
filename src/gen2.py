@@ -104,12 +104,15 @@ if SCR:
         sel=[k for k,(w,n,i,g) in enumerate(BODIES) if g=='p' and vol(w,i)>0.8*np.prod(np.ptp(w,0))]
         items=SC.from_contacts([bx[k] for k in sel],[int(np.argmax(np.ptp(BODIES[k][0],0))) for k in sel])
     items+= [(np.array(s_[:3])/1000,np.array(s_[3:6],float),s_[6]/1000 if len(s_)>6 else 0.006) for s_ in cfg.get('screws_add',[])]
-    geos,nsc=SC.build(items,bx); print('parafusos',nsc)
+    LOOK=cfg.get('screw_look','screw'); geos,nsc=SC.build(items,bx,look=LOOK); print('parafusos',nsc)
     if nsc:
         for gk_,geo in zip(('s','t'),geos):
             g=groups[gk_]; k=len(g[0]); g[0].extend(geo[0]); g[1].extend(geo[1]); g[2].extend([x+k for x in geo[3]])
 prims=[]; primQ=None
 mT = mat("Torx", [0.06,0.06,0.06,1], 0.8)
+if cfg.get('screw_look')=='hole':
+    j['materials'][mS]['name']='Furo escareado'; j['materials'][mS]['pbrMetallicRoughness'].update({"baseColorFactor":[0.045,0.045,0.047,1],"metallicFactor":0.0,"roughnessFactor":0.7})
+    j['materials'][mT]['name']='Furo'; j['materials'][mT]['pbrMetallicRoughness'].update({"baseColorFactor":[0.004,0.004,0.004,1],"roughnessFactor":1.0})
 for k,m in (('p',mP),('s',mS),('q',mP),('t',mT)):
     P,N,I=groups[k]
     if not P: continue
