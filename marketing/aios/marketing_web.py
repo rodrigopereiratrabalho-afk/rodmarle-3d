@@ -128,7 +128,7 @@ def _reels() -> list[dict]:
                 continue
             est = base or ("rejeitado" if j.get("rejected") else "aprovado" if j.get("approved") else "por_aprovar")
             alvo = ", ".join({"instagram": "Instagram", "facebook": "Facebook"}.get(t, t) for t in j.get("targets") or [])
-            out.append({"tipo": "reel", "chave": f"reel:{rid}", "ref": rid, "ficheiro": str(f), "titulo": rid.replace("-", " ").capitalize(),
+            out.append({"tipo": "reel", "chave": f"reel:{rid}", "ref": rid, "ficheiro": str(f), "titulo": j.get("title") or ((j.get("caption") or "").splitlines() or [rid])[0][:90],
                         "texto": j.get("caption") or "", "quando": _utc(j.get("publish_at")), "canais": alvo, "estado": est,
                         "media": f"/marketing/media/reel/{rid}", "hash": _hash(j.get("caption"), j.get("publish_at"), j.get("video_url"), j.get("targets")),
                         "erro": j.get("last_error") or ""})
@@ -142,8 +142,12 @@ def _odoo_itens(desde: datetime | None = None) -> tuple[list[dict], str]:
     itens, avisos = [], []
     try:
         od = _odoo()
-        contas = {int(a["id"]): a.get("name") or "" for a in _lista(od.chamar("odoo_search_read", model="social.account", domain=[],
-                                                                                 fields=["id", "name", "media_type"], limit=50))}
+        nomes_media = {"facebook": "Facebook", "instagram": "Instagram", "linkedin": "LinkedIn", "youtube": "YouTube", "twitter": "X"}
+        contas = {}
+        for a in _lista(od.chamar("odoo_search_read", model="social.account", domain=[], fields=["id", "name", "media_type"], limit=50)):
+            mt = a.get("media_type")
+            mt = mt[1] if isinstance(mt, list) and len(mt) > 1 else mt
+            contas[int(a["id"])] = nomes_media.get(str(mt or "").lower(), str(mt or a.get("name") or ""))
         dom = [["state", "in", ["draft", "scheduled", "posting", "posted"]]]
         for p in _lista(od.chamar("odoo_search_read", model="social.post", domain=dom, limit=200, order="id desc",
                                   fields=["id", "message", "state", "scheduled_date", "published_date", "account_ids", "image_ids", "has_post_errors"])):
@@ -202,7 +206,7 @@ def contagem(con) -> int:
         return _CONT["n"]
     try:
         itens, _ = recolher(con)
-        n = sum(1 for i in itens if i["estado"] == "por_aprovar")
+        n = sum(1 for i in itens if i["estado"] == "por_aprovar" and i["quando"])
     except Exception:
         n = 0
     _CONT.update(em=agora, n=n)
@@ -253,7 +257,8 @@ def pagina_aprovar(con, aviso: str = "") -> str:
     itens, desconhecido = recolher(con)
     agora = datetime.now(timezone.utc)
     chave = lambda i: (i["quando"] or agora + timedelta(days=3650))
-    pend = sorted([i for i in itens if i["estado"] == "por_aprovar"], key=chave)
+    pend = sorted([i for i in itens if i["estado"] == "por_aprovar" and i["quando"]], key=chave)
+    sem_data = [i for i in itens if i["estado"] == "por_aprovar" and not i["quando"]]
     alt = sorted([i for i in itens if i["estado"] == "alteracao"], key=chave)
     agend = sorted([i for i in itens if i["estado"] == "aprovado"], key=chave)
     falh = [i for i in itens if i["estado"] == "falhou"]
@@ -264,6 +269,8 @@ def pagina_aprovar(con, aviso: str = "") -> str:
             + (f"<h2>Falhou ({len(falh)})</h2>" + "".join(_cartao(i) for i in falh) if falh else "")
             + f"<h2>À tua espera ({len(pend)})</h2>" + ("".join(_cartao(i) for i in pend) or "<p class=vazio>Nada à tua espera. 👍</p>")
             + (f"<h2>Alterações pedidas ({len(alt)})</h2>" + "".join(_cartao(i) for i in alt) if alt else "")
+            + (f"<details class=antigos><summary>Rascunhos antigos sem data ({len(sem_data)}): rejeita os que já não servem</summary>"
+               + "".join(_cartao(i) for i in sem_data) + "</details>" if sem_data else "")
             + (f"<details class=antigos><summary>Aprovado e agendado ({len(agend)})</summary>" + "".join(_cartao(i) for i in agend) + "</details>" if agend else "")
             + f"<p><a href='{R_CAL}'>Ver tudo no calendário →</a></p>")
 
@@ -301,8 +308,8 @@ def pagina_calendario(con, mes: str = "") -> str:
               f"<a class=botao href='{R_CAL}?mes={seg.year}-{seg.month:02d}'>→</a></div>"
             + f"<p class='m mk-leg'>🎬 reel · 🖼️ publicação · ✉️ email &nbsp; {leg}</p>"
             + "<div style='overflow-x:auto'><table class=mk-cal><tr>" + "".join(f"<th>{d}</th>" for d in DIAS) + "</tr>" + "".join(linhas) + "</table></div>"
-            + (f"<h3>Por aprovar e ainda sem data ({len(sem_data)})</h3>" + "".join(
-                f"<p><a href='{R_APROVAR}#{E(i['chave'])}'>{ICONE[i['tipo']]} {E(i['titulo'])}</a></p>" for i in sem_data) if sem_data else ""))
+            + (f"<details><summary>Rascunhos sem data ({len(sem_data)})</summary>" + "".join(
+                f"<p><a href='{R_APROVAR}#{E(i['chave'])}'>{ICONE[i['tipo']]} {E(i['titulo'])}</a></p>" for i in sem_data) + "</details>" if sem_data else ""))
 
 
 # --- ações -------------------------------------------------------------------------------------------------------------------
