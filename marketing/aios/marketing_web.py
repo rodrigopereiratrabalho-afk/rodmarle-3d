@@ -31,7 +31,9 @@ LX = ZoneInfo("Europe/Lisbon")
 PUB = Path(os.getenv("SOCIAL_PUBLISHER_BASE", "/opt/rodmarle/social-publisher"))
 CACHE = Path(__file__).resolve().parents[1] / "dados" / "marketing_cache"
 R_APROVAR, R_CAL, R_ACAO = "/marketing/aprovar", "/marketing/calendario", "/marketing/aprovar/acao"
-T_APROVAR, T_CAL = "Por aprovar", "Calendário"
+R_GERAL, R_RES, R_EMAILS, R_EDITAR = "/marketing/geral", "/marketing/resultados", "/marketing/emails", "/marketing/aprovar/editar"
+T_APROVAR, T_CAL, T_GERAL, T_RES, T_EMAILS = "Por aprovar", "Calendário", "Visão geral", "Resultados", "Emails"
+REDES = {"facebook": "Facebook", "instagram": "Instagram", "linkedin": "LinkedIn", "youtube": "YouTube", "twitter": "X"}
 ID_OK = re.compile(r"[A-Za-z0-9._-]{1,120}")
 MESES = ["", "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 DIAS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
@@ -62,6 +64,17 @@ CSS = """
 .mk-cal a.fa{background:#f7c9c9}.mk-cal a.re{background:#eee;text-decoration:line-through}
 .mk-nav{display:flex;gap:10px;align-items:center;margin:0 0 10px}.mk-leg span{margin-right:10px}
 @media(max-width:720px){.mk-cal td{height:64px;font-size:.7rem}}
+.mk-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 16px}
+.mk-kpis a,.mk-kpis div{background:var(--sup);border:1px solid var(--linha);border-radius:var(--raio-p,10px);padding:10px 12px;color:inherit}
+.mk-kpis b{display:block;font-size:1.45rem}.mk-kpis span{color:var(--txt2);font-size:.82rem}
+.mk-al{border-left:4px solid var(--aviso,#e0a100);background:var(--sup);border-radius:8px;padding:8px 12px;margin:0 0 8px}
+.mk-al.erro{border-left-color:var(--erro,#d33)}.mk-al.ok{border-left-color:var(--acento,#2a8)}
+.mk-tab{width:100%;border-collapse:collapse;font-size:.88rem}.mk-tab th,.mk-tab td{border-top:1px solid var(--linha);padding:6px 8px;text-align:left;vertical-align:top}
+.mk-tab td.n{text-align:right;white-space:nowrap}.mk-ag h3{margin:14px 0 6px;font-size:.95rem}
+.mk-ag a{display:block;padding:6px 10px;border-radius:8px;margin:0 0 6px;color:#1d2a2e!important}
+.mk-ag a.pa{background:#fde7c4}.mk-ag a.al{background:#e8defc}.mk-ag a.ap{background:#cfe8f5}.mk-ag a.pu{background:#cdeccf}.mk-ag a.fa{background:#f7c9c9}.mk-ag a.re{background:#eee}
+.mk-ed input,.mk-ed textarea{width:100%;margin:4px 0 8px;font:inherit;color:inherit;background:transparent;border:1px solid var(--linha);border-radius:8px;padding:8px}
+.mk-ed textarea{min-height:160px}
 """
 
 
@@ -232,7 +245,16 @@ def _botoes(it: dict) -> str:
                 f"<input type=hidden name=hash value='{E(it['hash'])}'><input type=hidden name=acao value='{acao}'>{caixa}"
                 f"<button class='{classe}'>{E(rotulo)}</button></form>")
     if it["estado"] in ("por_aprovar", "alteracao"):
-        return ("<div class=mk-bts>" + f("aprovar", "✓ Aprovar", "ok")
+        q = it["quando"].astimezone(LX).strftime("%Y-%m-%dT%H:%M") if it["quando"] else ""
+        rot_txt = "Assunto do email" if it["tipo"] == "email" else "Texto da publicação"
+        val_txt = it["titulo"] if it["tipo"] == "email" else it["texto"]
+        campo = (f"<input name=texto value='{E(val_txt)}' required>" if it["tipo"] == "email"
+                 else f"<textarea name=texto required>{E(val_txt)}</textarea>")
+        editar = (f"<details><summary class=botao>✏️ Editar texto e data</summary><form class=mk-ed method=post action='{R_EDITAR}'>"
+                  f"<input type=hidden name=chave value='{E(it['chave'])}'><input type=hidden name=hash value='{E(it['hash'])}'>"
+                  f"<label class=d>{rot_txt}</label>{campo}<label class=d>Dia e hora (Lisboa)</label>"
+                  f"<input type=datetime-local name=quando value='{q}' required><button>Guardar</button></form></details>")
+        return ("<div class=mk-bts>" + f("aprovar", "✓ Aprovar", "ok") + editar
                 + f"<details><summary class=botao>✎ Pedir alteração</summary>{f('alterar', 'Enviar pedido', '', True)}</details>"
                 + f("rejeitar", "✕ Rejeitar", "nao") + "</div>")
     if it["estado"] == "aprovado" and it["tipo"] == "reel":
@@ -303,11 +325,17 @@ def pagina_calendario(con, mes: str = "") -> str:
             tds.append(f"<td class='{cls}'><div class=n>{d.day}</div>{evs}</td>")
         linhas.append("<tr>" + "".join(tds) + "</tr>")
     leg = "".join(f"<span><span class='mk-tag {c}'>{E(r)}</span></span>" for r, c in EST.values())
+    agenda = []
+    for d in sorted(k for k in por_dia if k.year == a and k.month == m):
+        agenda.append(f"<h3>{DIAS[d.weekday()]} {d.day}/{d.month}</h3>" + "".join(
+            f"<a class='{EST[i['estado']][1]}' href='{R_APROVAR}#{E(i['chave'])}'>{ICONE[i['tipo']]} <b>{E(i['quando'].astimezone(LX).strftime('%H:%M'))}</b> "
+            f"{E(i['titulo'][:90])} <span class=m>({E(EST[i['estado']][0])} · {E(i['canais'])})</span></a>" for i in sorted(por_dia[d], key=lambda i: i["quando"])))
     return (f"<style>{CSS}</style>" + (f"<p class=aviso>{E(desconhecido)}</p>" if desconhecido else "")
             + f"<div class=mk-nav><a class=botao href='{R_CAL}?mes={ant.year}-{ant.month:02d}'>←</a><h2 style='margin:0'>{MESES[m].capitalize()} {a}</h2>"
               f"<a class=botao href='{R_CAL}?mes={seg.year}-{seg.month:02d}'>→</a></div>"
             + f"<p class='m mk-leg'>🎬 reel · 🖼️ publicação · ✉️ email &nbsp; {leg}</p>"
             + "<div style='overflow-x:auto'><table class=mk-cal><tr>" + "".join(f"<th>{d}</th>" for d in DIAS) + "</tr>" + "".join(linhas) + "</table></div>"
+            + "<h2>Agenda do mês</h2><div class=mk-ag>" + ("".join(agenda) or "<p class=m>Nada neste mês.</p>") + "</div>"
             + (f"<details><summary>Rascunhos sem data ({len(sem_data)})</summary>" + "".join(
                 f"<p><a href='{R_APROVAR}#{E(i['chave'])}'>{ICONE[i['tipo']]} {E(i['titulo'])}</a></p>" for i in sem_data) + "</details>" if sem_data else ""))
 
@@ -436,6 +464,204 @@ def media_email(mid: int) -> str:
     return f"<!doctype html><meta charset=utf-8><base target=_blank><h3 style='font-family:sans-serif'>{E(r[0].get('subject') or '')}</h3>" + str(r[0].get("body_html") or "")
 
 
+
+# --- editar no cartão ------------------------------------------------------------------------------------------------------
+
+def editar(con, chave: str, h: str, texto: str, quando: str) -> str:
+    texto = (texto or "").replace("\r\n", "\n").strip()
+    if not texto:
+        raise ValueError("o texto não pode ficar vazio")
+    try:
+        q = datetime.fromisoformat(quando).replace(tzinfo=LX).astimezone(timezone.utc)
+    except (TypeError, ValueError):
+        raise ValueError("data inválida")
+    if q < datetime.now(timezone.utc) + timedelta(minutes=10):
+        raise ValueError("escolhe uma data e hora no futuro (pelo menos daqui a 10 minutos)")
+    itens, _ = recolher(con)
+    it = next((i for i in itens if i["chave"] == chave), None)
+    if not it:
+        raise ValueError("já não encontro este item")
+    if it["hash"] != h:
+        raise ValueError("o conteúdo mudou desde que o abriste: vê outra vez antes de editar")
+    if it["estado"] not in ("por_aprovar", "alteracao"):
+        raise ValueError("só se edita o que ainda não foi aprovado")
+    odoo_q = q.strftime("%Y-%m-%d %H:%M:%S")
+    if it["tipo"] == "reel":
+        f = Path(it["ficheiro"])
+        j = json.loads(f.read_text(encoding="utf-8"))
+        j["caption"], j["publish_at"] = texto[:2200], q.strftime("%Y-%m-%dT%H:%M:%SZ")
+        _escrever_json(f, j)
+    elif it["tipo"] == "post":
+        _odoo().chamar("odoo_write", model="social.post", ids=[it["ref"]],
+                       values={"message": texto, "scheduled_date": odoo_q, "post_method": "scheduled"})
+    else:
+        _odoo().chamar("odoo_write", model="mailing.mailing", ids=[it["ref"]],
+                       values={"subject": texto[:200], "schedule_date": odoo_q, "schedule_type": "scheduled"})
+    garantir(con)
+    con.execute("INSERT INTO marketing_decisoes (chave, acao, nota, hash, resultado, em) VALUES (?,?,?,?,?,?)",
+                (chave, "editar", texto[:2000], h, f"editado para {_lx(q)}", datetime.now(timezone.utc).isoformat(timespec="seconds")))
+    con.commit()
+    _CONT["em"] = None
+    return f"Guardado. Fica para {_lx(q)}. Vê como ficou e carrega em Aprovar quando estiver bem."
+
+
+# --- visão geral, resultados e emails ----------------------------------------------------------------------------------------
+
+def _m2o(v):
+    return v[1] if isinstance(v, list) and len(v) > 1 else (v or "")
+
+
+def _contas() -> list[dict]:
+    out = []
+    for a in _lista(_odoo().chamar("odoo_search_read", model="social.account", domain=[], limit=50,
+                                   fields=["id", "name", "media_type", "audience", "engagement", "stats_link", "is_media_disconnected"])):
+        mt = str(_m2o(a.get("media_type")) if isinstance(a.get("media_type"), list) else a.get("media_type") or "").lower()
+        if mt in REDES:
+            out.append({"id": a["id"], "rede": REDES[mt], "nome": a.get("name") or "", "seguidores": a.get("audience") or 0,
+                        "interacoes": a.get("engagement") or 0, "link": a.get("stats_link") or "", "desligada": bool(a.get("is_media_disconnected"))})
+    return out
+
+
+def _publicador() -> dict:
+    env = PUB / ".env"
+    chaves = set()
+    try:
+        for l in env.read_text(encoding="utf-8").splitlines():
+            k, _, v = l.partition("=")
+            if v.strip():
+                chaves.add(k.strip())
+    except OSError:
+        pass
+    log = PUB / "cron.log"
+    ultima = datetime.fromtimestamp(log.stat().st_mtime, timezone.utc) if log.is_file() else None
+    return {"ligado": {"META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_USER_ID"} <= chaves, "ultima": ultima}
+
+
+def _mailings() -> list[dict]:
+    return _lista(_odoo().chamar("odoo_search_read", model="mailing.mailing", domain=[["mailing_type", "=", "mail"]], limit=60, order="id desc",
+                                 fields=["id", "subject", "state", "schedule_date", "sent_date", "contact_list_ids", "expected", "sent", "delivered",
+                                         "opened", "clicked", "replied", "bounced", "failed", "opened_ratio", "replied_ratio", "bounced_ratio",
+                                         "clicks_ratio", "received_ratio", "crm_lead_count", "sale_quotation_count"]))
+
+
+def pagina_geral(con) -> str:
+    agora = datetime.now(timezone.utc)
+    itens, desconhecido = recolher(con)
+    pend = [i for i in itens if i["estado"] == "por_aprovar" and i["quando"]]
+    prox7 = sorted([i for i in itens if i["quando"] and agora <= i["quando"] <= agora + timedelta(days=7)
+                    and i["estado"] not in ("rejeitado",)], key=lambda i: i["quando"])
+    feitos30 = [i for i in itens if i["estado"] == "publicado" and i["quando"] and i["quando"] >= agora - timedelta(days=30)]
+    alertas = []
+    try:
+        contas = _contas()
+    except Exception as ex:  # noqa: BLE001
+        contas, alertas = [], [("erro", f"Não consegui ler as redes sociais no Odoo ({type(ex).__name__}): números das redes DESCONHECIDOS.")]
+    for c in contas:
+        if c["desligada"]:
+            alertas.append(("erro", f"A conta {c['rede']} está desligada do Odoo: volta a ligá-la em Marketing Social → Configuração."))
+    pub = _publicador()
+    reels_aprov = [i for i in itens if i["tipo"] == "reel" and i["estado"] == "aprovado"]
+    if not pub["ligado"]:
+        alertas.append(("erro" if reels_aprov else "", "Os reels ainda não saem sozinhos: falta ligar a app Meta (token, ID da página e do Instagram)."
+                        + (f" Tens {len(reels_aprov)} reel(s) aprovado(s) à espera disso." if reels_aprov else "")))
+    for i in itens:
+        if i["estado"] == "falhou":
+            alertas.append(("erro", f"Falhou: {i['titulo'][:70]} ({i['canais']})."))
+        if i["estado"] in ("por_aprovar", "alteracao") and i["quando"] and i["quando"] < agora:
+            alertas.append(("", f"Ficou por aprovar e a data já passou: {i['titulo'][:70]} ({_lx(i['quando'])}). Edita a data ou rejeita."))
+    agendados = [i for i in itens if i["estado"] == "aprovado" and i["quando"] and i["quando"] >= agora]
+    vazios = [d for d in range(1, 8) if not any(i["quando"].astimezone(LX).date() == (agora + timedelta(days=d)).astimezone(LX).date()
+                                                 for i in itens if i["quando"] and i["estado"] in ("aprovado", "por_aprovar"))]
+    if len(vazios) >= 4:
+        alertas.append(("", f"Nos próximos 7 dias há {len(vazios)} dias sem nada nas redes. O ideal são 3 publicações por semana."))
+    if desconhecido:
+        alertas.append(("erro", desconhecido))
+    try:
+        mails = _mailings()
+    except Exception:
+        mails = []
+    m30 = [m for m in mails if m.get("state") == "done" and _utc(m.get("sent_date")) and _utc(m.get("sent_date")) >= agora - timedelta(days=60)]
+    env, abe, cli, resp = (sum(int(m.get(k) or 0) for m in m30) for k in ("sent", "opened", "clicked", "replied"))
+    kpis = "".join(f"<a href='{E(c['link'] or '#')}' target=_blank rel=noopener><b>{c['seguidores']:,}</b><span>seguidores {E(c['rede'])}</span></a>".replace(",", ".")
+                   for c in contas)
+    kpis += (f"<a href='{R_APROVAR}'><b>{len(pend)}</b><span>à tua espera</span></a>"
+             f"<a href='{R_CAL}'><b>{len(agendados)}</b><span>aprovados e agendados</span></a>"
+             f"<a href='{R_RES}'><b>{len(feitos30)}</b><span>publicados/enviados (30 dias)</span></a>"
+             f"<a href='{R_EMAILS}'><b>{env}</b><span>emails enviados (60 dias) · {abe} abertos · {cli} cliques · {resp} respostas no Odoo</span></a>")
+    al = "".join(f"<div class='mk-al {c}'>{'⚠️' if c == 'erro' else '👉'} {E(t)}</div>" for c, t in alertas) or "<div class='mk-al ok'>✓ Tudo em ordem.</div>"
+    ag = "".join(f"<a class='{EST[i['estado']][1]}' href='{R_APROVAR}#{E(i['chave'])}'>{ICONE[i['tipo']]} <b>{E(DIAS[i['quando'].astimezone(LX).weekday()] + i['quando'].astimezone(LX).strftime(' %d/%m %H:%M'))}</b> · "
+                 f"{E(i['titulo'][:80])} <span class=m>({E(EST[i['estado']][0])} · {E(i['canais'])})</span></a>" for i in prox7)
+    estado_pub = ("✓ ligado" if pub["ligado"] else "✕ falta a app Meta") + (f" · última verificação {_lx(pub['ultima'])}" if pub["ultima"] else "")
+    return (f"<style>{CSS}</style><p class=sub>O painel do marketing: o que está à tua espera, o que vai sair e como está a correr. "
+            "O trabalho faz-se no Odoo, no servidor e nas redes; aqui vês e decides.</p>"
+            f"<div class=mk-kpis>{kpis}</div><h2>Alertas</h2>{al}"
+            f"<h2>Próximos 7 dias</h2><div class=mk-ag>{ag or '<p class=m>Nada marcado.</p>'}</div>"
+            f"<p class=m>Publicador de reels (Facebook/Instagram): {E(estado_pub)}.</p>")
+
+
+def pagina_resultados(con) -> str:
+    od = _odoo()
+    lives = _lista(od.chamar("odoo_search_read", model="social.live.post", domain=[["state", "in", ["posted", "failed"]]], limit=200, order="id desc",
+                             fields=["id", "post_id", "account_id", "state", "engagement", "live_post_link", "failure_reason", "create_date", "media_type"]))
+    pids = sorted({int(l["post_id"][0]) for l in lives if isinstance(l.get("post_id"), list)})
+    posts = {int(p["id"]): p for p in _lista(od.chamar("odoo_read", model="social.post", ids=pids,
+                                                         fields=["id", "message", "published_date", "click_count", "leads_opportunities_count"]))} if pids else {}
+    contas = {}
+    try:
+        contas = {c["id"]: c["rede"] for c in _contas()}
+    except Exception:
+        pass
+    por_rede: dict[str, list] = {}
+    linhas = []
+    for l in lives:
+        rede = contas.get(_m2o(l.get("account_id")) and l["account_id"][0], "") or REDES.get(str(l.get("media_type") or ""), str(l.get("media_type") or ""))
+        p = posts.get(l["post_id"][0] if isinstance(l.get("post_id"), list) else 0, {})
+        por_rede.setdefault(rede, []).append(l)
+        quando = _utc(p.get("published_date") or l.get("create_date"))
+        estado = "✓" if l.get("state") == "posted" else "⚠️ " + E((l.get("failure_reason") or "falhou")[:120])
+        link = f"<a href='{E(l['live_post_link'])}' target=_blank rel=noopener>abrir</a>" if l.get("live_post_link") else ""
+        linhas.append(f"<tr><td>{E(_lx(quando))}</td><td>{E(rede)}</td><td>{E(((p.get('message') or '').splitlines() or [''])[0][:80])}</td>"
+                      f"<td class=n>{int(l.get('engagement') or 0)}</td><td class=n>{int(p.get('click_count') or 0)}</td>"
+                      f"<td class=n>{int(p.get('leads_opportunities_count') or 0)}</td><td>{estado} {link}</td></tr>")
+    resumo = "".join(f"<div><b>{len(v)}</b><span>{E(k)}: publicações · {sum(int(x.get('engagement') or 0) for x in v)} interações</span></div>"
+                     for k, v in sorted(por_rede.items()))
+    reels = [i for i in _reels() if i["estado"] in ("publicado", "falhou")]
+    rl = "".join(f"<tr><td>{E(_lx(i['quando']))}</td><td>{E(i['canais'])}</td><td>🎬 {E(i['titulo'][:80])}</td><td class=n>—</td><td class=n>—</td>"
+                 f"<td class=n>—</td><td>{'✓' if i['estado'] == 'publicado' else '⚠️ ' + E(i.get('erro') or 'falhou')}</td></tr>" for i in reels)
+    return (f"<style>{CSS}</style><p class=sub>Tudo o que já saiu nas redes, com as interações (gostos, comentários, partilhas) e os cliques "
+            "nos links. Os números vêm do Odoo, que os atualiza sozinho.</p>"
+            + (f"<div class=mk-kpis>{resumo}</div>" if resumo else "")
+            + ("<div style='overflow-x:auto'><table class=mk-tab><tr><th>Quando</th><th>Rede</th><th>Publicação</th><th>Interações</th>"
+               f"<th>Cliques</th><th>Contactos</th><th></th></tr>{''.join(linhas)}{rl}</table></div>" if (linhas or rl)
+               else "<p class=vazio>Ainda não saiu nenhuma publicação pelo Odoo. Assim que aprovares as que estão à espera, os resultados aparecem aqui.</p>"))
+
+
+def pagina_emails(con) -> str:
+    od = _odoo()
+    mails = _mailings()
+    listas = _lista(od.chamar("odoo_search_read", model="mailing.list", domain=[], limit=50, fields=["id", "name", "contact_count", "is_public"]))
+    nomes_l = {int(l["id"]): l.get("name") or "" for l in listas}
+    pct = lambda v: f"{float(v or 0):.0f}%"
+    linhas = []
+    for m in mails:
+        st = {"draft": "rascunho", "in_queue": "agendada", "sending": "a enviar", "done": "enviada"}.get(m.get("state"), m.get("state"))
+        quando = _utc(m.get("sent_date") if m.get("state") == "done" else m.get("schedule_date"))
+        ls = ", ".join(nomes_l.get(int(x), str(x)) for x in (m.get("contact_list_ids") or []))
+        if m.get("state") == "done":
+            nums = (f"<td class=n>{m.get('sent') or 0}</td><td class=n>{m.get('delivered') or 0}</td><td class=n>{m.get('opened') or 0} ({pct(m.get('opened_ratio'))})</td>"
+                    f"<td class=n>{m.get('clicked') or 0}</td><td class=n>{m.get('replied') or 0}</td><td class=n>{m.get('bounced') or 0}</td>")
+        else:
+            nums = f"<td class=n>{m.get('expected') or 0} previstos</td><td></td><td></td><td></td><td></td><td></td>"
+        linhas.append(f"<tr><td>{E(_lx(quando))}</td><td><a href='/marketing/media/email/{int(m['id'])}' target=_blank>{E(m.get('subject') or '')}</a>"
+                      f"<div class=m>{E(ls)}</div></td><td>{E(st)}</td>{nums}</tr>")
+    tl = "".join(f"<tr><td>{E(l.get('name') or '')}</td><td class=n>{int(l.get('contact_count') or 0)}</td></tr>" for l in listas)
+    return (f"<style>{CSS}</style><p class=sub>Campanhas de email do Odoo (saem de ai@rodmarle.com, as respostas chegam a geral@). "
+            "Atenção: as respostas que chegam à caixa geral@ não contam aqui; o Claude lê-as e traz os contactos à parte.</p>"
+            "<div style='overflow-x:auto'><table class=mk-tab><tr><th>Quando</th><th>Campanha</th><th>Estado</th><th>Enviados</th><th>Entregues</th>"
+            f"<th>Abertos</th><th>Cliques</th><th>Respostas</th><th>Devolvidos</th></tr>{''.join(linhas)}</table></div>"
+            f"<h2>Listas de contactos</h2><table class=mk-tab><tr><th>Lista</th><th>Contactos</th></tr>{tl}</table>")
+
+
 # --- instalação --------------------------------------------------------------------------------------------------------------
 
 def bloco_inicio(con) -> str:
@@ -499,6 +725,35 @@ def instalar(app, rt, segredo: str, sessao_segundos: int, aprovador: str = "rodr
             corpo = _erro(exc)
         return moldura(T_CAL, corpo)
 
+    for rota, titulo, fn in ((R_GERAL, T_GERAL, pagina_geral), (R_RES, T_RES, pagina_resultados), (R_EMAILS, T_EMAILS, pagina_emails)):
+        def _vista(req: Request, _t=titulo, _f=fn):
+            if not sessao_ok(req):
+                return RedirectResponse("/login", status_code=303)
+            try:
+                corpo = _f(rt.repo.con)
+            except Exception as exc:  # noqa: BLE001
+                corpo = _erro(exc)
+            return moldura(_t, corpo)
+        app.add_api_route(rota, _vista, methods=["GET"], response_class=HTMLResponse)
+
+    @app.post(R_EDITAR)
+    async def mk_editar(req: Request):
+        if not sessao_ok(req):
+            return RedirectResponse("/login", status_code=303)
+        f = {k: str(v) for k, v in (await req.form()).items()}
+        chave = f.get("chave", "")[:140]
+        try:
+            msg, recusado = editar(rt.repo.con, chave, f.get("hash", "")[:40], f.get("texto", "")[:5000], f.get("quando", "")[:20]), None
+        except ValueError as exc:
+            msg, recusado = f"Não guardado: {exc}", str(exc)
+        except Exception as exc:  # noqa: BLE001
+            msg, recusado = f"Não guardado: {type(exc).__name__}: {str(exc)[:160]}", type(exc).__name__
+        try:
+            rt.repo.auditar(None, "controlcenter", {"evento": "marketing_editar", "chave": chave, "recusado": recusado}, ator=aprovador)
+        except Exception:
+            pass
+        return RedirectResponse(R_APROVAR + "?aviso=" + urllib.parse.quote(msg[:280]) + "#" + urllib.parse.quote(chave), status_code=303)
+
     @app.post(R_ACAO)
     async def mk_acao(req: Request):
         if not sessao_ok(req):
@@ -556,10 +811,11 @@ def instalar_menu() -> None:
     from . import inicio
     for k, (nome, tabs) in list(dp.DEPARTAMENTOS.items()):
         if nome == "Marketing":
-            novos = [(R_APROVAR, T_APROVAR), (R_CAL, T_CAL)]
-            dp.DEPARTAMENTOS[k] = (nome, novos + [t for t in tabs if t[0] not in (R_APROVAR, R_CAL)])
-            dp.PAGINAS.setdefault(T_APROVAR, (k, R_APROVAR))
-            dp.PAGINAS.setdefault(T_CAL, (k, R_CAL))
+            novos = [(R_GERAL, T_GERAL), (R_APROVAR, T_APROVAR), (R_CAL, T_CAL), (R_RES, T_RES), (R_EMAILS, T_EMAILS)]
+            rotas = {r for r, _ in novos}
+            dp.DEPARTAMENTOS[k] = (nome, novos + [t for t in tabs if t[0] not in rotas])
+            for r, t in novos:
+                dp.PAGINAS.setdefault(t, (k, r))
     if getattr(inicio, "_MARKETING_INSTALADO", False):
         return
     ini_orig = inicio.pagina_inicio
