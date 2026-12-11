@@ -3,31 +3,79 @@
  "name": "Conjunto 1A",
  "orbit": "-30deg 68deg 7.4m",
  "target": "0m 0.38m 0m",
- "mode": "c",
+ "mode": "n",
  "fp": [
   [
-   -0.75,
-   -0.7,
-   -0.615,
-   -0.515
+   0.7,
+   0.75,
+   -0.185,
+   -0.085
   ],
   [
    0.7,
    0.75,
-   -0.615,
-   -0.515
-  ],
-  [
-   -0.75,
-   -0.7,
-   0.515,
-   0.615
+   0.085,
+   0.185
   ],
   [
    0.7,
    0.75,
-   0.515,
-   0.615
+   -0.715,
+   -0.615
+  ],
+  [
+   0.7,
+   0.75,
+   -0.835,
+   -0.735
+  ],
+  [
+   0.7,
+   0.75,
+   0.735,
+   0.835
+  ],
+  [
+   0.7,
+   0.75,
+   0.615,
+   0.715
+  ],
+  [
+   -0.75,
+   -0.7,
+   -0.185,
+   -0.085
+  ],
+  [
+   -0.75,
+   -0.7,
+   0.085,
+   0.185
+  ],
+  [
+   -0.75,
+   -0.7,
+   -0.715,
+   -0.615
+  ],
+  [
+   -0.75,
+   -0.7,
+   -0.835,
+   -0.735
+  ],
+  [
+   -0.75,
+   -0.7,
+   0.735,
+   0.835
+  ],
+  [
+   -0.75,
+   -0.7,
+   0.615,
+   0.715
   ]
  ],
  "hs": [
@@ -42,20 +90,6 @@
    "o": "20deg 60deg 5.5m",
    "t": "Bancos integrados",
    "d": "Os bancos fazem parte da estrutura da mesa. Até 6 pessoas."
-  },
-  {
-   "p": "-0.725 0.15 -0.565",
-   "n": "-1 0 0",
-   "o": "-60deg 75deg 5m",
-   "t": "Pés para chumbar",
-   "d": "Os 4 pés ficam enterrados 40 cm em betão."
-  },
-  {
-   "p": "0.725 0.42 0.565",
-   "n": "1 0 0",
-   "o": "50deg 70deg 4.8m",
-   "t": "Parafusaria em inox A2",
-   "d": "Fixações em aço inox AISI 304, que não enferrujam."
   }
  ],
  "mat": [
@@ -76,12 +110,13 @@
    "u": "/shop/conjunto-1a-1900mm-54"
   }
  ],
+ "no_fix": [],
  "fix": [
   {
    "key": "n",
    "label": "Sem fixação",
    "anim": "n",
-   "native": false,
+   "native": true,
    "dropAt": 1,
    "geo": {
     "cov": [],
@@ -98,99 +133,99 @@
     "Quando faz sentido",
     "Em espaços privados ou vigiados, ou quando quer poder mudar o produto de sítio.",
     "Sem fixação o produto pode ser arrastado ou levado. Em espaços públicos recomendamos fixar ao chão.",
-    "O produto vai sem a parte dos pés que fica enterrada."
+    "Não precisa de obra nem de ferramentas."
    ]
   },
   {
    "key": "c",
    "label": "Chumbada",
    "anim": "c",
-   "native": true,
-   "steps": [
-    "Marcar e abrir as covas: 30 x 30 cm e 40 cm de fundo",
-    "Pousar o conjunto com os pés dentro das covas e nivelar",
-    "Encher as covas com betão",
-    "Deixar o betão ganhar presa antes de usar"
-   ],
-   "req": [
-    "O que é preciso",
-    "4 covas de 30 x 30 cm com 40 cm de fundo, uma em cada pé.",
-    "Betão para encher as covas.",
-    "Os pés ficam enterrados 40 cm."
-   ],
+   "native": false,
    "dropAt": 1,
    "geo": {
     "cov": [
      [
-      -0.875,
-      -0.575,
+      0.675,
+      0.975,
       -0.4,
       -0.002,
-      -0.715,
-      -0.4149999999999999
+      0.635,
+      0.935
      ],
      [
-      0.575,
-      0.875,
+      0.675,
+      0.975,
       -0.4,
       -0.002,
-      -0.715,
-      -0.4149999999999999
+      -0.935,
+      -0.635
      ],
      [
-      -0.875,
-      -0.575,
+      -0.975,
+      -0.675,
       -0.4,
       -0.002,
-      0.4149999999999999,
-      0.715
+      0.635,
+      0.935
      ],
      [
-      0.575,
-      0.875,
+      -0.975,
+      -0.675,
       -0.4,
       -0.002,
-      0.4149999999999999,
-      0.715
+      -0.935,
+      -0.635
      ]
     ],
     "fixS": [],
     "mov": [
      [
-      -0.75,
-      -0.7,
-      -0.39,
-      0,
-      -0.615,
-      -0.515
+      0.8,
+      0.85,
+      -0.3,
+      0.1,
+      0.735,
+      0.835
      ],
      [
-      0.7,
-      0.75,
-      -0.39,
-      0,
-      -0.615,
-      -0.515
+      0.8,
+      0.85,
+      -0.3,
+      0.1,
+      -0.835,
+      -0.735
      ],
      [
-      -0.75,
-      -0.7,
-      -0.39,
-      0,
-      0.515,
-      0.615
+      -0.85,
+      -0.8,
+      -0.3,
+      0.1,
+      0.735,
+      0.835
      ],
      [
-      0.7,
-      0.75,
-      -0.39,
-      0,
-      0.515,
-      0.615
+      -0.85,
+      -0.8,
+      -0.3,
+      0.1,
+      -0.835,
+      -0.735
      ]
     ],
     "movS": []
-   }
+   },
+   "steps": [
+    "Abrir 4 covas de 30 x 30 cm com 40 cm de fundo, uma junto a cada ponta das bases",
+    "Aparafusar as 4 estacas do kit à face de fora das bases, 2 parafusos inox 5 x 80 em cada",
+    "Pousar o conjunto com as estacas dentro das covas e nivelar",
+    "Encher as covas com betão e deixar ganhar presa antes de usar"
+   ],
+   "req": [
+    "O que é preciso",
+    "Kit de ancoragem (vendido à parte): 4 estacas em perfil 100 x 50 com 400 mm, que ficam 30 cm enterradas.",
+    "8 parafusos inox 5 x 80, 2 por estaca, incluídos no kit. O conjunto é o mesmo da versão amovível.",
+    "4 covas de 30 x 30 cm com 40 cm de fundo e betão para as encher."
+   ]
   },
   {
    "key": "b",
@@ -200,159 +235,110 @@
    "dropAt": 1,
    "fixAt": 3,
    "zoom": [
-    "-0.725m 0.05m -0.565m",
-    "-60deg 60deg 1.8m"
+    "-0.775m 0.05m 0.000m",
+    "-60deg 55deg 2.2m"
    ],
    "geo": {
     "cov": [
      [
       -0.925,
-      -0.5249999999999999,
+      -0.625,
       -0.3,
       -0.002,
-      -0.7649999999999999,
-      -0.36499999999999994
+      -0.89,
+      0.89
      ],
      [
-      0.5249999999999999,
+      0.625,
       0.925,
       -0.3,
       -0.002,
-      -0.7649999999999999,
-      -0.36499999999999994
-     ],
-     [
-      -0.925,
-      -0.5249999999999999,
-      -0.3,
-      -0.002,
-      0.36499999999999994,
-      0.7649999999999999
-     ],
-     [
-      0.5249999999999999,
-      0.925,
-      -0.3,
-      -0.002,
-      0.36499999999999994,
-      0.7649999999999999
+      -0.89,
+      0.89
      ]
     ],
     "fixS": [
      [
-      -0.791,
-      -0.779,
-      -0.09,
-      0.015,
-      -0.571,
-      -0.5589999999999999
+      -0.781,
+      -0.769,
+      -0.07,
+      0.10800000000000001,
+      -0.741,
+      -0.729
      ],
      [
-      0.779,
-      0.791,
-      -0.09,
-      0.015,
-      -0.571,
-      -0.5589999999999999
+      -0.79,
+      -0.76,
+      0.1,
+      0.10300000000000001,
+      -0.75,
+      -0.72
      ],
      [
-      -0.791,
-      -0.779,
-      -0.09,
-      0.015,
-      0.5589999999999999,
-      0.571
+      -0.781,
+      -0.769,
+      -0.07,
+      0.10800000000000001,
+      0.729,
+      0.741
      ],
      [
-      0.779,
-      0.791,
-      -0.09,
-      0.015,
-      0.5589999999999999,
-      0.571
+      -0.79,
+      -0.76,
+      0.1,
+      0.10300000000000001,
+      0.72,
+      0.75
+     ],
+     [
+      0.769,
+      0.781,
+      -0.07,
+      0.10800000000000001,
+      -0.741,
+      -0.729
+     ],
+     [
+      0.76,
+      0.79,
+      0.1,
+      0.10300000000000001,
+      -0.75,
+      -0.72
+     ],
+     [
+      0.769,
+      0.781,
+      -0.07,
+      0.10800000000000001,
+      0.729,
+      0.741
+     ],
+     [
+      0.76,
+      0.79,
+      0.1,
+      0.10300000000000001,
+      0.72,
+      0.75
      ]
     ],
     "mov": [],
-    "movS": [
-     [
-      -0.754,
-      -0.75,
-      0,
-      0.1,
-      -0.605,
-      -0.5249999999999999
-     ],
-     [
-      -0.81,
-      -0.75,
-      0,
-      0.004,
-      -0.605,
-      -0.5249999999999999
-     ],
-     [
-      0.75,
-      0.754,
-      0,
-      0.1,
-      -0.605,
-      -0.5249999999999999
-     ],
-     [
-      0.75,
-      0.81,
-      0,
-      0.004,
-      -0.605,
-      -0.5249999999999999
-     ],
-     [
-      -0.754,
-      -0.75,
-      0,
-      0.1,
-      0.5249999999999999,
-      0.605
-     ],
-     [
-      -0.81,
-      -0.75,
-      0,
-      0.004,
-      0.5249999999999999,
-      0.605
-     ],
-     [
-      0.75,
-      0.754,
-      0,
-      0.1,
-      0.5249999999999999,
-      0.605
-     ],
-     [
-      0.75,
-      0.81,
-      0,
-      0.004,
-      0.5249999999999999,
-      0.605
-     ]
-    ]
+    "movS": []
    },
    "steps": [
-    "Fazer uma base de betão de 40 x 40 cm com 30 cm de espessura debaixo de cada pé",
-    "Aparafusar uma cantoneira em L em aço a cada pé e pousar o produto",
-    "Furar o betão pelo furo de cada cantoneira",
-    "Colocar as buchas segmentadas M10 x 90, anilha e porca e apertar"
+    "Fazer uma base de betão com 30 cm de espessura debaixo de cada pé",
+    "Pousar o produto com cada pé em cima da sua base",
+    "Furar cada pé e o betão, 10 cm antes de cada ponta",
+    "Meter as buchas segmentadas M10 x 160 pelos furos, colocar anilha e porca e apertar"
    ],
    "req": [
     "O que é preciso",
-    "4 bases de betão de 40 x 40 cm com 30 cm de espessura, uma debaixo de cada pé.",
-    "4 cantoneiras em L em aço, aparafusadas aos pés.",
-    "4 buchas segmentadas M10 x 90, uma por cantoneira."
+    "2 bases de betão com 30 cm de espessura, uma debaixo de cada pé (30 x 178 cm).",
+    "4 buchas segmentadas M10 x 160, 2 em cada pé.",
+    "A bucha fica dentro do perfil do pé: sem cantoneiras nem ferragens de lado."
    ]
   }
  ],
- "fixDefault": "c"
+ "fixDefault": "n"
 }

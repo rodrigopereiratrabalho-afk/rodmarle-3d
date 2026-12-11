@@ -164,31 +164,79 @@
   "name": "Conjunto 1A",
   "orbit": "-30deg 68deg 7.4m",
   "target": "0m 0.38m 0m",
-  "mode": "c",
+  "mode": "n",
   "fp": [
    [
-    -0.75,
-    -0.7,
-    -0.615,
-    -0.515
+    0.7,
+    0.75,
+    -0.185,
+    -0.085
    ],
    [
     0.7,
     0.75,
-    -0.615,
-    -0.515
-   ],
-   [
-    -0.75,
-    -0.7,
-    0.515,
-    0.615
+    0.085,
+    0.185
    ],
    [
     0.7,
     0.75,
-    0.515,
-    0.615
+    -0.715,
+    -0.615
+   ],
+   [
+    0.7,
+    0.75,
+    -0.835,
+    -0.735
+   ],
+   [
+    0.7,
+    0.75,
+    0.735,
+    0.835
+   ],
+   [
+    0.7,
+    0.75,
+    0.615,
+    0.715
+   ],
+   [
+    -0.75,
+    -0.7,
+    -0.185,
+    -0.085
+   ],
+   [
+    -0.75,
+    -0.7,
+    0.085,
+    0.185
+   ],
+   [
+    -0.75,
+    -0.7,
+    -0.715,
+    -0.615
+   ],
+   [
+    -0.75,
+    -0.7,
+    -0.835,
+    -0.735
+   ],
+   [
+    -0.75,
+    -0.7,
+    0.735,
+    0.835
+   ],
+   [
+    -0.75,
+    -0.7,
+    0.615,
+    0.715
    ]
   ],
   "hs": [
@@ -203,33 +251,7 @@
     "o": "20deg 60deg 5.5m",
     "t": "Bancos integrados",
     "d": "Os bancos fazem parte da estrutura da mesa. Até 6 pessoas."
-   },
-   {
-    "p": "-0.725 0.15 -0.565",
-    "n": "-1 0 0",
-    "o": "-60deg 75deg 5m",
-    "t": "Pés para chumbar",
-    "d": "Os 4 pés ficam enterrados 40 cm em betão."
-   },
-   {
-    "p": "0.725 0.42 0.565",
-    "n": "1 0 0",
-    "o": "50deg 70deg 4.8m",
-    "t": "Parafusaria em inox A2",
-    "d": "Fixações em aço inox AISI 304, que não enferrujam."
    }
-  ],
-  "steps": [
-   "Marcar e abrir as covas: 30 x 30 cm e 40 cm de fundo",
-   "Pousar o conjunto com os pés dentro das covas e nivelar",
-   "Encher as covas com betão",
-   "Deixar o betão ganhar presa antes de usar"
-  ],
-  "req": [
-   "O que é preciso",
-   "4 covas de 30 x 30 cm com 40 cm de fundo, uma em cada pé.",
-   "Betão para encher as covas.",
-   "Os pés ficam enterrados 40 cm."
   ],
   "mat": [
    "Plástico 100% reciclado e reciclável",
@@ -248,6 +270,23 @@
     "l": "1900 mm",
     "u": "/shop/conjunto-1a-1900mm-54"
    }
+  ],
+  "no_fix": [],
+  "feet": [
+   [
+    -0.8,
+    -0.75,
+    -0.835,
+    0.835,
+    0.1
+   ],
+   [
+    0.75,
+    0.8,
+    -0.835,
+    0.835,
+    0.1
+   ]
   ]
  },
  {
