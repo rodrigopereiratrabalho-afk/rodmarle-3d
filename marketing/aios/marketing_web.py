@@ -47,16 +47,17 @@ CSS = """
 .mk-it video,.mk-it img{width:100%;max-height:520px;object-fit:contain;background:#000;border-radius:8px}
 .mk-it iframe{width:100%;height:420px;border:1px solid var(--linha);border-radius:8px;background:#fff}
 .mk-it .t{font-weight:600;font-size:1.02rem}.mk-it .d{color:var(--txt2);font-size:.88rem;margin:2px 0 8px}
-.mk-it .tx{white-space:pre-wrap;font-size:.92rem;background:var(--fundo,#f5f9fa);border-radius:8px;padding:10px;max-height:320px;overflow:auto}
+.mk-it .tx{white-space:pre-wrap;font-size:.95rem;line-height:1.45;background:transparent;color:inherit;border:1px solid var(--linha);border-radius:8px;padding:10px;max-height:320px;overflow:auto}
 .mk-bts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:flex-start}.mk-bts form{margin:0}
 .mk-bts details summary{cursor:pointer;list-style:none}.mk-bts textarea{width:100%;min-height:70px;margin:6px 0}
-.mk-tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--linha);margin-right:6px}
+.mk-tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;background:var(--linha);color:inherit;margin-right:6px}
+.mk-tag.pa,.mk-tag.al,.mk-tag.ap,.mk-tag.pu,.mk-tag.fa,.mk-tag.re{color:#1d2a2e;font-weight:600}
 .mk-tag.pa{background:#fde7c4}.mk-tag.al{background:#e8defc}.mk-tag.ap{background:#cfe8f5}.mk-tag.pu{background:#cdeccf}.mk-tag.fa{background:#f7c9c9}.mk-tag.re{background:#e4e4e4}
 .mk-cal{width:100%;border-collapse:collapse;table-layout:fixed}.mk-cal th{font-size:.8rem;color:var(--txt2);padding:4px}
 .mk-cal td{vertical-align:top;border:1px solid var(--linha);height:96px;padding:4px;font-size:.78rem;overflow:hidden}
 .mk-cal td.fora{background:transparent;opacity:.45}.mk-cal td.hoje{outline:2px solid var(--acento)}
-.mk-cal .n{font-weight:600;font-size:.8rem}.mk-cal a.ev{display:block;margin:2px 0;padding:2px 4px;border-radius:4px;color:inherit;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-cal .n{font-weight:600;font-size:.8rem}.mk-cal a.ev{display:block;margin:2px 0;padding:2px 4px;border-radius:4px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1d2a2e!important}
 .mk-cal a.pa{background:#fde7c4}.mk-cal a.al{background:#e8defc}.mk-cal a.ap{background:#cfe8f5}.mk-cal a.pu{background:#cdeccf}
 .mk-cal a.fa{background:#f7c9c9}.mk-cal a.re{background:#eee;text-decoration:line-through}
 .mk-nav{display:flex;gap:10px;align-items:center;margin:0 0 10px}.mk-leg span{margin-right:10px}
