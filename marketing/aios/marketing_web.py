@@ -641,6 +641,7 @@ def pagina_emails(con) -> str:
     mails = _mailings()
     listas = _lista(od.chamar("odoo_search_read", model="mailing.list", domain=[], limit=50, fields=["id", "name", "contact_count", "is_public"]))
     nomes_l = {int(l["id"]): l.get("name") or "" for l in listas}
+    tam_l = {int(l["id"]): int(l.get("contact_count") or 0) for l in listas}
     pct = lambda v: f"{float(v or 0):.0f}%"
     linhas = []
     for m in mails:
@@ -651,7 +652,8 @@ def pagina_emails(con) -> str:
             nums = (f"<td class=n>{m.get('sent') or 0}</td><td class=n>{m.get('delivered') or 0}</td><td class=n>{m.get('opened') or 0} ({pct(m.get('opened_ratio'))})</td>"
                     f"<td class=n>{m.get('clicked') or 0}</td><td class=n>{m.get('replied') or 0}</td><td class=n>{m.get('bounced') or 0}</td>")
         else:
-            nums = f"<td class=n>{m.get('expected') or 0} previstos</td><td></td><td></td><td></td><td></td><td></td>"
+            alvo = m.get("expected") or sum(tam_l.get(int(x), 0) for x in (m.get("contact_list_ids") or []))
+            nums = f"<td class=n>~{alvo} contactos nas listas</td><td></td><td></td><td></td><td></td><td></td>"
         linhas.append(f"<tr><td>{E(_lx(quando))}</td><td><a href='/marketing/media/email/{int(m['id'])}' target=_blank>{E(m.get('subject') or '')}</a>"
                       f"<div class=m>{E(ls)}</div></td><td>{E(st)}</td>{nums}</tr>")
     tl = "".join(f"<tr><td>{E(l.get('name') or '')}</td><td class=n>{int(l.get('contact_count') or 0)}</td></tr>" for l in listas)
