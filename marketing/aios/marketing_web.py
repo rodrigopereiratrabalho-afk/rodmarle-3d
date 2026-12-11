@@ -13,7 +13,6 @@ Aprovar faz:
   email  -> mailing.mailing.action_put_in_queue no Odoo (o Odoo envia a partir da data marcada).
 Instalado a partir de app.criar_app (dentro de try: se falhar, o resto do Control Center fica igual).
 """
-from __future__ import annotations
 
 import base64
 import calendar
