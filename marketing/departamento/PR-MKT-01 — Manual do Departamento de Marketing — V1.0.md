@@ -31,7 +31,7 @@ O marketing é um departamento do AIOS (sistema de vários agentes da Rodmarle).
 Regras dos papéis:
 - Nada sai para fora (email, publicação, anúncio pago, resposta a cliente) sem o papel 4.
 - O Rodrigo só vê trabalho que já passou os papéis 2 e 3. Não recebe rascunhos por verificar.
-- Pedidos de aprovação são feitos no **Control Center**, não por mensagens soltas no chat.
+- Pedidos de aprovação são feitos no **Control Center**, não por mensagens soltas no chat. Exceção temporária: os rascunhos de resposta da ai@ ainda não aparecem no Control Center; até lá, o controlo diário avisa o Rodrigo na thread do marketing e ele aprova o envio a partir da ai@.
 - Trabalho interno de baixo risco (preparar rascunhos, medir, organizar, corrigir datas de rascunhos) avança sem aprovação, mas passa sempre pelos papéis 1 a 3.
 
 ### Donos de cada área (papel 1)
@@ -69,8 +69,8 @@ O **Control Center do AIOS** é a base: é lá que se vê tudo e se aprova tudo.
 1. Chega à geral@ (email, formulário do site, resposta a campanha).
 2. **Faz:** em 1 dia útil, a tarefa diária "Pedidos novos na geral@" prepara rascunho de resposta na ai@ (com fotos e ficha, se prometidos) e regista o pedido no CRM do Odoo.
 3. **Verifica:** confirma que ninguém já respondeu, que os anexos estão lá, sem WhatsApp do Rodrigo, sem marcas de fornecedores.
-4. **Consolida** na fila do Control Center. **Aprova:** Rodrigo.
-5. **Meta: resposta em 48 horas a 100 % dos pedidos.** Pedido aceite pelo cliente (quer pagar) é prioridade máxima e vai ao Rodrigo no mesmo dia.
+4. **Consolida** na fila do Control Center (exceção temporária na secção 2 para os rascunhos da ai@). **Aprova:** Rodrigo.
+5. **Meta: resposta em 48 horas úteis a 100 % dos pedidos** (um pedido de sexta à tarde é tratado na segunda de manhã). Pedido aceite pelo cliente (quer pagar) é prioridade máxima e vai ao Rodrigo no mesmo dia.
 
 ### 4.2 Campanha por email
 1. **Faz:** texto (dor → cura → prova → pedido), lista, anexo (ficha comercial), data.
@@ -103,7 +103,7 @@ Cadência de conteúdos (meta): 3 posts por semana em Facebook e Instagram, 1 po
 
 | Indicador | Meta | Valor a 13/12/2026 |
 |---|---|---|
-| Pedidos respondidos em 48 h | 100 % | Em 60 dias: 26 pedidos, 16 respondidos (62 %), 9 deles em até 4 dias; 10 sem resposta (mais 1 inscrição no site sem contacto) |
+| Pedidos respondidos em 48 horas úteis | 100 % | Em 60 dias: 26 pedidos, 16 respondidos (62 %), 9 deles em até 4 dias; 10 sem resposta (mais 1 inscrição no site sem contacto) |
 | Estacas vendidas por mês | 1 camião (≈ 2 200) a partir de fevereiro | ≈ 1 700 vendidas (2 clientes, novembro/dezembro) |
 | Pedidos por mês, por categoria (a partir de janeiro) | Mobiliário 4 · Pérgulas 2 · Sinalética 3 orçamentos · Perfis 8 · Vedações 2 orçamentos e 1 adjudicação por trimestre · Entidades públicas 10 contactos / 3 pedidos | Sem medição: CRM parado desde 27/10 |
 | Emails: taxa de devolução | abaixo de 5 % | 9,1 % (campanhas de 10/11) |
@@ -128,7 +128,7 @@ Toda a peça é recusada se falhar um destes pontos:
 ## 7. Auditoria semanal (obrigatória)
 
 Todas as sextas, a tarefa "Auditoria semanal do marketing" verifica, com dados reais e sem enviar nem publicar nada:
-1. **Pedidos:** pedidos na geral@ sem resposta há mais de 48 h; pedidos aceites à espera.
+1. **Pedidos:** pedidos na geral@ sem resposta há mais de 48 horas úteis; pedidos aceites à espera.
 2. **Emails Odoo:** rascunhos com data passada; campanhas que somadas passam 240 num dia; emails que falharam; devoluções.
 3. **Social:** posts com data passada; posts publicados vs. planeados; erros de publicação; contas desligadas.
 4. **Publicador e Control Center:** chave presente, reels na fila, falhas; páginas do Control Center a responder; aprovações feitas.

@@ -84,7 +84,7 @@ Primeira auditoria completa do departamento. Feita só com leituras e testes que
 ## Decisões do Rodrigo (só estas)
 
 1. Responder já ao Luís S. (IBAN e entrega) e à reclamação de A. Mata.
-2. Aprovar no Control Center os emails de 15 a 18/12 e os posts de 14 a 27/12, **até domingo 14/12 às 17h** (o primeiro post sai a 14/12 às 18h e os primeiros emails a 15/12 às 9h). O que não for aprovado a tempo é remarcado pela auditoria.
+2. Aprovar no Control Center os emails de 15 a 18/12 e os posts de 14 a 27/12, **até segunda-feira 14/12 às 17h** (o primeiro post sai a 14/12 às 18h e os primeiros emails a 15/12 às 9h). O que não for aprovado a tempo é remarcado pela auditoria.
 3. Assinar o Postiz e enviar a chave, para os reels saírem (o pedido de decisão com as 3 opções já foi enviado a 13/12).
 4. Autorizar apagar os 3 rascunhos antigos com WhatsApp na ai@.
 5. Site Wix: autorizar o botão "Pedir orçamento" no início e nas estacas, o novo título e descrição da página inicial e a instalação do Google Analytics 4.
@@ -101,6 +101,7 @@ Primeira auditoria completa do departamento. Feita só com leituras e testes que
 | P1 | Pôr fichas e fotos na pasta de anexos do servidor | Thread das estacas |
 | P1 | Pôr a chave do publicador e testar (depois da decisão 3) | Thread das estacas |
 | P2 | Mostrar no Control Center o estado de cada trabalho por papel (Faz, Verifica, Consolida, Aprova) | Thread das estacas (dona do Control Center de marketing) |
+| P2 | Mostrar os rascunhos de resposta da ai@ na fila "Por aprovar" do Control Center (hoje o controlo diário avisa na thread) | Thread das estacas (dona do Control Center de marketing) |
 | P2 | Triagem do CRM: 1.º estágio, tarefas em atraso, pedidos de teste | Tarefa de categorias |
 | P2 | Google Analytics 4 com o evento "pedido de orçamento" e Search Console (depois das decisões 5 e 9) | Este departamento |
 | P3 | Ligar geral@ e formulários ao Odoo (depois das decisões 7 e 8) | Este departamento |
