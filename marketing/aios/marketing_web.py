@@ -153,6 +153,11 @@ def registar_papel(con, chave: str, papel: str, estado: str, autor: str, nota: s
         raise ValueError("uma devolução leva sempre a nota com as correções")
     itens, _ = recolher(con)
     it = next((i for i in itens if i["chave"] == chave), None)
+    if not it and chave.startswith("resposta:"):   # rascunho da ai@ que ainda não está na fila do marketing: entra com o 1.º papel
+        from . import pedidos_web as pw
+        reg = pw.rascunhos().get(chave.split(":", 1)[1])
+        if reg:
+            it = {"chave": chave, "hash": reg.get("sha256", ""), "papeis": {"faz": {"autor": "Claude (ai@)"}}}
     if not it:
         raise ValueError(f"não encontro o item {chave}")
     h = h or it["hash"]
@@ -279,8 +284,11 @@ def _destinatarios(od, m: dict) -> int | None:
 
 # --- recolha: rascunhos de resposta da ai@ (os mesmos do Comercial › Pedidos e do Telegram) ------------------------------------
 
-def _respostas(con) -> list[dict]:
+def _respostas(con, assuntos_campanhas: set) -> list[dict]:
+    """Só os rascunhos do marketing: os que um agente registou com um papel (Faz/Verifica/Consolida) ou as respostas a uma
+    campanha de email. Os da contabilidade e de outros departamentos ficam no Comercial › Pedidos e no Telegram."""
     from . import pedidos_web as pw
+    pap = _papeis(con)
     drafts = pw.rascunhos()
     try:
         from . import rascunhos_vivos as rv
@@ -291,6 +299,9 @@ def _respostas(con) -> list[dict]:
     for did, reg in drafts.items():
         h = reg.get("sha256", "")
         if not h or pw._usado_telegram(con, did, h):
+            continue
+        assunto = re.sub(r"^\s*((re|res|fw|fwd|enc)\s*:\s*)+", "", reg.get("subject") or "", flags=re.I).strip().lower()
+        if f"resposta:{did}" not in pap and assunto not in assuntos_campanhas:
             continue
         ult = pw._ultimo(con, did)
         est, erro = "por_aprovar", ""
@@ -314,7 +325,7 @@ def recolher(con) -> tuple[list[dict], str]:
     itens, aviso = _odoo_itens()
     itens += _reels()
     try:
-        itens += _respostas(con)
+        itens += _respostas(con, {(i["titulo"] or "").strip().lower() for i in itens if i["tipo"] == "email"})
     except Exception as ex:  # noqa: BLE001
         aviso = (aviso + " " if aviso else "") + f"Não consegui ler os rascunhos da ai@ ({type(ex).__name__}): ficam DESCONHECIDOS, não vazios."
     dec = _decisoes(con)
