@@ -131,7 +131,7 @@ Todas as sextas, a tarefa "Auditoria semanal do marketing" verifica, com dados r
 1. **Pedidos:** pedidos na geral@ sem resposta há mais de 48 horas úteis; pedidos aceites à espera.
 2. **Emails Odoo:** rascunhos com data passada; campanhas que somadas passam 240 num dia; emails que falharam; devoluções.
 3. **Social:** posts com data passada; posts publicados vs. planeados; erros de publicação; contas desligadas.
-4. **Publicador e Control Center:** chave presente, reels na fila, falhas; páginas do Control Center a responder; aprovações feitas.
+4. **Publicador e Control Center:** chave presente, reels na fila, falhas; páginas do Control Center a responder; aprovações feitas; os testes automáticos dos botões do Control Center passam (se falharem, é **falha crítica**: os botões Aprovar/Rejeitar deixam de funcionar).
 5. **CRM:** pedidos parados no estágio 01, atividades atrasadas.
 6. **Site e anúncios:** botão de orçamento visível, telemóvel pessoal ausente, site Odoo ainda escondido do Google, campanhas ativas e gasto, conversões a registar.
 7. **Regras:** procura de 918 049 320, marcas de fornecedores e preços diferentes do Odoo em tudo o que está por aprovar.
@@ -154,6 +154,9 @@ Resultado: corrige sozinha o que é seguro e reversível; ao Rodrigo só chegam 
 - Publicador: `/opt/rodmarle/social-publisher/publisher.py` (git local), cron `/etc/cron.d/rodmarle-social-publisher` (15 min), trabalhos em `queue/` com `approved` e `publish_at`; chaves em `.env` (`POSTIZ_API_KEY` ou `META_PAGE_TOKEN`/`META_PAGE_ID`/`META_IG_USER_ID`). Comandos: `publisher.py check | dry-run | run`.
 - Odoo: mailing.mailing (limite 248/dia; as respostas não entram porque não há servidor de entrada para a geral@), social.post e social.live.post, crm.lead, utm.campaign 2 "Estacas Ø90". Listas: 2 agricultores continente, 3 Açores/Madeira, 4 entidades/natureza.
 - Anexos para rascunhos ai@: só a partir de `/opt/rodmarle/anexos-rascunhos`.
+- Papéis no Control Center: tabela `marketing_papeis`; `cd /opt/rodmarle/apps/aios-v2 && .venv/bin/python -m controlcenter.marketing_web itens` (chaves e hash) e `... marketing_web papel --chave <chave> --papel faz|verifica|consolida --estado feito|verificado|devolvido|consolidado --autor "..." --hash <hash> --nota "..."`. Rascunhos ai@: chave `resposta:<draft_id>`. Aprovar só fica ativo com Verifica = verificado para o hash atual; o Control Center recusa mais de 240 emails por dia.
+- Testes obrigatórios dos botões (auditoria semanal e antes/depois de qualquer alteração ao Control Center): `cd /opt/rodmarle/apps/aios-v2 && .venv/bin/python -m pytest tests/test_mcp_dentro_do_loop.py tests/test_controlcenter.py -q`. Falha = falha crítica.
+- Regra de código do Control Center: nunca chamar `ClienteMCP` nem `asyncio.run` a partir de uma rota `async def`; usar `run_in_threadpool` ou `grafos/ferramentas_mcp.correr_assincrono` (causa da falha dos botões de 13/12/2026: "já não encontro este item").
 - Google Ads 5046798345 (gestor 3209415693); Merchant Center 5316569094.
 - Tarefas agendadas: estacas `trig_01D2kzkxW4CP4Qi93V6G82D6`; categorias `trig_01G2mPAUdFRM4wrDYm6LoEb7`; auditoria semanal `trig_019NLPX4R883zkhDTMQ2idfP` (sextas 15h07, próxima 18/12); controlo diário de pedidos `trig_011JxJinoWxY4j9ZQDeeUtnA` (dias úteis 10h23, primeiro a 14/12).
 
@@ -161,4 +164,4 @@ Resultado: corrige sozinha o que é seguro e reversível; ao Rodrigo só chegam 
 
 | Versão | Data | Alterações | Decidido por |
 |---|---|---|---|
-| V1.0 | 13/12/2026 | Primeira versão: organização em 4 papéis, ferramentas, fluxos, metas, lista de verificação, controlo diário de pedidos e auditoria semanal (regras do Rodrigo de 13/12/2026) | Rodrigo Pereira (a aprovar) |
+| V1.0 | 13/12/2026 | Primeira versão: organização em 4 papéis, ferramentas, fluxos, metas, lista de verificação, controlo diário de pedidos e auditoria semanal, incluindo os testes dos botões do Control Center (regras do Rodrigo de 13/12/2026) | Rodrigo Pereira (a aprovar) |
