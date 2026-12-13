@@ -388,22 +388,5 @@
    ]
   }
  ],
- "fixDefault": "n",
- "sizes": [
-  {
-   "id": 150,
-   "l": "1290 mm",
-   "u": "/shop/banco-2a-1290mm-150"
-  },
-  {
-   "id": 65,
-   "l": "1500 mm",
-   "u": "/shop/banco-2a-1500mm-65"
-  },
-  {
-   "id": 63,
-   "l": "1900 mm",
-   "u": "/shop/banco-2a-1900mm-63"
-  }
- ]
+ "fixDefault": "n"
 }
