@@ -31,7 +31,7 @@ Primeira auditoria completa do departamento. Feita só com leituras e testes que
 
 | # | Problema | Gravidade | Estado |
 |---|---|---|---|
-| 1 | 10 pedidos sem resposta (lista abaixo) | Crítica | Decisões 1 e 2 + rascunhos pelas tarefas de segunda (14/12) |
+| 1 | 10 pedidos sem resposta (lista abaixo). Causa: ninguém olhava para a geral@ todos os dias | Crítica | **Corrigido na origem**: tarefa diária "Pedidos novos na geral@" criada (dias úteis 10h23, primeira a 14/12) prepara os rascunhos; falta a decisão 1 |
 | 2 | Campanhas de seguimento todas no mesmo dia (≈ 470 emails, acima do limite de 248) | Crítica | **Corrigido**: lotes de 15 a 18/12 (verificado no Odoo) |
 | 3 | 26 contactos nunca receberam o 1.º email, mas iam receber o seguimento "no mês passado enviei-lhe…" | Alta | **Corrigido**: excluídos do seguimento; 1.º email, sem WhatsApp, preparado para 18/12 |
 | 4 | Reels sem chave: o reel de 17/12 falharia se aprovado | Alta | Protegido: o botão Aprovar dos reels está desligado até haver chave. Falta a chave (decisão 3) |
@@ -78,13 +78,14 @@ Primeira auditoria completa do departamento. Feita só com leituras e testes que
 2. **Posts do Odoo**: as datas passadas foram trocadas (14/12 18:00, 15/12 09:00 e 22/12 10:00) e os 9 posts têm a etiqueta de campanha "Estacas Ø90", para se saber de onde vêm os pedidos.
 3. **Bíblia 05 Marketing**: manual PR-MKT-01 V1.0 carregado no Odoo e no servidor, em estado RASCUNHO até o Rodrigo aprovar.
 4. **Auditoria semanal** criada: sextas às 15h07, a primeira a 18/12.
-5. **Reels protegidos** (thread das estacas): não é possível aprová-los enquanto não houver chave, para não falharem.
+5. **Controlo diário de pedidos** criado: dias úteis às 10h23, a partir de 14/12. Prepara rascunhos de resposta e só avisa o Rodrigo quando há pedidos.
+6. **Reels protegidos** (thread das estacas): não é possível aprová-los enquanto não houver chave, para não falharem.
 
 ## Decisões do Rodrigo (só estas)
 
 1. Responder já ao Luís S. (IBAN e entrega) e à reclamação de A. Mata.
-2. Aprovar no Control Center os emails de 15 a 18/12 e os posts de 14 a 27/12.
-3. Assinar o Postiz e enviar a chave (cartão já enviado), para os reels saírem.
+2. Aprovar no Control Center os emails de 15 a 18/12 e os posts de 14 a 27/12, **até domingo 14/12 às 17h** (o primeiro post sai a 14/12 às 18h e os primeiros emails a 15/12 às 9h). O que não for aprovado a tempo é remarcado pela auditoria.
+3. Assinar o Postiz e enviar a chave, para os reels saírem (o pedido de decisão com as 3 opções já foi enviado a 13/12).
 4. Autorizar apagar os 3 rascunhos antigos com WhatsApp na ai@.
 5. Site Wix: autorizar o botão "Pedir orçamento" no início e nas estacas, o novo título e descrição da página inicial e a instalação do Google Analytics 4.
 6. Google Ads: autorizar a limpeza dos objetivos de conversão (sem custo) antes de qualquer campanha; voltar a autorizar o acesso ao Merchant Center e aceitar a ligação à conta gestora.
@@ -96,7 +97,7 @@ Primeira auditoria completa do departamento. Feita só com leituras e testes que
 
 | Prioridade | Correção | Dono |
 |---|---|---|
-| P1 | Rascunhos de resposta aos 8 pedidos restantes, com fotos e fichas anexadas (14/12) | Tarefas de segunda (estacas e categorias) |
+| P1 | Rascunhos de resposta aos 8 pedidos restantes, com fotos e fichas anexadas (14/12) | Controlo diário de pedidos + tarefas de segunda |
 | P1 | Pôr fichas e fotos na pasta de anexos do servidor | Thread das estacas |
 | P1 | Pôr a chave do publicador e testar (depois da decisão 3) | Thread das estacas |
 | P2 | Mostrar no Control Center o estado de cada trabalho por papel (Faz, Verifica, Consolida, Aprova) | Thread das estacas (dona do Control Center de marketing) |
@@ -114,4 +115,4 @@ Primeira auditoria completa do departamento. Feita só com leituras e testes que
 - Falhas de 10/11: mail.mail em exceção com a mensagem "atingiu seu limite diário de 248 mensagens".
 - Servidor: publicador `/opt/rodmarle/social-publisher` (sem `.env`), Control Center `controlcenter/marketing_web.py` (commits fb0fdea e 037e92c no git do servidor; publicador ce209ac).
 - Bíblia: Odoo Documentos, pasta 662 "05 | MARKETING"; servidor `/opt/rodmarle/apps/aios-v2/dados/conhecimento/biblia/05-marketing/`.
-- Tarefa agendada da auditoria: `trig_019NLPX4R883zkhDTMQ2idfP`.
+- Tarefas agendadas: auditoria `trig_019NLPX4R883zkhDTMQ2idfP`; controlo diário de pedidos `trig_011JxJinoWxY4j9ZQDeeUtnA`.

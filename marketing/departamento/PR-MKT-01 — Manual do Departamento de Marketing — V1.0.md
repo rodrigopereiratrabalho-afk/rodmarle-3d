@@ -19,12 +19,12 @@ Princípio de comunicação (regra do Rodrigo): **falar sempre do lado do client
 
 ## 2. Como o departamento está organizado
 
-O marketing é um departamento do AIOS (sistema de vários agentes da Rodmarle). O Claude é o **agente de Marketing**. Dentro dele, **todo o trabalho passa por quatro papéis**, sempre por esta ordem, e nunca é a mesma pessoa ou agente a fazer e a verificar.
+O marketing é um departamento do AIOS (sistema de vários agentes da Rodmarle). O Claude é o **agente de Marketing** e trabalha em conversas de trabalho dedicadas a cada tema (aqui chamadas "threads") e em tarefas agendadas. Dentro dele, **todo o trabalho passa por quatro papéis**, sempre por esta ordem, e nunca é a mesma pessoa ou agente a fazer e a verificar.
 
 | Papel | Quem | O que faz | Onde fica registado |
 |---|---|---|---|
 | 1. **Faz** | Agente executor (a thread ou tarefa agendada dona do tema) | Produz o trabalho: email, post, reel, página, anúncio, resposta a um cliente | Rascunho no sistema certo (Odoo, servidor, ai@, Wix) |
-| 2. **Verifica** | Revisor independente: um subagente revisor novo, lançado pela thread que consolida, que não participou na produção | Confere a peça real com a lista da secção 6 e com os dados do Odoo. Aprova para consolidação ou devolve com correções concretas | Nota "verificado" ou "devolvido" no Control Center (enquanto o Control Center não mostrar o estado por papel, fica no relatório da thread) |
+| 2. **Verifica** | Revisor automático independente: um agente revisor novo, lançado pela thread que consolida, que não participou na produção | Confere a peça real com a lista da secção 6 e com os dados do Odoo. Aprova para consolidação ou devolve com correções concretas | Nota "verificado" ou "devolvido" no Control Center (enquanto o Control Center não mostrar o estado por papel, fica no relatório da thread) |
 | 3. **Consolida** | Agente de Marketing: a thread dona do tema | Junta as peças numa só entrega coerente (calendário, campanha, relatório), resolve conflitos de datas e limites | Fila "Por aprovar" do Control Center |
 | 4. **Aprova** | **Rodrigo**, só no Control Center | Aprova, pede alteração ou rejeita. Só depois disto algo é enviado, publicado ou pago | Tabela de decisões do Control Center |
 
@@ -39,7 +39,8 @@ Regras dos papéis:
 | Área | Dono (thread ou tarefa) |
 |---|---|
 | Estacas Ø90: campanhas, posts, reels, publicador e app de Marketing do Control Center | Thread "Medir e acelerar vendas das estacas" + tarefa semanal "Acompanhamento semanal das estacas" (segundas 8h47) |
-| Restantes categorias: pedidos, follow-ups de orçamentos, prospects, posts | Tarefa semanal "Acompanhamento semanal das vendas por categoria" (segundas 9h13) |
+| Pedidos novos que chegam à geral@ | Tarefa diária "Pedidos novos na geral@ (controlo diário)" (dias úteis, 10h23) |
+| Restantes categorias: seguimento de orçamentos enviados, potenciais clientes, posts | Tarefa semanal "Acompanhamento semanal das vendas por categoria" (segundas 9h13) |
 | Entidades públicas | Thread "Ganhar ajustes diretos e consultas prévias" |
 | Produtos no site (3D, preço, lista de material, publicação) | Threads "Aplicar o novo design a todos os produtos" e "Pôr 3D e câmara em todos os produtos" |
 | Este manual e a auditoria semanal | Thread "Documentar e auditar o departamento de marketing" + tarefa "Auditoria semanal do marketing" (sextas 15h07) |
@@ -66,7 +67,7 @@ O **Control Center do AIOS** é a base: é lá que se vê tudo e se aprova tudo.
 
 ### 4.1 Pedido de orçamento que chega (o mais importante)
 1. Chega à geral@ (email, formulário do site, resposta a campanha).
-2. **Faz:** em 1 dia útil, a tarefa dona prepara rascunho de resposta na ai@ (com fotos e ficha, se prometidos) e regista o pedido no CRM do Odoo.
+2. **Faz:** em 1 dia útil, a tarefa diária "Pedidos novos na geral@" prepara rascunho de resposta na ai@ (com fotos e ficha, se prometidos) e regista o pedido no CRM do Odoo.
 3. **Verifica:** confirma que ninguém já respondeu, que os anexos estão lá, sem WhatsApp do Rodrigo, sem marcas de fornecedores.
 4. **Consolida** na fila do Control Center. **Aprova:** Rodrigo.
 5. **Meta: resposta em 48 horas a 100 % dos pedidos.** Pedido aceite pelo cliente (quer pagar) é prioridade máxima e vai ao Rodrigo no mesmo dia.
@@ -92,7 +93,7 @@ Só fica online quando cumpre a lista "produto pronto para venda" (Fusion, desen
 
 | Quando | O quê | Quem |
 |---|---|---|
-| Diário (dias úteis) | Pedidos novos na geral@ sem resposta → rascunho em 1 dia | Tarefas de acompanhamento |
+| Diário (dias úteis, 10h23) | Pedidos novos ou parados na geral@ → rascunho de resposta e registo no CRM; só avisa o Rodrigo quando há pedidos | Tarefa "Pedidos novos na geral@ (controlo diário)" |
 | Semanal, segunda 8h47 | Acompanhamento das estacas (medir, agir, reportar) | Tarefa agendada |
 | Semanal, segunda 9h13 | Acompanhamento das restantes categorias | Tarefa agendada |
 | **Semanal, sexta 15h07** | **Auditoria do marketing** (secção 7). Na primeira sexta de cada mês, auditoria completa | Tarefa agendada |
@@ -122,7 +123,7 @@ Toda a peça é recusada se falhar um destes pontos:
 7. Emails: remetente ai@, resposta geral@, até 240 por dia, excluídos os que já responderam.
 8. Rascunhos de resposta na ai@: sem "Bom dia" (para entidades usar "Exmos. Senhores,") e sem valores em €, porque o validador da ai@ os bloqueia; as campanhas do Odoo podem abrir com "Bom dia" e ter preços. Os anexos prometidos estão mesmo anexados.
 9. Golfe: o campo servido por revenda não é contactado diretamente e as suas fotos não são usadas; nos textos diz-se "campos no Algarve já usam este material".
-10. Data de publicação ou envio no futuro e sem choque com outra peça no mesmo dia.
+10. Data de publicação ou envio no futuro e sem choque com outra peça no mesmo canal e para o mesmo público no mesmo dia (nos emails vale o limite da regra 7).
 
 ## 7. Auditoria semanal (obrigatória)
 
@@ -154,10 +155,10 @@ Resultado: corrige sozinha o que é seguro e reversível; ao Rodrigo só chegam 
 - Odoo: mailing.mailing (limite 248/dia; as respostas não entram porque não há servidor de entrada para a geral@), social.post e social.live.post, crm.lead, utm.campaign 2 "Estacas Ø90". Listas: 2 agricultores continente, 3 Açores/Madeira, 4 entidades/natureza.
 - Anexos para rascunhos ai@: só a partir de `/opt/rodmarle/anexos-rascunhos`.
 - Google Ads 5046798345 (gestor 3209415693); Merchant Center 5316569094.
-- Tarefas agendadas: estacas `trig_01D2kzkxW4CP4Qi93V6G82D6`; categorias `trig_01G2mPAUdFRM4wrDYm6LoEb7`; auditoria semanal `trig_019NLPX4R883zkhDTMQ2idfP` (sextas 15h07, próxima 18/12).
+- Tarefas agendadas: estacas `trig_01D2kzkxW4CP4Qi93V6G82D6`; categorias `trig_01G2mPAUdFRM4wrDYm6LoEb7`; auditoria semanal `trig_019NLPX4R883zkhDTMQ2idfP` (sextas 15h07, próxima 18/12); controlo diário de pedidos `trig_011JxJinoWxY4j9ZQDeeUtnA` (dias úteis 10h23, primeiro a 14/12).
 
 ## 9. Histórico
 
 | Versão | Data | Alterações | Decidido por |
 |---|---|---|---|
-| V1.0 | 13/12/2026 | Primeira versão: organização em 4 papéis, ferramentas, fluxos, metas, lista de verificação e auditoria semanal (regras do Rodrigo de 13/12/2026) | Rodrigo Pereira (a aprovar) |
+| V1.0 | 13/12/2026 | Primeira versão: organização em 4 papéis, ferramentas, fluxos, metas, lista de verificação, controlo diário de pedidos e auditoria semanal (regras do Rodrigo de 13/12/2026) | Rodrigo Pereira (a aprovar) |
