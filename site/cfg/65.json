@@ -1,0 +1,325 @@
+{
+ "file": "banco-2a-1500",
+ "name": "Banco 2A 1500",
+ "orbit": "-30deg 68deg 6m",
+ "target": "0m 0.22m 0m",
+ "mode": "n",
+ "fp": [
+  [
+   0.5,
+   0.55,
+   0.06,
+   0.16
+  ],
+  [
+   0.5,
+   0.55,
+   -0.16,
+   -0.06
+  ],
+  [
+   -0.55,
+   -0.5,
+   0.06,
+   0.16
+  ],
+  [
+   -0.55,
+   -0.5,
+   -0.16,
+   -0.06
+  ]
+ ],
+ "hs": [
+  {
+   "p": "0 0.44 0",
+   "o": "-15deg 45deg 4.5m",
+   "t": "Assento em plástico 100% reciclado",
+   "d": "3 perfis de 100 x 50 mm com 1,50 m, com proteção UV. Não apodrecem, não lascam e não precisam de pintura nem verniz.",
+   "pt": "Assento",
+   "m": "Plástico 100% reciclado"
+  },
+  {
+   "p": "0.550 0.2 0.16",
+   "n": "0 0 1",
+   "o": "20deg 75deg 3.5m",
+   "t": "2 apoios em plástico",
+   "d": "Cada apoio tem 2 pés e 2 travessas em perfil de 100 x 50 mm. O banco fica pousado no chão, sem obra.",
+   "pt": "2 apoios",
+   "m": "Plástico 100% reciclado"
+  },
+  {
+   "p": "0 0.125 0.05",
+   "n": "0 0 1",
+   "o": "25deg 80deg 3.5m",
+   "t": "Viga central",
+   "d": "Um perfil de 1,20 m liga os 2 apoios e dá rigidez ao banco.",
+   "pt": "Viga central",
+   "m": "Plástico 100% reciclado",
+   "side": "l"
+  },
+  {
+   "p": "-0.600 0.33 0.11",
+   "n": "-1 0 0",
+   "o": "-88deg 82deg 1.4m",
+   "t": "Parafusos de aglomerado em inox A2",
+   "d": "Torx, de cabeça de embeber, rentes às travessas dos apoios, e não enferrujam. O assento é aparafusado por baixo: não tem parafusos à vista.",
+   "pt": "Parafusos Torx",
+   "m": "Inox A2",
+   "side": "l"
+  }
+ ],
+ "no_fix": [],
+ "garantia": 20,
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Parafusaria em inox A2"
+ ],
+ "fix": [
+  {
+   "key": "n",
+   "label": "Sem fixação",
+   "anim": "n",
+   "native": true,
+   "dropAt": 1,
+   "geo": {
+    "cov": [],
+    "fixS": [],
+    "mov": [],
+    "movS": []
+   },
+   "steps": [
+    "Escolher um piso firme e nivelado: betão, pavê ou terra bem compactada",
+    "Pousar o produto no sítio",
+    "Confirmar que fica nivelado e não abana"
+   ],
+   "req": [
+    "Quando faz sentido",
+    "Em espaços privados ou vigiados, ou quando quer poder mudar o produto de sítio.",
+    "Sem fixação o produto pode ser arrastado ou levado. Em espaços públicos recomendamos fixar ao chão.",
+    "Não precisa de obra nem de ferramentas."
+   ]
+  },
+  {
+   "key": "c",
+   "label": "Chumbada",
+   "anim": "c",
+   "native": false,
+   "dropAt": 1,
+   "geo": {
+    "cov": [
+     [
+      0.375,
+      0.675,
+      -0.4,
+      -0.002,
+      -0.039999999999999994,
+      0.26
+     ],
+     [
+      0.375,
+      0.675,
+      -0.4,
+      -0.002,
+      -0.26,
+      0.039999999999999994
+     ],
+     [
+      -0.675,
+      -0.375,
+      -0.4,
+      -0.002,
+      -0.039999999999999994,
+      0.26
+     ],
+     [
+      -0.675,
+      -0.375,
+      -0.4,
+      -0.002,
+      -0.26,
+      0.039999999999999994
+     ]
+    ],
+    "fixS": [],
+    "mov": [
+     [
+      0.5,
+      0.55,
+      -0.39,
+      0,
+      0.06,
+      0.16
+     ],
+     [
+      0.5,
+      0.55,
+      -0.39,
+      0,
+      -0.16,
+      -0.06
+     ],
+     [
+      -0.55,
+      -0.5,
+      -0.39,
+      0,
+      0.06,
+      0.16
+     ],
+     [
+      -0.55,
+      -0.5,
+      -0.39,
+      0,
+      -0.16,
+      -0.06
+     ]
+    ],
+    "movS": []
+   },
+   "steps": [
+    "Abrir uma cova de 30 x 30 cm com 40 cm de fundo debaixo de cada pé",
+    "Pousar o banco com os pés dentro das covas e nivelar",
+    "Encher as covas com betão até ao nível do chão",
+    "Deixar o betão ganhar presa antes de usar"
+   ],
+   "req": [
+    "O que é preciso",
+    "4 covas de 30 x 30 cm com 40 cm de fundo, uma em cada pé.",
+    "Na versão para chumbar, os pés são 40 cm mais compridos, para ficarem enterrados.",
+    "Betão para encher as covas."
+   ]
+  },
+  {
+   "key": "b",
+   "label": "Bucha + base de betão",
+   "anim": "b",
+   "native": false,
+   "dropAt": 1,
+   "fixAt": 3,
+   "zoom": [
+    "0.550m 0.05m 0.000m",
+    "60deg 55deg 2.2m"
+   ],
+   "geo": {
+    "cov": [
+     [
+      0.35,
+      0.75,
+      -0.3,
+      -0.002,
+      -0.2,
+      0.2
+     ],
+     [
+      -0.75,
+      -0.35,
+      -0.3,
+      -0.002,
+      -0.2,
+      0.2
+     ]
+    ],
+    "fixS": [
+     [
+      0.569,
+      0.581,
+      -0.09,
+      0.10800000000000001,
+      0.104,
+      0.116
+     ],
+     [
+      0.56,
+      0.59,
+      0.1,
+      0.10300000000000001,
+      0.095,
+      0.125
+     ],
+     [
+      0.569,
+      0.581,
+      -0.09,
+      0.10800000000000001,
+      -0.116,
+      -0.104
+     ],
+     [
+      0.56,
+      0.59,
+      0.1,
+      0.10300000000000001,
+      -0.125,
+      -0.095
+     ],
+     [
+      -0.581,
+      -0.569,
+      -0.09,
+      0.10800000000000001,
+      0.104,
+      0.116
+     ],
+     [
+      -0.59,
+      -0.56,
+      0.1,
+      0.10300000000000001,
+      0.095,
+      0.125
+     ],
+     [
+      -0.581,
+      -0.569,
+      -0.09,
+      0.10800000000000001,
+      -0.116,
+      -0.104
+     ],
+     [
+      -0.59,
+      -0.56,
+      0.1,
+      0.10300000000000001,
+      -0.125,
+      -0.095
+     ]
+    ],
+    "mov": [],
+    "movS": []
+   },
+   "steps": [
+    "Fazer uma base de betão de 40 x 40 cm com 30 cm de espessura debaixo de cada apoio",
+    "Pousar o banco com cada apoio em cima da sua base",
+    "Furar a travessa de baixo de cada apoio e o betão, junto a cada pé",
+    "Meter as buchas segmentadas M10 pelos furos, colocar anilha e porca e apertar"
+   ],
+   "req": [
+    "O que é preciso",
+    "2 bases de betão de 40 x 40 cm com 30 cm de espessura, uma debaixo de cada apoio.",
+    "4 buchas segmentadas M10, compridas para atravessar o perfil de 100 mm e entrar no betão.",
+    "A bucha fica dentro do perfil: sem cantoneiras nem ferragens de lado."
+   ]
+  }
+ ],
+ "fixDefault": "n",
+ "sizes": [
+  {
+   "id": 150,
+   "l": "1290 mm",
+   "u": "/shop/banco-2a-1290mm-150"
+  },
+  {
+   "id": 65,
+   "l": "1500 mm",
+   "u": "/shop/banco-2a-1500mm-65"
+  },
+  {
+   "id": 63,
+   "l": "1900 mm",
+   "u": "/shop/banco-2a-1900mm-63"
+  }
+ ]
+}
