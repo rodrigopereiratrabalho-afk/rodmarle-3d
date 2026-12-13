@@ -43,6 +43,7 @@ EST = {"por_aprovar": ("Por aprovar", "pa"), "alteracao": ("Alteração pedida",
        "publicado": ("Publicado / enviado", "pu"), "falhou": ("Falhou", "fa"), "rejeitado": ("Rejeitado", "re")}
 
 CSS = """
+.mk-bts button:disabled{opacity:.5;cursor:not-allowed}
 .mk-it{background:var(--sup);border:1px solid var(--linha);border-radius:var(--raio);padding:12px 14px;margin:0 0 14px;box-shadow:var(--sombra);
  display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px}
 @media(max-width:720px){.mk-it{grid-template-columns:1fr}}
@@ -256,7 +257,9 @@ def _botoes(it: dict) -> str:
                   f"<input type=hidden name=chave value='{E(it['chave'])}'><input type=hidden name=hash value='{E(it['hash'])}'>"
                   f"<label class=d>{rot_txt}</label>{campo}<label class=d>Dia e hora (Lisboa)</label>"
                   f"<input type=datetime-local name=quando value='{q}' required><button>Guardar</button></form></details>")
-        return ("<div class=mk-bts>" + f("aprovar", "✓ Aprovar", "ok") + editar
+        aprovar = (f("aprovar", "✓ Aprovar", "ok") if it["tipo"] != "reel" or _publicador()["ligado"]
+                   else "<button class=ok disabled title='Falta ligar a ferramenta de publicação'>✓ Aprovar (falta ligar a publicação)</button>")
+        return ("<div class=mk-bts>" + aprovar + editar
                 + f"<details><summary class=botao>✎ Pedir alteração</summary>{f('alterar', 'Enviar pedido', '', True)}</details>"
                 + f("rejeitar", "✕ Rejeitar", "nao") + "</div>")
     if it["estado"] == "aprovado" and it["tipo"] == "reel":
@@ -274,7 +277,15 @@ def _cartao(it: dict) -> str:
             f"<div><span class='mk-tag {cls}'>{E(rot)}</span><span class=mk-tag>{ICONE[it['tipo']]} {E(NOME_TIPO[it['tipo']])}</span></div>"
             f"<div class=t>{E(it['titulo'])}</div><div class=d>📅 {E(_lx(it['quando']))} (hora de Lisboa) · {E(it['canais'] or '—')}</div>"
             f"<div class=tx>{E(it['texto'])}</div>" + (f"<p class=d>⚠️ {E(it['erro'])}</p>" if it.get("erro") else "")
-            + nota + _botoes(it) + "</div></article>")
+            + nota + _aviso_reel(it) + _botoes(it) + "</div></article>")
+
+
+def _aviso_reel(it: dict) -> str:
+    if it["tipo"] != "reel" or it["estado"] not in ("por_aprovar", "alteracao", "aprovado") or _publicador()["ligado"]:
+        return ""
+    return ("<p class=aviso>⚠️ Ainda não há ferramenta de publicação ligada (Postiz ou app Meta). "
+            + ("Este reel está aprovado mas <b>não vai sair</b> até a ligação estar feita." if it["estado"] == "aprovado"
+               else "Podes ver e pedir alterações, mas só dá para aprovar depois de ligar a publicação.") + "</p>")
 
 
 def pagina_aprovar(con, aviso: str = "") -> str:
@@ -374,6 +385,9 @@ def decidir(con, chave: str, h: str, acao: str, nota: str) -> str:
         if f.parent != PUB / "queue":
             raise ValueError("este reel já não está na fila")
         j = json.loads(f.read_text(encoding="utf-8"))
+        if acao == "aprovar" and not _publicador()["ligado"]:
+            raise ValueError("ainda não há ferramenta de publicação ligada (falta a chave do Postiz ou da app Meta): "
+                             "se aprovasse agora, o reel falhava à hora marcada. Assim que a ligação estiver feita, o botão passa a funcionar")
         if acao == "desaprovar" and j.get("postiz"):
             raise ValueError("este reel já foi enviado ao Postiz e está agendado lá: para o cancelar, pede ao Claude ou apaga-o no Postiz")
         j["approved"] = acao == "aprovar"
