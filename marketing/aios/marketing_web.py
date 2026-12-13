@@ -604,6 +604,33 @@ def pagina_geral(con) -> str:
             f"<p class=m>Publicador de reels (Facebook/Instagram): {E(estado_pub)}.</p>")
 
 
+def _google_ads() -> tuple[list[dict], str]:
+    try:
+        from grafos.ferramentas_mcp import ClienteMCP
+        r = ClienteMCP(os.getenv("GOOGLE_MCP_URL", "http://127.0.0.1:8002/mcp")).chamar("google_ads_list_campaigns")
+        return list((r or {}).get("campaigns") or []), ""
+    except Exception as ex:  # noqa: BLE001
+        return [], f"Não consegui ler o Google Ads ({type(ex).__name__}): estado DESCONHECIDO."
+
+
+def _bloco_google() -> str:
+    camps, aviso = _google_ads()
+    est = {"ENABLED": "ativa", "PAUSED": "em pausa", "REMOVED": "removida"}
+    linhas = "".join(f"<tr><td>{E(c.get('name') or '')}</td><td>{E(est.get(c.get('status'), c.get('status') or ''))}</td>"
+                     f"<td>{E(str(c.get('channel') or '').replace('_', ' ').lower())}</td><td class=n>{float(c.get('budget_daily') or 0):.2f} €</td>"
+                     f"<td class=n>{int(c.get('impressions') or 0):,}</td><td class=n>{int(c.get('clicks') or 0):,}</td>"
+                     f"<td class=n>{float(c.get('cost') or 0):.2f} €</td><td class=n>{float(c.get('conversions') or 0):.0f}</td></tr>".replace(",", ".")
+                     for c in camps)
+    ativas = sum(1 for c in camps if c.get("status") == "ENABLED")
+    return ("<h2>Google Ads</h2>" + (f"<p class=aviso>{E(aviso)}</p>" if aviso else "")
+            + f"<p class=m>{ativas} campanha(s) ativa(s). As conversões antigas incluem ações que não são vendas (ex.: instalações da app); "
+              "estão a ser limpas antes de voltar a investir.</p>"
+            + ("<div style='overflow-x:auto'><table class=mk-tab><tr><th>Campanha</th><th>Estado</th><th>Tipo</th><th>Orçamento/dia</th>"
+               f"<th>Impressões</th><th>Cliques</th><th>Custo</th><th>Conversões</th></tr>{linhas}</table></div>" if linhas else "")
+            + "<h2>Site: Search Console e Google Analytics</h2><p class=m>Por ligar: falta a tua autorização Google (só leitura) "
+              "para o AIOS ver as pesquisas que trazem pessoas ao site, as visitas e os pedidos vindos do site.</p>")
+
+
 def pagina_resultados(con) -> str:
     od = _odoo()
     lives = _lista(od.chamar("odoo_search_read", model="social.live.post", domain=[["state", "in", ["posted", "failed"]]], limit=200, order="id desc",
@@ -633,12 +660,14 @@ def pagina_resultados(con) -> str:
     reels = [i for i in _reels() if i["estado"] in ("publicado", "falhou")]
     rl = "".join(f"<tr><td>{E(_lx(i['quando']))}</td><td>{E(i['canais'])}</td><td>🎬 {E(i['titulo'][:80])}</td><td class=n>—</td><td class=n>—</td>"
                  f"<td class=n>—</td><td>{'✓' if i['estado'] == 'publicado' else '⚠️ ' + E(i.get('erro') or 'falhou')}</td></tr>" for i in reels)
+    google = _bloco_google()
     return (f"<style>{CSS}</style><p class=sub>Tudo o que já saiu nas redes, com as interações (gostos, comentários, partilhas) e os cliques "
             "nos links. Os números vêm do Odoo, que os atualiza sozinho.</p>"
             + (f"<div class=mk-kpis>{resumo}</div>" if resumo else "")
             + ("<div style='overflow-x:auto'><table class=mk-tab><tr><th>Quando</th><th>Rede</th><th>Publicação</th><th>Interações</th>"
                f"<th>Cliques</th><th>Contactos</th><th></th></tr>{''.join(linhas)}{rl}</table></div>" if (linhas or rl)
-               else "<p class=vazio>Ainda não saiu nenhuma publicação pelo Odoo. Assim que aprovares as que estão à espera, os resultados aparecem aqui.</p>"))
+               else "<p class=vazio>Ainda não saiu nenhuma publicação pelo Odoo. Assim que aprovares as que estão à espera, os resultados aparecem aqui.</p>")
+            + google)
 
 
 def pagina_emails(con) -> str:
