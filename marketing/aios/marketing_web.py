@@ -11,6 +11,13 @@ Aprovar faz:
   reel   -> "approved": true no JSON (o publicador corre de 15 em 15 min e publica à hora marcada);
   post   -> social.post.action_schedule no Odoo (o Odoo publica à hora marcada);
   email  -> mailing.mailing.action_put_in_queue no Odoo (o Odoo envia a partir da data marcada).
+  resposta -> fila web_acoes «enviar» (o serviço da assistente envia o rascunho da ai@ com o mesmo código do Telegram).
+
+Papéis (manual PR-MKT-01, secção 2; 13/12/2026): cada item mostra Faz → Verifica → Consolida → Aprova. O botão Aprovar só fica
+ativo quando o papel Verifica está «verificado» para o conteúdo atual (hash). Os agentes registam os papéis com:
+  .venv/bin/python -m controlcenter.marketing_web papel --chave post:16 --papel verifica --estado verificado --autor "revisor" --nota "..."
+  .venv/bin/python -m controlcenter.marketing_web itens        (lista em JSON o que está na fila, com hash e papéis)
+Emails: nunca mais de LIMITE_EMAILS_DIA por dia (somando todas as campanhas desse dia; o Odoo só envia 248/dia).
 Instalado a partir de app.criar_app (dentro de try: se falhar, o resto do Control Center fica igual).
 """
 
@@ -18,6 +25,7 @@ import base64
 import calendar
 import hashlib
 import html
+import ast
 import json
 import os
 import re
@@ -37,13 +45,22 @@ REDES = {"facebook": "Facebook", "instagram": "Instagram", "linkedin": "LinkedIn
 ID_OK = re.compile(r"[A-Za-z0-9._-]{1,120}")
 MESES = ["", "janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 DIAS = ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"]
-ICONE = {"reel": "🎬", "post": "🖼️", "email": "✉️"}
-NOME_TIPO = {"reel": "Reel", "post": "Publicação", "email": "Campanha de email"}
+ICONE = {"reel": "🎬", "post": "🖼️", "email": "✉️", "resposta": "↩️"}
+NOME_TIPO = {"reel": "Reel", "post": "Publicação", "email": "Campanha de email", "resposta": "Resposta a cliente (ai@)"}
+LIMITE_EMAILS_DIA = 240
+PAPEIS = {"faz": ("feito",), "verifica": ("verificado", "devolvido"), "consolida": ("consolidado",)}
 EST = {"por_aprovar": ("Por aprovar", "pa"), "alteracao": ("Alteração pedida", "al"), "aprovado": ("Aprovado, agendado", "ap"),
        "publicado": ("Publicado / enviado", "pu"), "falhou": ("Falhou", "fa"), "rejeitado": ("Rejeitado", "re")}
 
 CSS = """
 .mk-bts button:disabled{opacity:.5;cursor:not-allowed}
+.mk-pap{list-style:none;padding:0;margin:10px 0 6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mk-pap li{border:1px solid var(--linha);border-radius:8px;padding:6px 8px;font-size:.8em;line-height:1.3;display:flex;flex-direction:column;gap:2px}
+.mk-pap li b{font-size:.95em}.mk-pap li i{opacity:.8}
+.mk-pap li.ok{border-color:#2e8b57;background:rgba(46,139,87,.08)}.mk-pap li.pend{border-style:dashed;opacity:.85}
+.mk-pap li.dev{border-color:#c0392b;background:rgba(192,57,43,.08)}
+@media (max-width:700px){.mk-pap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mk-resp{border:1px dashed var(--linha);border-radius:8px;padding:14px;font-size:1.05em}
 .mk-it{background:var(--sup);border:1px solid var(--linha);border-radius:var(--raio);padding:12px 14px;margin:0 0 14px;box-shadow:var(--sombra);
  display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px}
 @media(max-width:720px){.mk-it{grid-template-columns:1fr}}
@@ -112,7 +129,43 @@ def _hash(*partes) -> str:
 def garantir(con) -> None:
     con.execute("CREATE TABLE IF NOT EXISTS marketing_decisoes (id INTEGER PRIMARY KEY AUTOINCREMENT, chave TEXT NOT NULL, "
                 "acao TEXT NOT NULL, nota TEXT, hash TEXT, resultado TEXT, em TEXT NOT NULL)")
+    con.execute("CREATE TABLE IF NOT EXISTS marketing_papeis (id INTEGER PRIMARY KEY AUTOINCREMENT, chave TEXT NOT NULL, "
+                "papel TEXT NOT NULL, estado TEXT NOT NULL, autor TEXT NOT NULL, nota TEXT, hash TEXT, em TEXT NOT NULL)")
     con.commit()
+
+
+def _papeis(con) -> dict:
+    """Último registo por (chave, papel): {chave: {papel: {estado, autor, nota, hash, em}}}."""
+    garantir(con)
+    out: dict = {}
+    for ch, pa, es, au, nota, h, em in con.execute("SELECT chave, papel, estado, autor, nota, hash, em FROM marketing_papeis ORDER BY id"):
+        out.setdefault(ch, {})[pa] = {"estado": es, "autor": au, "nota": nota or "", "hash": h or "", "em": em}
+    return out
+
+
+def registar_papel(con, chave: str, papel: str, estado: str, autor: str, nota: str = "", h: str = "") -> dict:
+    """Regista um papel (faz/verifica/consolida). Sem hash, usa o do conteúdo atual: a verificação fica presa ao que foi visto."""
+    if papel not in PAPEIS or estado not in PAPEIS[papel]:
+        raise ValueError(f"papel/estado inválido: {papel}/{estado} (válidos: {PAPEIS})")
+    if not (autor or "").strip():
+        raise ValueError("falta o autor")
+    if papel == "verifica" and estado == "devolvido" and not (nota or "").strip():
+        raise ValueError("uma devolução leva sempre a nota com as correções")
+    itens, _ = recolher(con)
+    it = next((i for i in itens if i["chave"] == chave), None)
+    if not it:
+        raise ValueError(f"não encontro o item {chave}")
+    h = h or it["hash"]
+    if True:
+        if papel == "verifica" and (it.get("papeis") or {}).get("faz", {}).get("autor", "").strip().lower() == autor.strip().lower():
+            raise ValueError("quem fez não pode verificar (manual PR-MKT-01, secção 2)")
+    garantir(con)
+    em = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    con.execute("INSERT INTO marketing_papeis (chave, papel, estado, autor, nota, hash, em) VALUES (?,?,?,?,?,?,?)",
+                (chave, papel, estado, autor.strip()[:120], (nota or "").strip()[:2000] or None, h, em))
+    con.commit()
+    _CONT["em"] = None
+    return {"chave": chave, "papel": papel, "estado": estado, "hash": h, "em": em}
 
 
 def _decisoes(con) -> dict:
@@ -166,7 +219,8 @@ def _odoo_itens(desde: datetime | None = None) -> tuple[list[dict], str]:
             contas[int(a["id"])] = nomes_media.get(str(mt or "").lower(), str(mt or a.get("name") or ""))
         dom = [["state", "in", ["draft", "scheduled", "posting", "posted"]]]
         for p in _lista(od.chamar("odoo_search_read", model="social.post", domain=dom, limit=200, order="id desc",
-                                  fields=["id", "message", "state", "scheduled_date", "published_date", "account_ids", "image_ids", "has_post_errors"])):
+                                  fields=["id", "message", "state", "scheduled_date", "published_date", "account_ids", "image_ids", "has_post_errors",
+                                          "create_uid", "create_date"])):
             st = p.get("state")
             est = {"draft": "por_aprovar", "scheduled": "aprovado", "posting": "aprovado", "posted": "publicado"}.get(st, "por_aprovar")
             if p.get("has_post_errors"):
@@ -177,30 +231,95 @@ def _odoo_itens(desde: datetime | None = None) -> tuple[list[dict], str]:
             msg = p.get("message") or ""
             itens.append({"tipo": "post", "chave": f"post:{p['id']}", "ref": int(p["id"]), "titulo": (msg.splitlines() or [""])[0][:90],
                           "texto": msg, "quando": quando, "canais": nomes, "estado": est,
-                          "media": f"/marketing/media/odoo/{ims[0]}" if ims else "", "hash": _hash(msg, p.get("scheduled_date"), ims, p.get("account_ids"))})
+                          "media": f"/marketing/media/odoo/{ims[0]}" if ims else "", "hash": _hash(msg, p.get("scheduled_date"), ims, p.get("account_ids")),
+                          "feito_por": _m2o(p.get("create_uid")), "feito_em": _utc(p.get("create_date"))})
     except Exception as ex:  # noqa: BLE001
         avisos.append(f"publicações do Odoo ({type(ex).__name__}: {str(ex)[:120]})")
     try:
         od = _odoo()
         for m in _lista(od.chamar("odoo_search_read", model="mailing.mailing", domain=[["mailing_type", "=", "mail"]], limit=60, order="id desc",
-                                  fields=["id", "subject", "state", "schedule_date", "sent_date", "contact_list_ids", "expected", "sent", "opened", "clicked", "replied"])):
+                                  fields=["id", "subject", "state", "schedule_date", "sent_date", "contact_list_ids", "expected", "sent", "opened", "clicked", "replied",
+                                          "mailing_domain", "mailing_model_real", "body_html", "create_uid", "create_date"])):
             st = m.get("state")
+            n = int(m.get("sent") or 0) if st == "done" else _destinatarios(od, m)
             est = {"draft": "por_aprovar", "in_queue": "aprovado", "sending": "aprovado", "done": "publicado"}.get(st, "por_aprovar")
             quando = _utc(m.get("sent_date") if st == "done" else m.get("schedule_date"))
             stats = (f"{m.get('sent') or 0} enviados · {m.get('opened') or 0} abertos · {m.get('clicked') or 0} cliques"
-                     if st == "done" else f"{m.get('expected') or 0} destinatários previstos")
+                     if st == "done" else (f"≈ {n} destinatários" if n is not None else "destinatários: desconhecido"))
             itens.append({"tipo": "email", "chave": f"email:{m['id']}", "ref": int(m["id"]), "titulo": m.get("subject") or "(sem assunto)",
                           "texto": stats, "quando": quando, "canais": "Email (ai@rodmarle.com)", "estado": est,
-                          "media": f"/marketing/media/email/{m['id']}", "hash": _hash(m.get("subject"), m.get("schedule_date"), m.get("contact_list_ids"))})
+                          "media": f"/marketing/media/email/{m['id']}", "destinatarios": n,
+                          "hash": _hash(m.get("subject"), m.get("schedule_date"), m.get("contact_list_ids"), m.get("mailing_domain"),
+                                        hashlib.sha256((m.get("body_html") or "").encode()).hexdigest()),
+                          "feito_por": _m2o(m.get("create_uid")), "feito_em": _utc(m.get("create_date"))})
     except Exception as ex:  # noqa: BLE001
         avisos.append(f"campanhas de email do Odoo ({type(ex).__name__}: {str(ex)[:120]})")
     return itens, ("Não consegui ler " + "; ".join(avisos) + ". O que não aparece aqui está DESCONHECIDO, não vazio.") if avisos else ""
 
 
+_DEST: dict = {}
+
+
+def _destinatarios(od, m: dict) -> int | None:
+    """Contactos que a campanha apanha (domínio do Odoo), guardado 10 min. None = não consegui contar (desconhecido, não 0)."""
+    dom_txt, modelo = m.get("mailing_domain") or "[]", m.get("mailing_model_real") or "mailing.contact"
+    k = (modelo, dom_txt)
+    agora = datetime.now(timezone.utc)
+    if k in _DEST and agora - _DEST[k][0] < timedelta(minutes=10):
+        return _DEST[k][1]
+    try:
+        dom = json.loads(json.dumps(ast.literal_eval(dom_txt)))
+        r = od.chamar("odoo_count", model=modelo, domain=dom)
+        n = int(r.get("result") if isinstance(r, dict) else r)
+    except Exception:
+        return None
+    _DEST[k] = (agora, n)
+    return n
+
+
+# --- recolha: rascunhos de resposta da ai@ (os mesmos do Comercial › Pedidos e do Telegram) ------------------------------------
+
+def _respostas(con) -> list[dict]:
+    from . import pedidos_web as pw
+    drafts = pw.rascunhos()
+    try:
+        from . import rascunhos_vivos as rv
+        drafts = rv.filtrar(con, drafts)
+    except Exception:
+        pass
+    out = []
+    for did, reg in drafts.items():
+        h = reg.get("sha256", "")
+        if not h or pw._usado_telegram(con, did, h):
+            continue
+        ult = pw._ultimo(con, did)
+        est, erro = "por_aprovar", ""
+        if ult:
+            tipo_u, est_u, res_u, _ = ult
+            if est_u in ("novo", "a_fazer"):
+                est = "aprovado" if tipo_u == "enviar" else "rejeitado"
+            elif est_u == "feito":
+                est = "publicado" if tipo_u == "enviar" else "rejeitado"
+            else:
+                est, erro = "falhou", re.sub(r"<[^>]+>", "", res_u or "")[:300]
+        para = ", ".join(reg.get("to") or [])
+        out.append({"tipo": "resposta", "chave": f"resposta:{did}", "ref": did, "titulo": reg.get("subject") or "(sem assunto)",
+                    "texto": reg.get("body_text") or "", "quando": None, "canais": f"Email para {para}", "estado": est,
+                    "media": "", "hash": h, "erro": erro, "ficha": bool(reg.get("ficha")),
+                    "feito_por": "Claude (ai@)", "feito_em": _utc(reg.get("criado"))})
+    return out
+
+
 def recolher(con) -> tuple[list[dict], str]:
     itens, aviso = _odoo_itens()
     itens += _reels()
+    try:
+        itens += _respostas(con)
+    except Exception as ex:  # noqa: BLE001
+        aviso = (aviso + " " if aviso else "") + f"Não consegui ler os rascunhos da ai@ ({type(ex).__name__}): ficam DESCONHECIDOS, não vazios."
     dec = _decisoes(con)
+    pap = _papeis(con)
+    por_dia: dict = {}
     for it in itens:
         d = dec.get(it["chave"])
         it["decisao"] = d
@@ -209,6 +328,28 @@ def recolher(con) -> tuple[list[dict], str]:
                 it["estado"] = "rejeitado"
             elif d["acao"] == "alterar":
                 it["estado"] = "alteracao"
+        p = {k: dict(v) for k, v in (pap.get(it["chave"]) or {}).items()}
+        if "faz" not in p and (it.get("feito_por") or it.get("feito_em")):
+            p["faz"] = {"estado": "feito", "autor": it.get("feito_por") or "Claude", "nota": "", "hash": it["hash"],
+                        "em": it["feito_em"].isoformat() if it.get("feito_em") else "", "auto": True}
+        v = p.get("verifica")
+        it["verificado"] = bool(v and v["estado"] == "verificado" and v["hash"] == it["hash"])
+        if v and v["hash"] != it["hash"]:
+            v["desatualizado"] = True
+        it["papeis"] = p
+        if it["tipo"] == "email" and it["quando"] and it["estado"] in ("por_aprovar", "alteracao", "aprovado", "publicado"):
+            dia = it["quando"].astimezone(LX).date()
+            por_dia.setdefault(dia, {"aprovado": 0, "todos": 0, "desconhecido": False})
+            n = it.get("destinatarios")
+            if n is None:
+                por_dia[dia]["desconhecido"] = True
+            else:
+                por_dia[dia]["todos"] += n
+                if it["estado"] in ("aprovado", "publicado"):
+                    por_dia[dia]["aprovado"] += n
+    for it in itens:
+        if it["tipo"] == "email" and it["quando"]:
+            it["dia_emails"] = por_dia.get(it["quando"].astimezone(LX).date())
     return itens, aviso
 
 
@@ -222,7 +363,7 @@ def contagem(con) -> int:
         return _CONT["n"]
     try:
         itens, _ = recolher(con)
-        n = sum(1 for i in itens if i["estado"] == "por_aprovar" and i["quando"])
+        n = sum(1 for i in itens if i["estado"] == "por_aprovar" and (i["quando"] or i["tipo"] == "resposta") and i.get("verificado"))
     except Exception:
         n = 0
     _CONT.update(em=agora, n=n)
@@ -232,6 +373,9 @@ def contagem(con) -> int:
 # --- páginas -----------------------------------------------------------------------------------------------------------------
 
 def _media(it: dict) -> str:
+    if it["tipo"] == "resposta":
+        return (f"<div class=mk-resp>↩️ Resposta a um cliente<br><span class=d>{E(it['canais'])}</span>"
+                + ("<br><span class=d>📎 com ficha técnica</span>" if it.get("ficha") else "") + "</div>")
     if not it.get("media"):
         return "<div class=d>(sem imagem)</div>"
     if it["tipo"] == "reel":
@@ -257,8 +401,19 @@ def _botoes(it: dict) -> str:
                   f"<input type=hidden name=chave value='{E(it['chave'])}'><input type=hidden name=hash value='{E(it['hash'])}'>"
                   f"<label class=d>{rot_txt}</label>{campo}<label class=d>Dia e hora (Lisboa)</label>"
                   f"<input type=datetime-local name=quando value='{q}' required><button>Guardar</button></form></details>")
-        aprovar = (f("aprovar", "✓ Aprovar", "ok") if it["tipo"] != "reel" or _publicador()["ligado"]
-                   else "<button class=ok disabled title='Falta ligar a ferramenta de publicação'>✓ Aprovar (falta ligar a publicação)</button>")
+        if not it.get("verificado"):
+            aprovar = "<button class=ok disabled title='Ainda não passou a verificação independente'>⏳ Em verificação</button>"
+        elif it["tipo"] == "reel" and not _publicador()["ligado"]:
+            aprovar = "<button class=ok disabled title='Falta ligar a ferramenta de publicação'>✓ Aprovar (falta ligar a publicação)</button>"
+        elif it["tipo"] == "email" and (it.get("destinatarios") is None or (it.get("dia_emails") or {}).get("desconhecido")
+                                        or (it.get("dia_emails") or {}).get("aprovado", 0) + it["destinatarios"] > LIMITE_EMAILS_DIA):
+            aprovar = f"<button class=ok disabled title='Passa o limite de {LIMITE_EMAILS_DIA} emails nesse dia'>✓ Aprovar (passa o limite do dia)</button>"
+        elif it["tipo"] == "resposta":
+            aprovar = f("aprovar", "✓ Aprovar e enviar" + (" (com a ficha técnica)" if it.get("ficha") else ""), "ok")
+        else:
+            aprovar = f("aprovar", "✓ Aprovar", "ok")
+        if it["tipo"] == "resposta":
+            editar = ""
         return ("<div class=mk-bts>" + aprovar + editar
                 + f"<details><summary class=botao>✎ Pedir alteração</summary>{f('alterar', 'Enviar pedido', '', True)}</details>"
                 + f("rejeitar", "✕ Rejeitar", "nao") + "</div>")
@@ -275,9 +430,58 @@ def _cartao(it: dict) -> str:
         nota = f"<p class=d>✎ Pediste: <i>{E(d.get('nota') or '')}</i> · o Claude prepara a nova versão.</p>"
     return (f"<article class=mk-it id='{E(it['chave'])}'><div>{_media(it)}</div><div>"
             f"<div><span class='mk-tag {cls}'>{E(rot)}</span><span class=mk-tag>{ICONE[it['tipo']]} {E(NOME_TIPO[it['tipo']])}</span></div>"
-            f"<div class=t>{E(it['titulo'])}</div><div class=d>📅 {E(_lx(it['quando']))} (hora de Lisboa) · {E(it['canais'] or '—')}</div>"
+            f"<div class=t>{E(it['titulo'])}</div><div class=d>📅 {E(_lx(it['quando']) + ' (hora de Lisboa)' if it['quando'] or it['tipo'] != 'resposta' else 'sai assim que aprovares')} · {E(it['canais'] or '—')}</div>"
             f"<div class=tx>{E(it['texto'])}</div>" + (f"<p class=d>⚠️ {E(it['erro'])}</p>" if it.get("erro") else "")
-            + nota + _aviso_reel(it) + _botoes(it) + "</div></article>")
+            + _dia_emails(it) + nota + _aviso_reel(it) + _faixa_papeis(it) + _botoes(it) + "</div></article>")
+
+
+def _dt_curta(em: str) -> str:
+    d = _utc(em)
+    return d.astimezone(LX).strftime("%d/%m %H:%M") if d else ""
+
+
+def _faixa_papeis(it: dict) -> str:
+    """Faz → Verifica → Consolida → Aprova (manual PR-MKT-01, secção 2)."""
+    p = it.get("papeis") or {}
+    def passo(n, nome, cls, txt, nota=""):
+        return (f"<li class='{cls}'><b>{n}. {nome}</b><span>{E(txt)}</span>" + (f"<i>{E(nota)}</i>" if nota else "") + "</li>")
+    fz = p.get("faz")
+    li = [passo(1, "Faz", "ok" if fz else "pend", (f"✓ {fz['autor']} · {_dt_curta(fz['em'])}" if fz else "por registar"))]
+    v = p.get("verifica")
+    if it.get("verificado"):
+        li.append(passo(2, "Verifica", "ok", f"✓ verificado · {v['autor']} · {_dt_curta(v['em'])}", v.get("nota", "")))
+    elif v and v.get("desatualizado"):
+        li.append(passo(2, "Verifica", "pend", "⏳ o conteúdo mudou depois da verificação: volta a ser verificado"))
+    elif v and v["estado"] == "devolvido":
+        li.append(passo(2, "Verifica", "dev", f"↩ devolvido · {v['autor']} · {_dt_curta(v['em'])}", v.get("nota", "")))
+    else:
+        li.append(passo(2, "Verifica", "pend", "⏳ em verificação (revisor independente)"))
+    c = p.get("consolida")
+    if c:
+        li.append(passo(3, "Consolida", "ok", f"✓ {c['autor']} · {_dt_curta(c['em'])}", c.get("nota", "")))
+    elif it.get("verificado") and (it["quando"] or it["tipo"] == "resposta"):
+        li.append(passo(3, "Consolida", "ok", "✓ no calendário" if it["quando"] else "✓ na fila de respostas"))
+    else:
+        li.append(passo(3, "Consolida", "pend", "por consolidar"))
+    rot = {"por_aprovar": ("pend", "à tua espera" if it.get("verificado") else "ainda não chegou a ti"),
+           "alteracao": ("dev", "pediste alteração"), "aprovado": ("ok", "✓ aprovado"), "publicado": ("ok", "✓ aprovado e saiu"),
+           "rejeitado": ("dev", "✕ rejeitado"), "falhou": ("dev", "aprovado, mas falhou")}[it["estado"]]
+    li.append(passo(4, "Aprova (Rodrigo)", rot[0], rot[1]))
+    return "<ol class=mk-pap>" + "".join(li) + "</ol>"
+
+
+def _dia_emails(it: dict) -> str:
+    d = it.get("dia_emails")
+    if it["tipo"] != "email" or not d or it["estado"] not in ("por_aprovar", "alteracao"):
+        return ""
+    n = it.get("destinatarios")
+    depois = d["aprovado"] + (n or 0)
+    cls = "aviso" if (n is None or depois > LIMITE_EMAILS_DIA or d["desconhecido"]) else "d"
+    txt = (f"📬 Nesse dia: {d['aprovado']} emails já aprovados + {n if n is not None else '?'} desta campanha = {depois} "
+           f"de {LIMITE_EMAILS_DIA} por dia.")
+    if depois > LIMITE_EMAILS_DIA:
+        txt += " Passa o limite: pede alteração para outra data ou divide em lotes."
+    return f"<p class={cls}>{E(txt)}</p>"
 
 
 def _aviso_reel(it: dict) -> str:
@@ -292,18 +496,23 @@ def pagina_aprovar(con, aviso: str = "") -> str:
     itens, desconhecido = recolher(con)
     agora = datetime.now(timezone.utc)
     chave = lambda i: (i["quando"] or agora + timedelta(days=3650))
-    pend = sorted([i for i in itens if i["estado"] == "por_aprovar" and i["quando"]], key=chave)
-    sem_data = [i for i in itens if i["estado"] == "por_aprovar" and not i["quando"]]
+    na_fila = [i for i in itens if i["estado"] == "por_aprovar" and (i["quando"] or i["tipo"] == "resposta")]
+    pend = sorted([i for i in na_fila if i.get("verificado")], key=chave)
+    em_ver = sorted([i for i in na_fila if not i.get("verificado")], key=chave)
+    sem_data = [i for i in itens if i["estado"] == "por_aprovar" and not i["quando"] and i["tipo"] != "resposta"]
     alt = sorted([i for i in itens if i["estado"] == "alteracao"], key=chave)
     agend = sorted([i for i in itens if i["estado"] == "aprovado"], key=chave)
     falh = [i for i in itens if i["estado"] == "falhou"]
     topo = ("<p class=sub>Tudo o que o marketing vai publicar ou enviar passa por aqui. O Claude prepara, tu aprovas com um botão e "
-            "o sistema publica à hora marcada. Sem o teu OK nada sai.</p>")
+            "o sistema publica à hora marcada. Sem o teu OK nada sai. Cada peça passa antes por 4 passos: "
+            "<b>Faz</b> → <b>Verifica</b> (um revisor independente) → <b>Consolida</b> → <b>Aprova</b> (tu). Só podes aprovar o que já foi verificado.</p>")
     return (f"<style>{CSS}</style>" + (f"<p class=aviso>{E(aviso)}</p>" if aviso else "") + topo
             + (f"<p class=aviso>{E(desconhecido)}</p>" if desconhecido else "")
             + (f"<h2>Falhou ({len(falh)})</h2>" + "".join(_cartao(i) for i in falh) if falh else "")
             + f"<h2>À tua espera ({len(pend)})</h2>" + ("".join(_cartao(i) for i in pend) or "<p class=vazio>Nada à tua espera. 👍</p>")
             + (f"<h2>Alterações pedidas ({len(alt)})</h2>" + "".join(_cartao(i) for i in alt) if alt else "")
+            + (f"<details class=antigos><summary>Em verificação ({len(em_ver)}): ainda não chegaram a ti, o revisor está a ver</summary>"
+               + "".join(_cartao(i) for i in em_ver) + "</details>" if em_ver else "")
             + (f"<details class=antigos><summary>Rascunhos antigos sem data ({len(sem_data)}): rejeita os que já não servem</summary>"
                + "".join(_cartao(i) for i in sem_data) + "</details>" if sem_data else "")
             + (f"<details class=antigos><summary>Aprovado e agendado ({len(agend)})</summary>" + "".join(_cartao(i) for i in agend) + "</details>" if agend else "")
@@ -379,7 +588,23 @@ def decidir(con, chave: str, h: str, acao: str, nota: str) -> str:
             raise ValueError("só dá para tirar da agenda um reel aprovado que ainda não saiu")
     elif it["estado"] not in ("por_aprovar", "alteracao"):
         raise ValueError("este item já não está à espera de decisão")
+    if acao == "aprovar" and not it.get("verificado"):
+        raise ValueError("ainda não passou a verificação independente (papel Verifica): só depois disso pode ser aprovado")
     res = ""
+    if it["tipo"] == "resposta" and acao in ("aprovar", "rejeitar"):
+        from . import pedidos_web as pw
+        motivo = pw.pedir(con, "enviar" if acao == "aprovar" else "nao_enviar", it["ref"], it["hash"], {"ficha": bool(it.get("ficha"))})
+        if motivo:
+            raise ValueError(motivo)
+        res = ("Aprovado: a resposta sai da ai@ dentro de um minuto (o mesmo envio do Telegram e do Comercial)."
+               if acao == "aprovar" else "Rejeitado: esta resposta não vai ser enviada.")
+        acao_reg = acao
+        garantir(con)
+        con.execute("INSERT INTO marketing_decisoes (chave, acao, nota, hash, resultado, em) VALUES (?,?,?,?,?,?)",
+                    (chave, acao_reg, nota.strip()[:2000] or None, h, res, datetime.now(timezone.utc).isoformat(timespec="seconds")))
+        con.commit()
+        _CONT["em"] = None
+        return res
     if acao in ("aprovar", "desaprovar") and it["tipo"] == "reel":
         f = Path(it["ficheiro"])
         if f.parent != PUB / "queue":
@@ -403,6 +628,13 @@ def decidir(con, chave: str, h: str, acao: str, nota: str) -> str:
     elif acao == "aprovar" and it["tipo"] == "email":
         if it["quando"] and it["quando"] < datetime.now(timezone.utc) + timedelta(minutes=5):
             raise ValueError("a data desta campanha já passou: pede alteração para lhe dar uma data nova")
+        d = it.get("dia_emails") or {}
+        n = it.get("destinatarios")
+        if n is None or d.get("desconhecido"):
+            raise ValueError("não consegui contar os destinatários desse dia; sem isso não aprovo (limite de 240 emails por dia)")
+        if d.get("aprovado", 0) + n > LIMITE_EMAILS_DIA:
+            raise ValueError(f"nesse dia já há {d.get('aprovado', 0)} emails aprovados; com estes {n} passava os {LIMITE_EMAILS_DIA} por dia "
+                             "(o Odoo deixa de enviar acima de 248). Pede alteração para outra data")
         _odoo().chamar("odoo_action", model="mailing.mailing", method="action_put_in_queue", ids=[it["ref"]])
         res = f"Campanha posta na fila do Odoo: sai a {_lx(it['quando'])}."
     elif acao == "rejeitar" and it["tipo"] == "reel":
@@ -503,6 +735,8 @@ def editar(con, chave: str, h: str, texto: str, quando: str) -> str:
         raise ValueError("o conteúdo mudou desde que o abriste: vê outra vez antes de editar")
     if it["estado"] not in ("por_aprovar", "alteracao"):
         raise ValueError("só se edita o que ainda não foi aprovado")
+    if it["tipo"] == "resposta":
+        raise ValueError("as respostas da ai@ não se editam aqui: pede alteração e o Claude refaz o rascunho")
     odoo_q = q.strftime("%Y-%m-%d %H:%M:%S")
     if it["tipo"] == "reel":
         f = Path(it["ficheiro"])
@@ -520,6 +754,16 @@ def editar(con, chave: str, h: str, texto: str, quando: str) -> str:
                 (chave, "editar", texto[:2000], h, f"editado para {_lx(q)}", datetime.now(timezone.utc).isoformat(timespec="seconds")))
     con.commit()
     _CONT["em"] = None
+    if it.get("verificado"):   # a edição é do próprio aprovador: mantém a verificação, com nota, para o novo conteúdo
+        try:
+            novos, _ = recolher(con)
+            nv = next((i for i in novos if i["chave"] == chave), None)
+            if nv:
+                v = it["papeis"]["verifica"]
+                registar_papel(con, chave, "verifica", "verificado", v["autor"],
+                               f"verificação mantida: texto/data alterados pelo Rodrigo no Control Center a {_lx(datetime.now(timezone.utc))}", nv["hash"])
+        except Exception:
+            pass
     return f"Guardado. Fica para {_lx(q)}. Vê como ficou e carrega em Aprovar quando estiver bem."
 
 
@@ -566,7 +810,8 @@ def _mailings() -> list[dict]:
 def pagina_geral(con) -> str:
     agora = datetime.now(timezone.utc)
     itens, desconhecido = recolher(con)
-    pend = [i for i in itens if i["estado"] == "por_aprovar" and i["quando"]]
+    pend = [i for i in itens if i["estado"] == "por_aprovar" and (i["quando"] or i["tipo"] == "resposta") and i.get("verificado")]
+    em_ver = [i for i in itens if i["estado"] == "por_aprovar" and (i["quando"] or i["tipo"] == "resposta") and not i.get("verificado")]
     prox7 = sorted([i for i in itens if i["quando"] and agora <= i["quando"] <= agora + timedelta(days=7)
                     and i["estado"] not in ("rejeitado",)], key=lambda i: i["quando"])
     feitos30 = [i for i in itens if i["estado"] == "publicado" and i["quando"] and i["quando"] >= agora - timedelta(days=30)]
@@ -593,6 +838,15 @@ def pagina_geral(con) -> str:
                                                  for i in itens if i["quando"] and i["estado"] in ("aprovado", "por_aprovar"))]
     if len(vazios) >= 4:
         alertas.append(("", f"Nos próximos 7 dias há {len(vazios)} dias sem nada nas redes. O ideal são 3 publicações por semana."))
+    devolvidos = [i for i in itens if (i.get("papeis") or {}).get("verifica", {}).get("estado") == "devolvido" and not i.get("verificado")
+                  and i["estado"] in ("por_aprovar", "alteracao")]
+    if devolvidos:
+        alertas.append(("", f"O revisor devolveu {len(devolvidos)} peça(s) para corrigir antes de chegarem a ti."))
+    if em_ver:
+        alertas.append(("", f"{len(em_ver)} peça(s) ainda em verificação: aparecem em «Por aprovar» assim que o revisor as aprovar."))
+    for dia, tot in sorted({i["quando"].astimezone(LX).date(): i["dia_emails"] for i in itens if i.get("dia_emails")}.items()):
+        if tot["aprovado"] > LIMITE_EMAILS_DIA:
+            alertas.append(("erro", f"Dia {dia.strftime('%d/%m')}: {tot['aprovado']} emails aprovados, acima do limite de {LIMITE_EMAILS_DIA}."))
     if desconhecido:
         alertas.append(("erro", desconhecido))
     try:
@@ -882,3 +1136,46 @@ def instalar_menu() -> None:
 
     inicio.pagina_inicio = pagina_inicio
     inicio._MARKETING_INSTALADO = True
+
+
+# --- linha de comandos para os agentes (papéis Faz / Verifica / Consolida) -----------------------------------------------------
+
+def _main(argv=None) -> int:
+    import argparse
+    import sqlite3
+    ap = argparse.ArgumentParser(prog="python -m controlcenter.marketing_web")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("itens", help="lista em JSON a fila (por aprovar, alteração, aprovado) com hash e papéis")
+    pp = sub.add_parser("papel", help="regista um papel")
+    pp.add_argument("--chave", required=True)
+    pp.add_argument("--papel", required=True, choices=sorted(PAPEIS))
+    pp.add_argument("--estado", required=True)
+    pp.add_argument("--autor", required=True)
+    pp.add_argument("--nota", default="")
+    pp.add_argument("--hash", default="", help="hash que o autor viu (de «itens»); recusa se o conteúdo entretanto mudou")
+    a = ap.parse_args(argv)
+    con = sqlite3.connect(Path(__file__).resolve().parents[1] / "dados" / "aios.db")
+    if a.cmd == "itens":
+        itens, aviso = recolher(con)
+        out = [{"chave": i["chave"], "tipo": i["tipo"], "estado": i["estado"], "quando": _lx(i["quando"]), "titulo": i["titulo"],
+                "canais": i["canais"], "hash": i["hash"], "verificado": i.get("verificado"), "destinatarios": i.get("destinatarios"),
+                "dia_emails": i.get("dia_emails"), "papeis": i.get("papeis"), "texto": i["texto"][:3000]}
+               for i in itens if i["estado"] in ("por_aprovar", "alteracao", "aprovado", "falhou")]
+        print(json.dumps({"aviso": aviso, "itens": out}, ensure_ascii=False, indent=1, default=str))
+        return 0
+    if a.hash:
+        itens, _ = recolher(con)
+        it = next((i for i in itens if i["chave"] == a.chave), None)
+        if not it or it["hash"] != a.hash:
+            print("RECUSADO: o conteúdo mudou desde que o viste (ou o item já não existe). Volta a correr «itens».")
+            return 2
+    try:
+        print(json.dumps(registar_papel(con, a.chave, a.papel, a.estado, a.autor, a.nota, a.hash), ensure_ascii=False))
+    except ValueError as exc:
+        print(f"RECUSADO: {exc}")
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_main())
