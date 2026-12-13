@@ -141,6 +141,8 @@ def _reels() -> list[dict]:
                 continue
             est = base or ("rejeitado" if j.get("rejected") else "aprovado" if j.get("approved") else "por_aprovar")
             alvo = ", ".join({"instagram": "Instagram", "facebook": "Facebook"}.get(t, t) for t in j.get("targets") or [])
+            if j.get("postiz") and est == "aprovado":
+                alvo += " · já agendado no Postiz"
             out.append({"tipo": "reel", "chave": f"reel:{rid}", "ref": rid, "ficheiro": str(f), "titulo": j.get("title") or ((j.get("caption") or "").splitlines() or [rid])[0][:90],
                         "texto": j.get("caption") or "", "quando": _utc(j.get("publish_at")), "canais": alvo, "estado": est,
                         "media": f"/marketing/media/reel/{rid}", "hash": _hash(j.get("caption"), j.get("publish_at"), j.get("video_url"), j.get("targets")),
@@ -372,6 +374,8 @@ def decidir(con, chave: str, h: str, acao: str, nota: str) -> str:
         if f.parent != PUB / "queue":
             raise ValueError("este reel já não está na fila")
         j = json.loads(f.read_text(encoding="utf-8"))
+        if acao == "desaprovar" and j.get("postiz"):
+            raise ValueError("este reel já foi enviado ao Postiz e está agendado lá: para o cancelar, pede ao Claude ou apaga-o no Postiz")
         j["approved"] = acao == "aprovar"
         j.pop("rejected", None)
         j["approved_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds") if acao == "aprovar" else None
@@ -534,7 +538,8 @@ def _publicador() -> dict:
         pass
     log = PUB / "cron.log"
     ultima = datetime.fromtimestamp(log.stat().st_mtime, timezone.utc) if log.is_file() else None
-    return {"ligado": {"META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_USER_ID"} <= chaves, "ultima": ultima}
+    motor = "Postiz" if "POSTIZ_API_KEY" in chaves else "Meta" if {"META_PAGE_TOKEN", "META_PAGE_ID", "META_IG_USER_ID"} <= chaves else ""
+    return {"ligado": bool(motor), "motor": motor, "ultima": ultima}
 
 
 def _mailings() -> list[dict]:
@@ -562,7 +567,7 @@ def pagina_geral(con) -> str:
     pub = _publicador()
     reels_aprov = [i for i in itens if i["tipo"] == "reel" and i["estado"] == "aprovado"]
     if not pub["ligado"]:
-        alertas.append(("erro" if reels_aprov else "", "Os reels ainda não saem sozinhos: falta ligar a app Meta (token, ID da página e do Instagram)."
+        alertas.append(("erro" if reels_aprov else "", "Os reels ainda não saem sozinhos: falta ligar o Postiz (assinatura, contas das redes e chave da API)."
                         + (f" Tens {len(reels_aprov)} reel(s) aprovado(s) à espera disso." if reels_aprov else "")))
     for i in itens:
         if i["estado"] == "falhou":
@@ -591,7 +596,7 @@ def pagina_geral(con) -> str:
     al = "".join(f"<div class='mk-al {c}'>{'⚠️' if c == 'erro' else '👉'} {E(t)}</div>" for c, t in alertas) or "<div class='mk-al ok'>✓ Tudo em ordem.</div>"
     ag = "".join(f"<a class='{EST[i['estado']][1]}' href='{R_APROVAR}#{E(i['chave'])}'>{ICONE[i['tipo']]} <b>{E(DIAS[i['quando'].astimezone(LX).weekday()] + i['quando'].astimezone(LX).strftime(' %d/%m %H:%M'))}</b> · "
                  f"{E(i['titulo'][:80])} <span class=m>({E(EST[i['estado']][0])} · {E(i['canais'])})</span></a>" for i in prox7)
-    estado_pub = ("✓ ligado" if pub["ligado"] else "✕ falta a app Meta") + (f" · última verificação {_lx(pub['ultima'])}" if pub["ultima"] else "")
+    estado_pub = (f"✓ ligado ({pub['motor']})" if pub["ligado"] else "✕ falta ligar o Postiz") + (f" · última verificação {_lx(pub['ultima'])}" if pub["ultima"] else "")
     return (f"<style>{CSS}</style><p class=sub>O painel do marketing: o que está à tua espera, o que vai sair e como está a correr. "
             "O trabalho faz-se no Odoo, no servidor e nas redes; aqui vês e decides.</p>"
             f"<div class=mk-kpis>{kpis}</div><h2>Alertas</h2>{al}"
