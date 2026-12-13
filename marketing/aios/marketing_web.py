@@ -588,10 +588,12 @@ def decidir(con, chave: str, h: str, acao: str, nota: str) -> str:
         raise ValueError("ação inválida")
     if acao == "alterar" and not nota.strip():
         raise ValueError("escreve o que queres mudar")
-    itens, _ = recolher(con)
+    itens, aviso = recolher(con)
     it = next((i for i in itens if i["chave"] == chave), None)
     if not it:
-        raise ValueError("já não encontro este item (foi apagado ou mudou de sítio)")
+        if aviso:
+            raise ValueError("não consegui ler o sistema agora (" + aviso[:160] + "). Nada foi feito: tenta outra vez daqui a um minuto")
+        raise ValueError("já não encontro este item (foi apagado ou mudou de sítio): atualiza a página")
     if it["hash"] != h:
         raise ValueError("o conteúdo mudou desde que o abriste: vê outra vez antes de decidir")
     if acao == "desaprovar":
@@ -738,10 +740,10 @@ def editar(con, chave: str, h: str, texto: str, quando: str) -> str:
         raise ValueError("data inválida")
     if q < datetime.now(timezone.utc) + timedelta(minutes=10):
         raise ValueError("escolhe uma data e hora no futuro (pelo menos daqui a 10 minutos)")
-    itens, _ = recolher(con)
+    itens, aviso = recolher(con)
     it = next((i for i in itens if i["chave"] == chave), None)
     if not it:
-        raise ValueError("já não encontro este item")
+        raise ValueError(("não consegui ler o sistema agora: tenta outra vez daqui a um minuto" if aviso else "já não encontro este item: atualiza a página"))
     if it["hash"] != h:
         raise ValueError("o conteúdo mudou desde que o abriste: vê outra vez antes de editar")
     if it["estado"] not in ("por_aprovar", "alteracao"):
@@ -992,6 +994,7 @@ def instalar(app, rt, segredo: str, sessao_segundos: int, aprovador: str = "rodr
     from fastapi import Request
     from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
     from itsdangerous import BadSignature, TimestampSigner
+    from starlette.concurrency import run_in_threadpool   # 13/12: as chamadas MCP usam asyncio.run e não podem correr dentro do loop
     signer = TimestampSigner(segredo)
 
     def sessao_ok(req: Request) -> bool:
@@ -1056,9 +1059,9 @@ def instalar(app, rt, segredo: str, sessao_segundos: int, aprovador: str = "rodr
         if not sessao_ok(req):
             return RedirectResponse("/login", status_code=303)
         f = {k: str(v) for k, v in (await req.form()).items()}
-        chave = f.get("chave", "")[:140]
+        chave = f.get("chave", "")[:300]
         try:
-            msg, recusado = editar(rt.repo.con, chave, f.get("hash", "")[:40], f.get("texto", "")[:5000], f.get("quando", "")[:20]), None
+            msg, recusado = await run_in_threadpool(editar, rt.repo.con, chave, f.get("hash", "")[:40], f.get("texto", "")[:5000], f.get("quando", "")[:20]), None
         except ValueError as exc:
             msg, recusado = f"Não guardado: {exc}", str(exc)
         except Exception as exc:  # noqa: BLE001
@@ -1074,9 +1077,9 @@ def instalar(app, rt, segredo: str, sessao_segundos: int, aprovador: str = "rodr
         if not sessao_ok(req):
             return RedirectResponse("/login", status_code=303)
         f = {k: str(v) for k, v in (await req.form()).items()}
-        chave, h, acao, nota = f.get("chave", "")[:140], f.get("hash", "")[:40], f.get("acao", "")[:20], f.get("nota", "")[:2000]
+        chave, h, acao, nota = f.get("chave", "")[:300], f.get("hash", "")[:40], f.get("acao", "")[:20], f.get("nota", "")[:2000]
         try:
-            msg = decidir(rt.repo.con, chave, h, acao, nota)
+            msg = await run_in_threadpool(decidir, rt.repo.con, chave, h, acao, nota)
             recusado = None
         except ValueError as exc:
             msg, recusado = f"Não feito: {exc}", str(exc)
