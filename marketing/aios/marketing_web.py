@@ -313,7 +313,10 @@ def _respostas(con, assuntos_campanhas: set) -> list[dict]:
                 est = "publicado" if tipo_u == "enviar" else "rejeitado"
             else:
                 est, erro = "falhou", re.sub(r"<[^>]+>", "", res_u or "")[:300]
-        para = ", ".join(reg.get("to") or [])
+        todos = reg.get("to") or []          # o registo do conector junta To e CC; os @rodmarle.com vão em cópia
+        fora = [e for e in todos if not e.lower().endswith("@rodmarle.com")]
+        dentro = [e for e in todos if e.lower().endswith("@rodmarle.com")]
+        para = ", ".join(fora or todos) + (f" (cópia interna: {', '.join(dentro)})" if fora and dentro else "")
         out.append({"tipo": "resposta", "chave": f"resposta:{did}", "ref": did, "titulo": reg.get("subject") or "(sem assunto)",
                     "texto": reg.get("body_text") or "", "quando": None, "canais": f"Email para {para}", "estado": est,
                     "media": "", "hash": h, "erro": erro, "ficha": bool(reg.get("ficha")),
@@ -1061,7 +1064,7 @@ def instalar(app, rt, segredo: str, sessao_segundos: int, aprovador: str = "rodr
         f = {k: str(v) for k, v in (await req.form()).items()}
         chave = f.get("chave", "")[:300]
         try:
-            msg, recusado = await run_in_threadpool(editar, rt.repo.con, chave, f.get("hash", "")[:40], f.get("texto", "")[:5000], f.get("quando", "")[:20]), None
+            msg, recusado = await run_in_threadpool(editar, rt.repo.con, chave, f.get("hash", "")[:128], f.get("texto", "")[:5000], f.get("quando", "")[:20]), None
         except ValueError as exc:
             msg, recusado = f"Não guardado: {exc}", str(exc)
         except Exception as exc:  # noqa: BLE001
@@ -1077,7 +1080,7 @@ def instalar(app, rt, segredo: str, sessao_segundos: int, aprovador: str = "rodr
         if not sessao_ok(req):
             return RedirectResponse("/login", status_code=303)
         f = {k: str(v) for k, v in (await req.form()).items()}
-        chave, h, acao, nota = f.get("chave", "")[:300], f.get("hash", "")[:40], f.get("acao", "")[:20], f.get("nota", "")[:2000]
+        chave, h, acao, nota = f.get("chave", "")[:300], f.get("hash", "")[:128], f.get("acao", "")[:20], f.get("nota", "")[:2000]
         try:
             msg = await run_in_threadpool(decidir, rt.repo.con, chave, h, acao, nota)
             recusado = None
