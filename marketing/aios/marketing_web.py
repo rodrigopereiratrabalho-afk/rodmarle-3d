@@ -624,7 +624,7 @@ def _bloco_google() -> str:
     ativas = sum(1 for c in camps if c.get("status") == "ENABLED")
     return ("<h2>Google Ads</h2>" + (f"<p class=aviso>{E(aviso)}</p>" if aviso else "")
             + f"<p class=m>{ativas} campanha(s) ativa(s). As conversões antigas incluem ações que não são vendas (ex.: instalações da app); "
-              "estão a ser limpas antes de voltar a investir.</p>"
+              "têm de ser limpas antes de voltar a investir.</p>"
             + ("<div style='overflow-x:auto'><table class=mk-tab><tr><th>Campanha</th><th>Estado</th><th>Tipo</th><th>Orçamento/dia</th>"
                f"<th>Impressões</th><th>Cliques</th><th>Custo</th><th>Conversões</th></tr>{linhas}</table></div>" if linhas else "")
             + "<h2>Site: Search Console e Google Analytics</h2><p class=m>Por ligar: falta a tua autorização Google (só leitura) "
