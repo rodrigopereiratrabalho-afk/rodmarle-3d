@@ -24,8 +24,8 @@ O marketing é um departamento do AIOS (sistema de vários agentes da Rodmarle).
 | Papel | Quem | O que faz | Onde fica registado |
 |---|---|---|---|
 | 1. **Faz** | Agente executor (a thread ou tarefa agendada dona do tema) | Produz o trabalho: email, post, reel, página, anúncio, resposta a um cliente | Rascunho no sistema certo (Odoo, servidor, ai@, Wix) |
-| 2. **Verifica** | Agente verificador independente (outro agente, nunca o que fez) | Confere com a lista de verificação da secção 6. Rejeita ou devolve com correções | Nota "verificado" ou "devolvido" no Control Center |
-| 3. **Consolida** | Agente de Marketing (coordenação) | Junta as peças numa só entrega coerente (calendário, campanha, relatório), resolve conflitos de datas e limites | Fila "Por aprovar" do Control Center |
+| 2. **Verifica** | Revisor independente: um subagente revisor novo, lançado pela thread que consolida, que não participou na produção | Confere a peça real com a lista da secção 6 e com os dados do Odoo. Aprova para consolidação ou devolve com correções concretas | Nota "verificado" ou "devolvido" no Control Center (enquanto o Control Center não mostrar o estado por papel, fica no relatório da thread) |
+| 3. **Consolida** | Agente de Marketing: a thread dona do tema | Junta as peças numa só entrega coerente (calendário, campanha, relatório), resolve conflitos de datas e limites | Fila "Por aprovar" do Control Center |
 | 4. **Aprova** | **Rodrigo**, só no Control Center | Aprova, pede alteração ou rejeita. Só depois disto algo é enviado, publicado ou pago | Tabela de decisões do Control Center |
 
 Regras dos papéis:
@@ -50,14 +50,14 @@ O **Control Center do AIOS** é a base: é lá que se vê tudo e se aprova tudo.
 
 | Ferramenta | Para quê | Estado em 13/12/2026 |
 |---|---|---|
-| **Control Center › Marketing** (servidor, `controlcenter/marketing_web.py`) | Visão geral, Por aprovar, Calendário, Resultados, Emails | Funciona (rotas ativas). Nenhuma aprovação feita ainda. Código sem controlo de versões nem cópia de segurança |
+| **Control Center › Marketing** | Visão geral, Por aprovar, Calendário, Resultados, Emails | Funciona. Nenhuma aprovação feita ainda. Código guardado com histórico de versões no servidor e no GitHub |
 | **Odoo › CRM** | Pedidos de orçamento e oportunidades | Parado desde 27/10. Os pedidos do site Wix não entram no Odoo |
 | **Odoo › Email Marketing** | Campanhas por email (remetente ai@, respostas para geral@) | Funciona. **Limite do Odoo: 248 emails por dia** |
 | **Odoo › Social Marketing** | Posts com imagem no Facebook, Instagram, LinkedIn e YouTube | Contas ligadas. Nunca publicou nada (9 posts à espera de aprovação) |
-| **Publicador do servidor** (`/opt/rodmarle/social-publisher`) + **Postiz** | Reels e vídeos (o Odoo não publica vídeo) | Cron ativo, mas **sem chave** (Postiz ou Meta): ainda não publica |
+| **Publicador de reels do servidor** + **Postiz** | Reels e vídeos (o Odoo não publica vídeo) | Corre de 15 em 15 minutos, mas **sem chave** (Postiz ou Meta): ainda não publica. O botão Aprovar dos reels fica desligado até haver chave |
 | **Outlook ai@ / geral@** | ai@ escreve rascunhos; geral@ recebe pedidos e respostas | geral@ reencaminha para o Rodrigo e copia para ai@ |
 | **Site Wix** (www.rodmarle.com) | Site em produção até à migração | Sem botão "Pedir orçamento" no início. Formulários chegam à geral@ |
-| **Site Odoo** (rodmarle-lda.odoo.com) | Site novo, em desenvolvimento (noindex) | Em preparação. Mostra ainda o telemóvel pessoal |
+| **Site Odoo** (rodmarle-lda.odoo.com) | Site novo, em desenvolvimento (escondido do Google) | Em preparação. Mostra ainda o telemóvel pessoal |
 | **Google Ads** (conta 5046798345) | Anúncios pagos | Tudo em pausa. Conversões mal configuradas |
 | **Google Analytics 4 / Search Console / Merchant Center** | Medir visitas, pesquisa e loja Google | Não ligados ao AIOS. Merchant Center com acesso expirado |
 | **Repositório rodmarle-3d** | 3D, imagens dos posts, reels e este manual | Ativo |
@@ -78,9 +78,9 @@ O **Control Center do AIOS** é a base: é lá que se vê tudo e se aprova tudo.
 4. Depois do envio: respostas reais contam-se na geral@ (o Odoo não as vê).
 
 ### 4.3 Post com imagem (Odoo) e reel (servidor/Postiz)
-1. **Faz:** imagem real ou render (fundo branco, sem sombras), texto do lado do cliente, contacto rodmarle.com / geral@rodmarle.com, campanha UTM.
+1. **Faz:** imagem real ou render (fundo branco, sem sombras), texto do lado do cliente, contacto rodmarle.com / geral@rodmarle.com, etiqueta da campanha (para medir de onde vêm os pedidos).
 2. **Verifica:** data no futuro, conta certa, sem WhatsApp, sem marcas, preço igual ao Odoo, imagem visível no Control Center.
-3. **Consolida** no calendário (cadência da secção 5). **Aprova** no Control Center → Odoo agenda o post; o reel fica `approved:true` e o publicador envia.
+3. **Consolida** no calendário (cadência da secção 5). **Aprova** no Control Center: o Odoo agenda o post; o reel fica aprovado e o publicador envia-o na data marcada.
 
 ### 4.4 Anúncios pagos
 Só com: conversão "pedido de orçamento" a medir corretamente, página com botão de orçamento e orçamento aprovado pelo Rodrigo. Estacas têm margem de cerca de 8 %: cada campanha tem de provar retorno positivo em 30 dias ou para.
@@ -100,39 +100,39 @@ Só fica online quando cumpre a lista "produto pronto para venda" (Fusion, desen
 
 Cadência de conteúdos (meta): 3 posts por semana em Facebook e Instagram, 1 por semana no LinkedIn, 1 reel por semana quando o publicador tiver chave.
 
-| Indicador | Meta |
-|---|---|
-| Pedidos respondidos em 48 h | 100 % |
-| Estacas vendidas por mês | 1 camião (≈ 2 200) a partir de fevereiro |
-| Pedidos por mês, por categoria | Mobiliário 4 · Pérgulas 2 · Sinalética 3 orçamentos · Perfis 8 · Entidades públicas 10 contactos / 3 pedidos |
-| Emails: taxa de devolução (bounce) | abaixo de 5 % |
-| Emails por dia | no máximo 240 |
-| Posts publicados por semana | 3 (FB/IG) + 1 (LinkedIn) |
-| Custo por pedido nos anúncios | a definir no primeiro mês de anúncios (hipótese a validar) |
+| Indicador | Meta | Valor a 13/12/2026 |
+|---|---|---|
+| Pedidos respondidos em 48 h | 100 % | Em 60 dias: 26 pedidos, 16 respondidos (62 %), 9 deles em até 4 dias; 10 sem resposta (mais 1 inscrição no site sem contacto) |
+| Estacas vendidas por mês | 1 camião (≈ 2 200) a partir de fevereiro | ≈ 1 700 vendidas (2 clientes, novembro/dezembro) |
+| Pedidos por mês, por categoria (a partir de janeiro) | Mobiliário 4 · Pérgulas 2 · Sinalética 3 orçamentos · Perfis 8 · Vedações 2 orçamentos e 1 adjudicação por trimestre · Entidades públicas 10 contactos / 3 pedidos | Sem medição: CRM parado desde 27/10 |
+| Emails: taxa de devolução | abaixo de 5 % | 9,1 % (campanhas de 10/11) |
+| Emails por dia | no máximo 240 | Respeitado nos envios marcados de 15 a 18/12 |
+| Posts publicados por semana | 3 (Facebook/Instagram) + 1 (LinkedIn) | 0 (último a 27/05) |
+| Custo por pedido nos anúncios | a definir no primeiro mês de anúncios (hipótese a validar) | Sem anúncios ativos |
 
 ## 6. Lista de verificação (papel "Verifica")
 
 Toda a peça é recusada se falhar um destes pontos:
 1. Começa pela dor do cliente, não pela empresa.
 2. Contacto = rodmarle.com e geral@rodmarle.com. **Nunca o WhatsApp 918 049 320** (pessoal do Rodrigo).
-3. Nunca marcas de fornecedores (ex.: PECOL); escreve-se "bucha segmentada M10x90".
+3. Nunca o nome do fabricante de peças compradas (buchas, parafusos); escreve-se, por exemplo, "bucha segmentada M10x90".
 4. Preço = preço do Odoo. Medidas = modelo do Fusion. Garantia: 20 anos plástico puro; 5 anos se tiver ferro/aço.
 5. Imagens: renders ou fotos reais da Rodmarle, fundo branco, sem sombras, perfis maciços (nunca ocos).
 6. Moradas de levantamento só na página Contactos. Levantamento: produtos acabados em Alcobaça; estacas e perfis em Vila Nova de Famalicão.
 7. Emails: remetente ai@, resposta geral@, até 240 por dia, excluídos os que já responderam.
-8. Rascunhos ai@: sem "Bom dia" (usar "Exmos. Senhores," para entidades), sem valores em € (o validador bloqueia), anexos prometidos estão mesmo anexados.
-9. Golfe: não contactar o Pestana nem usar as suas fotos.
+8. Rascunhos de resposta na ai@: sem "Bom dia" (para entidades usar "Exmos. Senhores,") e sem valores em €, porque o validador da ai@ os bloqueia; as campanhas do Odoo podem abrir com "Bom dia" e ter preços. Os anexos prometidos estão mesmo anexados.
+9. Golfe: o campo servido por revenda não é contactado diretamente e as suas fotos não são usadas; nos textos diz-se "campos no Algarve já usam este material".
 10. Data de publicação ou envio no futuro e sem choque com outra peça no mesmo dia.
 
 ## 7. Auditoria semanal (obrigatória)
 
 Todas as sextas, a tarefa "Auditoria semanal do marketing" verifica, com dados reais e sem enviar nem publicar nada:
 1. **Pedidos:** pedidos na geral@ sem resposta há mais de 48 h; pedidos aceites à espera.
-2. **Emails Odoo:** rascunhos com data passada; campanhas que somadas passam 240 num dia; falhas (mail.mail em exceção); devoluções.
+2. **Emails Odoo:** rascunhos com data passada; campanhas que somadas passam 240 num dia; emails que falharam; devoluções.
 3. **Social:** posts com data passada; posts publicados vs. planeados; erros de publicação; contas desligadas.
-4. **Publicador e Control Center:** chave presente, fila, falhas; rotas do Control Center respondem; aprovações feitas.
+4. **Publicador e Control Center:** chave presente, reels na fila, falhas; páginas do Control Center a responder; aprovações feitas.
 5. **CRM:** pedidos parados no estágio 01, atividades atrasadas.
-6. **Site e anúncios:** botão de orçamento visível, telemóvel pessoal ausente, noindex do site Odoo, campanhas ativas e gasto, conversões a registar.
+6. **Site e anúncios:** botão de orçamento visível, telemóvel pessoal ausente, site Odoo ainda escondido do Google, campanhas ativas e gasto, conversões a registar.
 7. **Regras:** procura de 918 049 320, marcas de fornecedores e preços diferentes do Odoo em tudo o que está por aprovar.
 8. **Tarefas agendadas:** as rotinas de segunda correram e reportaram.
 
@@ -145,7 +145,16 @@ Resultado: corrige sozinha o que é seguro e reversível; ao Rodrigo só chegam 
 - O Odoo não publica vídeos no Facebook/Instagram: reels vão pelo publicador do servidor.
 - O Odoo online não aceita módulos próprios.
 - As vendas de estacas são faturadas pela Res e Fluxo, não pela Rodmarle: o Odoo da Rodmarle não as mostra.
-- As ferramentas Wix "_dev" leem o site Wix de desenvolvimento, não o www.rodmarle.com.
+- As ferramentas Wix de que o Claude dispõe leem o site Wix de desenvolvimento, não o www.rodmarle.com.
+
+## Anexo técnico (para os agentes)
+
+- Control Center: `/opt/rodmarle/apps/aios-v2/controlcenter/marketing_web.py` (git do servidor, ramo conhecimento; cópia no GitHub rodmarle-3d `marketing/aios/`). Decisões na tabela `marketing_decisoes` de `dados/aios.db`.
+- Publicador: `/opt/rodmarle/social-publisher/publisher.py` (git local), cron `/etc/cron.d/rodmarle-social-publisher` (15 min), trabalhos em `queue/` com `approved` e `publish_at`; chaves em `.env` (`POSTIZ_API_KEY` ou `META_PAGE_TOKEN`/`META_PAGE_ID`/`META_IG_USER_ID`). Comandos: `publisher.py check | dry-run | run`.
+- Odoo: mailing.mailing (limite 248/dia; as respostas não entram porque não há servidor de entrada para a geral@), social.post e social.live.post, crm.lead, utm.campaign 2 "Estacas Ø90". Listas: 2 agricultores continente, 3 Açores/Madeira, 4 entidades/natureza.
+- Anexos para rascunhos ai@: só a partir de `/opt/rodmarle/anexos-rascunhos`.
+- Google Ads 5046798345 (gestor 3209415693); Merchant Center 5316569094.
+- Tarefas agendadas: estacas `trig_01D2kzkxW4CP4Qi93V6G82D6`; categorias `trig_01G2mPAUdFRM4wrDYm6LoEb7`; auditoria semanal `trig_019NLPX4R883zkhDTMQ2idfP` (sextas 15h07, próxima 18/12).
 
 ## 9. Histórico
 
