@@ -3,7 +3,7 @@ codigo: PR-MKT-01
 titulo: Manual do Departamento de Marketing
 versao: V1.0
 data: 2026-12-13
-estado: RASCUNHO — aguarda aprovação do Rodrigo
+estado: APROVADO — Rodrigo Pereira, 13/12/2026
 departamento: Marketing
 dono: Rodrigo Pereira (aprova) · Agente de Marketing do AIOS / Claude (executa)
 ---
@@ -164,4 +164,4 @@ Resultado: corrige sozinha o que é seguro e reversível; ao Rodrigo só chegam 
 
 | Versão | Data | Alterações | Decidido por |
 |---|---|---|---|
-| V1.0 | 13/12/2026 | Primeira versão: organização em 4 papéis, ferramentas, fluxos, metas, lista de verificação, controlo diário de pedidos e auditoria semanal, incluindo os testes dos botões do Control Center (regras do Rodrigo de 13/12/2026) | Rodrigo Pereira (a aprovar) |
+| V1.0 | 13/12/2026 | Primeira versão: organização em 4 papéis, ferramentas, fluxos, metas, lista de verificação, controlo diário de pedidos e auditoria semanal, incluindo os testes dos botões do Control Center (regras do Rodrigo de 13/12/2026) | Rodrigo Pereira (aprovado a 13/12/2026) |
