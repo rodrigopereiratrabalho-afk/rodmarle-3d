@@ -423,6 +423,12 @@
     "d": "Ripas em plástico 100% reciclado que dão sombra filtrada."
    },
    {
+    "p": "1.25 2.45 0",
+    "o": "60deg 70deg 8m",
+    "t": "Vigas com reforço em aço",
+    "d": "As 7 vigas de 100 x 100 mm têm uma alma de aço por dentro: não cedem nem fazem barriga com o tempo e o sol."
+   },
+   {
     "p": "1.25 1.3 1.3",
     "n": "1 0 0",
     "o": "40deg 75deg 8m",
@@ -453,9 +459,10 @@
    "b"
   ],
   "mat": [
-   "Plástico 100% reciclado e reciclável"
+   "Plástico 100% reciclado e reciclável",
+   "Vigas com reforço interno em aço"
   ],
-  "garantia": 20,
+  "garantia": 5,
   "size": "3 × 3 m"
  },
  {
