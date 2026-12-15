@@ -1,0 +1,5 @@
+{"src": "/mnt/user-data/uploads/rodmarle_renders/banco-13a-1900-v2.json", "out": "/home/user/w/b13-raw.glb", "up": [2, 1], "x": [0, 1], "z": [1, -1], "ground": -20, "center": [1449, 258], "W": 1914, "D": 524, "H": 850,
+ "footprints": [[-893, -774, 172, 222], [-893, -774, -222, -172], [-66, 52, 172, 222], [-66, 52, -222, -172], [760, 879, 172, 222], [760, 879, -222, -172]],
+ "fix_x": [886, 767], "fix_z": [222, 172],
+ "labels": {"xin": "1534 mm entre pés", "xout": "1772 mm fora a fora", "zin": "344 mm", "zout": "444 mm", "note": "3 pés em perfil 120 x 50 mm, enterrados 300 mm"},
+ "screws": "holes", "screw_look": "hole", "note": "Fusion BANCO 13A COM COSTAS 1900 (15/12): pecas ligadas na ultima versao (furos 2/tabua), transformadas da montagem v8"}

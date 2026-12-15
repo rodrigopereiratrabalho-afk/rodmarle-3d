@@ -1,0 +1,220 @@
+{
+ "file": "banco-13a-1900",
+ "name": "Banco 13A com costas 1900",
+ "orbit": "-30deg 68deg 6m",
+ "target": "0m 0.4m 0m",
+ "mode": "c",
+ "bury": 0.3,
+ "fp": [
+  [
+   -0.893,
+   -0.774,
+   0.172,
+   0.222
+  ],
+  [
+   -0.893,
+   -0.774,
+   -0.222,
+   -0.172
+  ],
+  [
+   -0.066,
+   0.052,
+   0.172,
+   0.222
+  ],
+  [
+   -0.066,
+   0.052,
+   -0.222,
+   -0.172
+  ],
+  [
+   0.76,
+   0.879,
+   0.172,
+   0.222
+  ],
+  [
+   0.76,
+   0.879,
+   -0.222,
+   -0.172
+  ]
+ ],
+ "hs": [
+  {
+   "p": "0 0.45 0.05",
+   "o": "-15deg 45deg 4.5m",
+   "t": "Assento em plástico 100% reciclado",
+   "d": "3 perfis com 1,90 m (120 + 100 + 120 mm), com proteção UV. Não apodrecem, não lascam e não precisam de pintura nem verniz.",
+   "pt": "Assento",
+   "m": "Plástico 100% reciclado"
+  },
+  {
+   "p": "0.3 0.8 -0.2",
+   "n": "0 0 1",
+   "o": "-20deg 70deg 4m",
+   "t": "Costas",
+   "d": "2 perfis de 100 x 50 mm com 1,90 m, aparafusados por trás aos 3 pés de trás.",
+   "pt": "Costas",
+   "m": "Plástico 100% reciclado"
+  },
+  {
+   "p": "0.82 0.2 0.222",
+   "n": "0 0 1",
+   "o": "20deg 75deg 3.5m",
+   "t": "3 apoios chumbados ao chão",
+   "d": "Cada apoio tem 2 pés em perfil de 120 x 50 mm que ficam enterrados 30 cm em betão. O banco não sai do sítio.",
+   "pt": "3 apoios",
+   "m": "Plástico 100% reciclado"
+  },
+  {
+   "p": "-0.833 0.8 -0.222",
+   "n": "0 0 -1",
+   "o": "160deg 80deg 1.6m",
+   "t": "Parafusos de aglomerado em inox A2",
+   "d": "Torx, de cabeça de embeber, 2 por tábua em cada apoio. O assento é aparafusado por baixo: não tem parafusos à vista.",
+   "pt": "Parafusos Torx",
+   "m": "Inox A2",
+   "side": "l"
+  }
+ ],
+ "no_fix": [
+  "n",
+  "b"
+ ],
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Parafusaria em inox A2"
+ ],
+ "garantia": 20,
+ "size": "1900 mm",
+ "fix": [
+  {
+   "key": "c",
+   "label": "Chumbada",
+   "anim": "c",
+   "native": true,
+   "steps": [
+    "Abrir uma cova de 30 x 30 cm com 30 cm de fundo debaixo de cada pé",
+    "Pousar o banco com os pés dentro das covas, nivelado e a prumo",
+    "Encher as covas com betão até ao nível do chão",
+    "Deixar o betão ganhar presa antes de usar"
+   ],
+   "req": [
+    "O que é preciso",
+    "6 covas de 30 x 30 cm com 30 cm de fundo, uma em cada pé (3 apoios com 2 pés cada).",
+    "Os pés (120 x 50 mm) já vêm 30 cm mais compridos, para ficarem enterrados.",
+    "Betão para encher as covas."
+   ],
+   "dropAt": 1,
+   "geo": {
+    "cov": [
+     [
+      -0.9835,
+      -0.6835,
+      -0.3,
+      -0.002,
+      0.047000000000000014,
+      0.347
+     ],
+     [
+      -0.9835,
+      -0.6835,
+      -0.3,
+      -0.002,
+      -0.347,
+      -0.047000000000000014
+     ],
+     [
+      -0.157,
+      0.143,
+      -0.3,
+      -0.002,
+      0.047000000000000014,
+      0.347
+     ],
+     [
+      -0.157,
+      0.143,
+      -0.3,
+      -0.002,
+      -0.347,
+      -0.047000000000000014
+     ],
+     [
+      0.6695,
+      0.9695,
+      -0.3,
+      -0.002,
+      0.047000000000000014,
+      0.347
+     ],
+     [
+      0.6695,
+      0.9695,
+      -0.3,
+      -0.002,
+      -0.347,
+      -0.047000000000000014
+     ]
+    ],
+    "fixS": [],
+    "mov": [
+     [
+      -0.893,
+      -0.774,
+      -0.29,
+      0,
+      0.172,
+      0.222
+     ],
+     [
+      -0.893,
+      -0.774,
+      -0.29,
+      0,
+      -0.222,
+      -0.172
+     ],
+     [
+      -0.066,
+      0.052,
+      -0.29,
+      0,
+      0.172,
+      0.222
+     ],
+     [
+      -0.066,
+      0.052,
+      -0.29,
+      0,
+      -0.222,
+      -0.172
+     ],
+     [
+      0.76,
+      0.879,
+      -0.29,
+      0,
+      0.172,
+      0.222
+     ],
+     [
+      0.76,
+      0.879,
+      -0.29,
+      0,
+      -0.222,
+      -0.172
+     ]
+    ],
+    "movS": []
+   }
+  }
+ ],
+ "fixDefault": "c"
+}
