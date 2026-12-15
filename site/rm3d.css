@@ -57,7 +57,7 @@
 .rm3d-v2 .rm3d-reset,.rm3d-v2 .rm3d-fs{position:absolute;top:24px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(11,48,57,.08);background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .rm3d-v2 .rm3d-reset{right:calc(min(360px,30%) + 96px)}.rm3d-v2 .rm3d-fs{right:calc(min(360px,30%) + 46px)}
 .rmx-title{position:absolute;left:clamp(20px,3vw,40px);bottom:124px;z-index:2;pointer-events:none;color:var(--ink)}
-.rmx-name{margin:0;font-size:clamp(44px,6.2vw,92px);line-height:.95;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.rmx-title{max-width:calc(68% - 60px)}.rmx-name{margin:0;font-size:clamp(44px,6.2vw,92px);line-height:.95;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
 .rmx-size{display:block;margin-top:6px;font-size:clamp(18px,1.8vw,26px);font-weight:500;letter-spacing:-.01em;color:var(--pet)}
 .rmx-chips{position:absolute;left:clamp(20px,3vw,40px);bottom:24px;right:calc(min(360px,30%) + 40px);z-index:3;display:flex;flex-wrap:wrap;gap:8px}
 .rmx-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(11,48,57,.1);background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px 6px 6px;font:600 13px/1 inherit;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
@@ -79,7 +79,9 @@
 .rm3d-v2 .rfp-ref-desc{font-size:16px!important;line-height:1.6!important;margin-top:0!important}
 .rm3d-v2 .rfp-ref-main.rm3d-on,.rm3d-v2 .rfp-ref-gallery{border:0!important;box-shadow:none!important}
 .rm3d-v2 .rfp-ref-back{position:relative;z-index:4}
+.rmx-name.rmx-long{font-size:clamp(36px,4.4vw,68px)}
 @media (max-width:900px){
+ .rmx-title{max-width:none}
  .rmx-hero{padding:0 12px;margin-bottom:24px}.rmx-stagewrap{height:auto;min-height:0;border-radius:20px;display:flex;flex-direction:column}
  .rm3d-v2 .rm3d-stage{position:relative;height:62vh;min-height:380px}
  .rmx-title{bottom:auto;top:76px}.rmx-name{font-size:40px}

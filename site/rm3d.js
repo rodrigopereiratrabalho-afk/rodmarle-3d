@@ -195,7 +195,7 @@
         fs.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation(); if(document.fullscreenElement){document.exitFullscreen();}else{(hero.requestFullscreen||hero.webkitRequestFullscreen).call(hero);}});
         /* bloco do titulo por cima do palco */
         var ttl=el('div','rmx-title'), nm=(C.name||'').split(/\s+(?=\d{3,4}\s*mm|\d{3,4}$)/);
-        ttl.appendChild(el('h2','rmx-name',nm[0]||C.name)); if(nm[1]){ttl.appendChild(el('span','rmx-size',nm[1].replace(/\s*mm$/,'')+' mm'));}else if(C.size){ttl.appendChild(el('span','rmx-size',C.size));}
+        ttl.appendChild(el('h2','rmx-name'+((nm[0]||C.name).length>14?' rmx-long':''),nm[0]||C.name)); if(nm[1]){ttl.appendChild(el('span','rmx-size',nm[1].replace(/\s*mm$/,'')+' mm'));}else if(C.size){ttl.appendChild(el('span','rmx-size',C.size));}
         /* Rodrigo 2026-12-01: as caracteristicas com o material ficam por baixo da medida (nada em cima do 3D) */
         function feats(){var ul=el('ul','rmx-feats'); if(C.mat){C.mat.forEach(function(t){var li=el('li'); li.appendChild(el('b','rmx-fm',t)); ul.appendChild(li);}); return ul;} C.hs.forEach(function(h){var li=el('li'); li.appendChild(el('span','rmx-fp',h.pt||h.t)); if(h.m){li.appendChild(el('b','rmx-fm',h.m));} ul.appendChild(li);}); return ul;}
         if(C.mat||(C.hs.length&&C.hs[0].m)){ttl.appendChild(feats()); ttl.classList.add('rmx-hasfeats');}
