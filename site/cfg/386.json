@@ -29,8 +29,8 @@
    "p": "0.3 0.29 0.137",
    "n": "0 0 1",
    "o": "-20deg 95deg 3.5m",
-   "t": "Travessa em tubo de aço",
-   "d": "Tubo de aço de 100 x 50 mm a todo o comprimento. Cada ripa é aparafusada por baixo com 2 parafusos: não há parafusos à vista no assento."
+   "t": "2 travessas em tubo de aço",
+   "d": "Dois tubos de aço de 100 x 50 mm a todo o comprimento, um à frente e outro atrás. Cada ripa é aparafusada por baixo com 2 parafusos em cada tubo: não há parafusos à vista no assento."
   },
   {
    "p": "0.95 0.15 0.2",
@@ -54,7 +54,7 @@
  ],
  "mat": [
   "Plástico 100% reciclado e reciclável",
-  "Travessa e apoios em aço",
+  "Travessas e apoios em aço",
   "Parafusaria em aço"
  ],
  "size": "1911 mm",
