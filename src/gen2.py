@@ -50,7 +50,7 @@ def box_uv(P,N):   # projecao em caixa: cada face usa os dois eixos do seu plano
     return np.stack([u,v],1)/TILE
 TONES={'p':[],'q':[]}
 mS = mat("Aco inox", [0.62,0.63,0.64,1], 0.4); j['materials'][-1]['pbrMetallicRoughness']['metallicFactor']=0.85
-groups={'p':([],[],[]),'s':([],[],[]),'q':([],[],[]),'t':([],[],[])}
+groups={'p':([],[],[]),'s':([],[],[]),'q':([],[],[]),'t':([],[],[]),'h':([],[],[])}
 EDGES=[]; EDGESQ=[]
 PIL=cfg.get('pillars',False)   # pilares verticais em grupo proprio (pergulas: chumbam-se primeiro, o resto monta-se depois)
 def feature_edges(w, idx, ang=30):
@@ -106,14 +106,14 @@ if SCR:
     items+= [(np.array(s_[:3])/1000,np.array(s_[3:6],float),s_[6]/1000 if len(s_)>6 else 0.006) for s_ in cfg.get('screws_add',[])]
     LOOK=cfg.get('screw_look','screw'); geos,nsc=SC.build(items,bx,look=LOOK); print('parafusos',nsc)
     if nsc:
-        for gk_,geo in zip(('s','t'),geos):
+        for gk_,geo in zip(('h' if LOOK=='hole' else 's','t'),geos):
             g=groups[gk_]; k=len(g[0]); g[0].extend(geo[0]); g[1].extend(geo[1]); g[2].extend([x+k for x in geo[3]])
 prims=[]; primQ=None
 mT = mat("Torx", [0.06,0.06,0.06,1], 0.8)
 if cfg.get('screw_look')=='hole':
-    j['materials'][mS]['name']='Furo escareado'; j['materials'][mS]['pbrMetallicRoughness'].update({"baseColorFactor":[0.045,0.045,0.047,1],"metallicFactor":0.0,"roughnessFactor":0.7})
+    mH = mat("Furo escareado", [0.045,0.045,0.047,1], 0.7)
     j['materials'][mT]['name']='Furo'; j['materials'][mT]['pbrMetallicRoughness'].update({"baseColorFactor":[0.004,0.004,0.004,1],"roughnessFactor":1.0})
-for k,m in (('p',mP),('s',mS),('q',mP),('t',mT)):
+for k,m in (('p',mP),('s',mS),('q',mP),('t',mT))+((('h',mH),) if cfg.get('screw_look')=='hole' else ()):
     P,N,I=groups[k]
     if not P: continue
     if k in TONES and TEX:
