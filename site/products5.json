@@ -1112,5 +1112,102 @@
   ],
   "garantia": 20,
   "size": "1900 mm"
+ },
+ {
+  "id": 386,
+  "file": "banco-7a",
+  "name": "Banco 7A",
+  "orbit": "-30deg 68deg 6m",
+  "target": "0m 0.3m 0m",
+  "mode": "b",
+  "fp": [
+   [
+    -0.9555,
+    -0.7475,
+    -0.24,
+    0.24
+   ],
+   [
+    0.7475,
+    0.9555,
+    -0.24,
+    0.24
+   ]
+  ],
+  "holes": [
+   [
+    -0.854,
+    -0.1815
+   ],
+   [
+    -0.854,
+    0.1815
+   ],
+   [
+    0.854,
+    -0.1815
+   ],
+   [
+    0.854,
+    0.1815
+   ]
+  ],
+  "zoom": [
+   "0.854m 0.03m 0m",
+   "35deg 55deg 2.4m"
+  ],
+  "hs": [
+   {
+    "p": "0 0.44 0",
+    "o": "-15deg 45deg 4.5m",
+    "t": "Assento em plástico 100% reciclado",
+    "d": "29 ripas de 100 x 50 mm, ao alto, com proteção UV. Não apodrecem, não lascam e não precisam de pintura nem verniz."
+   },
+   {
+    "p": "0.3 0.29 0.137",
+    "n": "0 0 1",
+    "o": "-20deg 95deg 3.5m",
+    "t": "Travessa em tubo de aço",
+    "d": "Tubo de aço de 100 x 50 mm a todo o comprimento. Cada ripa é aparafusada por baixo com 2 parafusos: não há parafusos à vista no assento."
+   },
+   {
+    "p": "0.95 0.15 0.2",
+    "n": "1 0 0",
+    "o": "60deg 75deg 3.5m",
+    "t": "2 apoios em aço",
+    "d": "Pés em chapa de aço de 8 mm, cada um com 2 furos para fixar ao chão."
+   },
+   {
+    "p": "-0.6 0.29 0.137",
+    "n": "0 0 1",
+    "o": "-30deg 95deg 3.5m",
+    "t": "Parafusaria em aço",
+    "d": "Parafusos em aço, do mesmo material das peças metálicas, para não haver corrosão entre metais diferentes."
+   }
+  ],
+  "steps": [
+   "Fazer uma base de betão com 30 cm de espessura debaixo de cada pé",
+   "Furar o betão pelos furos dos pés",
+   "Colocar 2 buchas segmentadas M10 x 90 em cada pé",
+   "Colocar anilha e porca e apertar"
+  ],
+  "req": [
+   "O que é preciso",
+   "2 bases de betão com 30 cm de espessura, uma debaixo de cada pé (30 x 60 cm).",
+   "4 buchas segmentadas M10 x 90: 2 em cada pé.",
+   "Apertar a porca ao binário indicado pelo fabricante da bucha."
+  ],
+  "bolt": "M10",
+  "no_fix": [
+   "n",
+   "c"
+  ],
+  "mat": [
+   "Plástico 100% reciclado e reciclável",
+   "Travessa e apoios em aço",
+   "Parafusaria em aço"
+  ],
+  "size": "1911 mm",
+  "garantia": 5
  }
 ]
