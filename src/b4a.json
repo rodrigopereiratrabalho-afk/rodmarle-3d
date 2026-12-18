@@ -1,0 +1,4 @@
+{"src": "/mnt/user-data/uploads/rodmarle_renders/banco-4a-v2.json", "out": "/home/user/w/b4-raw.glb", "up": [2, 1], "x": [0, 1], "z": [1, -1], "ground": 162.68, "center": [819.92, -16.46], "W": 2000, "D": 340, "H": 440,
+ "footprints": [[-900.9, -810.9, -170.5, 169.5], [-330.9, -240.9, -170.5, 169.5], [239.1, 329.1, -170.5, 169.5], [809.1, 899.1, -170.5, 169.5]], "fix_x": [899.1, 809.1], "fix_z": [169.5, -170.5],
+ "labels": {"xin": "1620 mm entre apoios", "xout": "1800 mm fora a fora", "zin": "340 mm", "zout": "340 mm", "note": "4 apoios em plástico, de 90 x 340 mm"},
+ "screws": "holes", "screw_look": "hole", "note": "Fusion BANCO 4A 4 APOIOS (16/12)"}

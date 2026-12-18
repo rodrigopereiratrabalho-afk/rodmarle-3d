@@ -1,0 +1,477 @@
+{
+ "file": "banco-4a",
+ "name": "Banco 4A",
+ "orbit": "-30deg 68deg 6m",
+ "target": "0m 0.22m 0m",
+ "mode": "n",
+ "fp": [
+  [
+   -0.9009,
+   -0.8109,
+   0.0795,
+   0.1695
+  ],
+  [
+   -0.9009,
+   -0.8109,
+   -0.1705,
+   -0.0805
+  ],
+  [
+   -0.3309,
+   -0.2409,
+   0.0795,
+   0.1695
+  ],
+  [
+   -0.3309,
+   -0.2409,
+   -0.1705,
+   -0.0805
+  ],
+  [
+   0.2391,
+   0.3291,
+   0.0795,
+   0.1695
+  ],
+  [
+   0.2391,
+   0.3291,
+   -0.1705,
+   -0.0805
+  ],
+  [
+   0.8091,
+   0.8991,
+   0.0795,
+   0.1695
+  ],
+  [
+   0.8091,
+   0.8991,
+   -0.1705,
+   -0.0805
+  ]
+ ],
+ "hs": [
+  {
+   "p": "0 0.44 0",
+   "o": "-15deg 45deg 4.5m",
+   "t": "Assento em plástico 100% reciclado",
+   "d": "4 tábuas de 70 x 40 mm com 2 m, com proteção UV. Não apodrecem, não lascam e não precisam de pintura nem verniz.",
+   "pt": "Assento",
+   "m": "Plástico 100% reciclado"
+  },
+  {
+   "p": "0.854 0.2 0.17",
+   "n": "0 0 1",
+   "o": "20deg 75deg 3.5m",
+   "t": "4 apoios em plástico",
+   "d": "Cada apoio tem 2 pés e 2 travessas em perfil maciço de 90 x 90 mm. Com 4 apoios o assento não ganha barriga com o tempo.",
+   "pt": "4 apoios",
+   "m": "Plástico 100% reciclado"
+  },
+  {
+   "p": "0 0.15 0.035",
+   "n": "0 0 1",
+   "o": "25deg 80deg 3.5m",
+   "t": "Viga de ligação",
+   "d": "Um perfil de 70 x 40 mm com 1,80 m liga os 4 apoios e dá rigidez ao banco.",
+   "pt": "Viga",
+   "m": "Plástico 100% reciclado",
+   "side": "l"
+  },
+  {
+   "p": "-0.9 0.33 0.12",
+   "n": "-1 0 0",
+   "o": "-88deg 82deg 1.4m",
+   "t": "Parafusos de aglomerado em inox A2",
+   "d": "Torx, de cabeça de embeber, e não enferrujam. O assento é aparafusado por baixo: não tem parafusos à vista.",
+   "pt": "Parafusos Torx",
+   "m": "Inox A2",
+   "side": "l"
+  }
+ ],
+ "no_fix": [],
+ "garantia": 20,
+ "size": "2000 mm",
+ "mat": [
+  "Plástico 100% reciclado e reciclável",
+  "Parafusaria em inox A2"
+ ],
+ "fix": [
+  {
+   "key": "n",
+   "label": "Sem fixação",
+   "anim": "n",
+   "native": true,
+   "dropAt": 1,
+   "geo": {
+    "cov": [],
+    "fixS": [],
+    "mov": [],
+    "movS": []
+   },
+   "steps": [
+    "Escolher um piso firme e nivelado: betão, pavê ou terra bem compactada",
+    "Pousar o produto no sítio",
+    "Confirmar que fica nivelado e não abana"
+   ],
+   "req": [
+    "Quando faz sentido",
+    "Em espaços privados ou vigiados, ou quando quer poder mudar o produto de sítio.",
+    "Sem fixação o produto pode ser arrastado ou levado. Em espaços públicos recomendamos fixar ao chão.",
+    "Não precisa de obra nem de ferramentas."
+   ]
+  },
+  {
+   "key": "c",
+   "label": "Chumbada",
+   "anim": "c",
+   "native": false,
+   "dropAt": 1,
+   "geo": {
+    "cov": [
+     [
+      -1.0059,
+      -0.7059,
+      -0.4,
+      -0.002,
+      -0.025499999999999995,
+      0.27449999999999997
+     ],
+     [
+      -1.0059,
+      -0.7059,
+      -0.4,
+      -0.002,
+      -0.27549999999999997,
+      0.024499999999999994
+     ],
+     [
+      -0.43590000000000007,
+      -0.13590000000000005,
+      -0.4,
+      -0.002,
+      -0.025499999999999995,
+      0.27449999999999997
+     ],
+     [
+      -0.43590000000000007,
+      -0.13590000000000005,
+      -0.4,
+      -0.002,
+      -0.27549999999999997,
+      0.024499999999999994
+     ],
+     [
+      0.13410000000000002,
+      0.43410000000000004,
+      -0.4,
+      -0.002,
+      -0.025499999999999995,
+      0.27449999999999997
+     ],
+     [
+      0.13410000000000002,
+      0.43410000000000004,
+      -0.4,
+      -0.002,
+      -0.27549999999999997,
+      0.024499999999999994
+     ],
+     [
+      0.7041000000000001,
+      1.0041,
+      -0.4,
+      -0.002,
+      -0.025499999999999995,
+      0.27449999999999997
+     ],
+     [
+      0.7041000000000001,
+      1.0041,
+      -0.4,
+      -0.002,
+      -0.27549999999999997,
+      0.024499999999999994
+     ]
+    ],
+    "fixS": [],
+    "mov": [
+     [
+      -0.9009,
+      -0.8109,
+      -0.39,
+      0,
+      0.0795,
+      0.1695
+     ],
+     [
+      -0.9009,
+      -0.8109,
+      -0.39,
+      0,
+      -0.1705,
+      -0.0805
+     ],
+     [
+      -0.3309,
+      -0.2409,
+      -0.39,
+      0,
+      0.0795,
+      0.1695
+     ],
+     [
+      -0.3309,
+      -0.2409,
+      -0.39,
+      0,
+      -0.1705,
+      -0.0805
+     ],
+     [
+      0.2391,
+      0.3291,
+      -0.39,
+      0,
+      0.0795,
+      0.1695
+     ],
+     [
+      0.2391,
+      0.3291,
+      -0.39,
+      0,
+      -0.1705,
+      -0.0805
+     ],
+     [
+      0.8091,
+      0.8991,
+      -0.39,
+      0,
+      0.0795,
+      0.1695
+     ],
+     [
+      0.8091,
+      0.8991,
+      -0.39,
+      0,
+      -0.1705,
+      -0.0805
+     ]
+    ],
+    "movS": []
+   },
+   "steps": [
+    "Abrir uma cova de 30 x 30 cm com 40 cm de fundo debaixo de cada pé",
+    "Pousar o banco com as estacas dentro das covas e nivelar",
+    "Encher as covas com betão até ao nível do chão",
+    "Deixar o betão ganhar presa antes de usar"
+   ],
+   "req": [
+    "O que é preciso",
+    "8 covas de 30 x 30 cm com 40 cm de fundo, uma debaixo de cada pé.",
+    "Na versão para chumbar, cada pé leva por baixo uma estaca de 90 x 90 mm com 40 cm, já aparafusada.",
+    "Betão para encher as covas."
+   ]
+  },
+  {
+   "key": "b",
+   "label": "Bucha + base de betão",
+   "anim": "b",
+   "native": false,
+   "dropAt": 1,
+   "fixAt": 3,
+   "zoom": [
+    "-0.856m 0.05m 0.000m",
+    "-60deg 55deg 2.2m"
+   ],
+   "geo": {
+    "cov": [
+     [
+      -1.0559,
+      -0.6558999999999999,
+      -0.3,
+      -0.002,
+      -0.2,
+      0.2
+     ],
+     [
+      -0.48590000000000005,
+      -0.08590000000000003,
+      -0.3,
+      -0.002,
+      -0.2,
+      0.2
+     ],
+     [
+      0.08410000000000001,
+      0.48410000000000003,
+      -0.3,
+      -0.002,
+      -0.2,
+      0.2
+     ],
+     [
+      0.6541000000000001,
+      1.0541,
+      -0.3,
+      -0.002,
+      -0.2,
+      0.2
+     ]
+    ],
+    "fixS": [
+     [
+      -0.8619,
+      -0.8499,
+      -0.09,
+      0.098,
+      -0.046,
+      -0.034
+     ],
+     [
+      -0.8709,
+      -0.8409,
+      0.09,
+      0.093,
+      -0.055,
+      -0.025
+     ],
+     [
+      -0.8619,
+      -0.8499,
+      -0.09,
+      0.098,
+      0.034,
+      0.046
+     ],
+     [
+      -0.8709,
+      -0.8409,
+      0.09,
+      0.093,
+      0.025,
+      0.055
+     ],
+     [
+      -0.29190000000000005,
+      -0.27990000000000004,
+      -0.09,
+      0.098,
+      -0.046,
+      -0.034
+     ],
+     [
+      -0.30090000000000006,
+      -0.27090000000000003,
+      0.09,
+      0.093,
+      -0.055,
+      -0.025
+     ],
+     [
+      -0.29190000000000005,
+      -0.27990000000000004,
+      -0.09,
+      0.098,
+      0.034,
+      0.046
+     ],
+     [
+      -0.30090000000000006,
+      -0.27090000000000003,
+      0.09,
+      0.093,
+      0.025,
+      0.055
+     ],
+     [
+      0.2781,
+      0.2901,
+      -0.09,
+      0.098,
+      -0.046,
+      -0.034
+     ],
+     [
+      0.2691,
+      0.29910000000000003,
+      0.09,
+      0.093,
+      -0.055,
+      -0.025
+     ],
+     [
+      0.2781,
+      0.2901,
+      -0.09,
+      0.098,
+      0.034,
+      0.046
+     ],
+     [
+      0.2691,
+      0.29910000000000003,
+      0.09,
+      0.093,
+      0.025,
+      0.055
+     ],
+     [
+      0.8481000000000001,
+      0.8601000000000001,
+      -0.09,
+      0.098,
+      -0.046,
+      -0.034
+     ],
+     [
+      0.8391000000000001,
+      0.8691000000000001,
+      0.09,
+      0.093,
+      -0.055,
+      -0.025
+     ],
+     [
+      0.8481000000000001,
+      0.8601000000000001,
+      -0.09,
+      0.098,
+      0.034,
+      0.046
+     ],
+     [
+      0.8391000000000001,
+      0.8691000000000001,
+      0.09,
+      0.093,
+      0.025,
+      0.055
+     ]
+    ],
+    "mov": [],
+    "movS": []
+   },
+   "steps": [
+    "Fazer uma base de betão de 40 x 40 cm com 30 cm de espessura debaixo de cada apoio",
+    "Pousar o banco com cada apoio em cima da sua base",
+    "Furar a travessa de baixo de cada apoio e o betão, entre os 2 pés",
+    "Meter as buchas segmentadas M10 pelos furos, colocar anilha e porca e apertar"
+   ],
+   "req": [
+    "O que é preciso",
+    "4 bases de betão de 40 x 40 cm com 30 cm de espessura, uma debaixo de cada apoio.",
+    "8 buchas segmentadas M10 x 160, 2 por apoio, a atravessar o perfil de 90 mm e entrar no betão.",
+    "A bucha fica dentro do perfil: sem cantoneiras nem ferragens de lado."
+   ]
+  }
+ ],
+ "fixDefault": "n"
+}

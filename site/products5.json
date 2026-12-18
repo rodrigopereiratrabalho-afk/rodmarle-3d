@@ -1209,5 +1209,135 @@
   ],
   "size": "1911 mm",
   "garantia": 5
+ },
+ {
+  "id": 152,
+  "file": "banco-4a",
+  "name": "Banco 4A",
+  "orbit": "-30deg 68deg 6m",
+  "target": "0m 0.22m 0m",
+  "mode": "n",
+  "fp": [
+   [
+    -0.9009,
+    -0.8109,
+    0.0795,
+    0.1695
+   ],
+   [
+    -0.9009,
+    -0.8109,
+    -0.1705,
+    -0.0805
+   ],
+   [
+    -0.3309,
+    -0.2409,
+    0.0795,
+    0.1695
+   ],
+   [
+    -0.3309,
+    -0.2409,
+    -0.1705,
+    -0.0805
+   ],
+   [
+    0.2391,
+    0.3291,
+    0.0795,
+    0.1695
+   ],
+   [
+    0.2391,
+    0.3291,
+    -0.1705,
+    -0.0805
+   ],
+   [
+    0.8091,
+    0.8991,
+    0.0795,
+    0.1695
+   ],
+   [
+    0.8091,
+    0.8991,
+    -0.1705,
+    -0.0805
+   ]
+  ],
+  "fpb": [
+   [
+    -0.9009,
+    -0.8109,
+    -0.1705,
+    0.1695
+   ],
+   [
+    -0.3309,
+    -0.2409,
+    -0.1705,
+    0.1695
+   ],
+   [
+    0.2391,
+    0.3291,
+    -0.1705,
+    0.1695
+   ],
+   [
+    0.8091,
+    0.8991,
+    -0.1705,
+    0.1695
+   ]
+  ],
+  "hs": [
+   {
+    "p": "0 0.44 0",
+    "o": "-15deg 45deg 4.5m",
+    "t": "Assento em plástico 100% reciclado",
+    "d": "4 tábuas de 70 x 40 mm com 2 m, com proteção UV. Não apodrecem, não lascam e não precisam de pintura nem verniz.",
+    "pt": "Assento",
+    "m": "Plástico 100% reciclado"
+   },
+   {
+    "p": "0.854 0.2 0.17",
+    "n": "0 0 1",
+    "o": "20deg 75deg 3.5m",
+    "t": "4 apoios em plástico",
+    "d": "Cada apoio tem 2 pés e 2 travessas em perfil maciço de 90 x 90 mm. Com 4 apoios o assento não ganha barriga com o tempo.",
+    "pt": "4 apoios",
+    "m": "Plástico 100% reciclado"
+   },
+   {
+    "p": "0 0.15 0.035",
+    "n": "0 0 1",
+    "o": "25deg 80deg 3.5m",
+    "t": "Viga de ligação",
+    "d": "Um perfil de 70 x 40 mm com 1,80 m liga os 4 apoios e dá rigidez ao banco.",
+    "pt": "Viga",
+    "m": "Plástico 100% reciclado",
+    "side": "l"
+   },
+   {
+    "p": "-0.9 0.33 0.12",
+    "n": "-1 0 0",
+    "o": "-88deg 82deg 1.4m",
+    "t": "Parafusos de aglomerado em inox A2",
+    "d": "Torx, de cabeça de embeber, e não enferrujam. O assento é aparafusado por baixo: não tem parafusos à vista.",
+    "pt": "Parafusos Torx",
+    "m": "Inox A2",
+    "side": "l"
+   }
+  ],
+  "no_fix": [],
+  "garantia": 20,
+  "size": "2000 mm",
+  "mat": [
+   "Plástico 100% reciclado e reciclável",
+   "Parafusaria em inox A2"
+  ]
  }
 ]
