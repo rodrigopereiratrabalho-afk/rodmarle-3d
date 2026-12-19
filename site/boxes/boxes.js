@@ -23,13 +23,14 @@ try{const o=JSON.parse(localStorage.getItem('rm-boxes-site')||'{}');if(o.n)st.n=
 const $=id=>host.querySelector('[data-id="'+id+'"]');
 const eur=v=>v.toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0});
 const m=v=>v.toLocaleString('pt-PT',{minimumFractionDigits:1})+' m';
-const typesFor=s=>Object.keys(MOD).filter(c=>MOD[c].L===s.len&&(c!=='P150-F'||s.def==='P150-F')&&(c!=='P150'||s.def!=='P150-F'));
+// O painel que segura a consola do beiral (P150-F) não se troca: só ele tem as porcas M10 da consola.
+const typesFor=s=>s.def==='P150-F'?['P150-F']:Object.keys(MOD).filter(c=>MOD[c].L===s.len&&c!=='P150-F');
 
 // Posições reais da fila no Fusion (mm): fundo em y=0, frente em y=3530, x ao longo da fila.
 // As boxes numeram-se da esquerda para a direita de quem olha de frente (x decresce).
 function slots(){
   const n=st.n,L=n*W,out=[];
-  const add=(id,nome,rot,tx,ty,len,def)=>{let t=st.ov[id];if(!t||!MOD[t]||MOD[t].L!==len)t=def;out.push({id,nome,rot,tx,ty,len,t,def});};
+  const add=(id,nome,rot,tx,ty,len,def)=>{let t=st.ov[id];if(!t||!MOD[t]||MOD[t].L!==len||def==='P150-F'||t==='P150-F')t=def;out.push({id,nome,rot,tx,ty,len,t,def});};
   for(let i=0;i<n;i++){const b=`box ${n-i}`;
     add(`f${i}a`,`Frente da ${b}`,0,i*W,D,1.5,i===0?'P150-F':'P150'); add(`f${i}b`,`Frente da ${b}`,0,i*W+1500,D,1.5,'PT150');
     add(`b${i}a`,`Fundo da ${b}`,180,i*W+1500,30,1.5,'P150'); add(`b${i}b`,`Fundo da ${b}`,180,i*W+3000,30,1.5,'P150');}
@@ -130,7 +131,7 @@ function paintHits(){hits.forEach(h=>{const id=h.userData.slot;h.material.opacit
 function pickUI(){
   const s=lay&&lay.list.find(x=>x.id===sel),box=$('pick');
   if(!s){box.hidden=true;return;}
-  box.hidden=false;$('pickT').textContent=s.nome;$('pickH').textContent=`Painel de ${m(s.len)}. Escolha o que quer neste sítio:`;
+  box.hidden=false;$('pickT').textContent=s.nome;$('pickH').textContent=s.def==='P150-F'?'Este painel segura a consola do beiral, por isso fica sempre parede cheia.':`Painel de ${m(s.len)}. Escolha o que quer neste sítio:`;
   $('pickO').innerHTML=typesFor(s).map(c=>`<button type="button" class="bx-o" data-c="${c}" aria-pressed="${c===s.t}">${MOD[c].t}<em>${MOD[c].d}, ${eur(MOD[c].p)}</em></button>`).join('');
   $('pickO').querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=b.dataset.c;if(c===s.def)delete st.ov[s.id];else st.ov[s.id]=c;rebuild();});
 }
